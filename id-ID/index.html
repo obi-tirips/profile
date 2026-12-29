@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="id-ID" dir="ltr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Everything comes from this site's own files: no scripts, styles, fonts or pictures from anyone else. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title data-i18n="ttlPage">Obi Tirips — Penjaga kebebasan</title>
+  <meta name="description" content="Obi Tirips membangun perangkat lunak yang sepenuhnya privat, gratis, dan bersumber terbuka untuk Android, Windows, dan Linux: Crypten, Crypten Notes, dan Crypten Wallet Organizer." data-i18n-attr="content=txtDescription">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#050a17" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f7faff" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Obi Tirips — Penjaga kebebasan" data-i18n-attr="content=ttlPage">
+  <meta property="og:description" content="Perangkat lunak yang sepenuhnya privat, gratis, dan bersumber terbuka untuk Android, Windows, dan Linux." data-i18n-attr="content=txtShared">
+  <!-- alternates:start (this page in every language: written by tools/build_pages.py) -->
+  <link rel="alternate" hreflang="ar" href="https://obi-tirips.github.io/profile/ar/">
+  <link rel="alternate" hreflang="bn-BD" href="https://obi-tirips.github.io/profile/bn-BD/">
+  <link rel="alternate" hreflang="zh-CN" href="https://obi-tirips.github.io/profile/zh-CN/">
+  <link rel="alternate" hreflang="nl-NL" href="https://obi-tirips.github.io/profile/nl-NL/">
+  <link rel="alternate" hreflang="en-US" href="https://obi-tirips.github.io/profile/">
+  <link rel="alternate" hreflang="fi-FI" href="https://obi-tirips.github.io/profile/fi-FI/">
+  <link rel="alternate" hreflang="fr-FR" href="https://obi-tirips.github.io/profile/fr-FR/">
+  <link rel="alternate" hreflang="de-DE" href="https://obi-tirips.github.io/profile/de-DE/">
+  <link rel="alternate" hreflang="el-GR" href="https://obi-tirips.github.io/profile/el-GR/">
+  <link rel="alternate" hreflang="hi-IN" href="https://obi-tirips.github.io/profile/hi-IN/">
+  <link rel="alternate" hreflang="hu-HU" href="https://obi-tirips.github.io/profile/hu-HU/">
+  <link rel="alternate" hreflang="id-ID" href="https://obi-tirips.github.io/profile/id-ID/">
+  <link rel="alternate" hreflang="it-IT" href="https://obi-tirips.github.io/profile/it-IT/">
+  <link rel="alternate" hreflang="ja-JP" href="https://obi-tirips.github.io/profile/ja-JP/">
+  <link rel="alternate" hreflang="ko-KR" href="https://obi-tirips.github.io/profile/ko-KR/">
+  <link rel="alternate" hreflang="ar-LB" href="https://obi-tirips.github.io/profile/ar-LB/">
+  <link rel="alternate" hreflang="nb-NO" href="https://obi-tirips.github.io/profile/nb-NO/">
+  <link rel="alternate" hreflang="pl-PL" href="https://obi-tirips.github.io/profile/pl-PL/">
+  <link rel="alternate" hreflang="pt-BR" href="https://obi-tirips.github.io/profile/pt-BR/">
+  <link rel="alternate" hreflang="pt-PT" href="https://obi-tirips.github.io/profile/pt-PT/">
+  <link rel="alternate" hreflang="ro-RO" href="https://obi-tirips.github.io/profile/ro-RO/">
+  <link rel="alternate" hreflang="ru-RU" href="https://obi-tirips.github.io/profile/ru-RU/">
+  <link rel="alternate" hreflang="es-ES" href="https://obi-tirips.github.io/profile/es-ES/">
+  <link rel="alternate" hreflang="sv-SE" href="https://obi-tirips.github.io/profile/sv-SE/">
+  <link rel="alternate" hreflang="th-TH" href="https://obi-tirips.github.io/profile/th-TH/">
+  <link rel="alternate" hreflang="tr-TR" href="https://obi-tirips.github.io/profile/tr-TR/">
+  <link rel="alternate" hreflang="ur-PK" href="https://obi-tirips.github.io/profile/ur-PK/">
+  <link rel="alternate" hreflang="vi-VN" href="https://obi-tirips.github.io/profile/vi-VN/">
+  <link rel="alternate" hreflang="x-default" href="https://obi-tirips.github.io/profile/">
+  <!-- alternates:end -->
+  <link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../img/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/theme.js"></script>
+  <script src="../js/qr.js" defer></script>
+  <script src="../js/site.js" defer></script>
+</head>
+<body>
+<!-- Line icons on a 24 x 24 grid: the Crypten websites' own; window, terminal and code are drawn here the same way. -->
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="g-shield-lock" viewBox="0 0 24 24"><path d="M12 2.9 L19.1 5.7 V11.3 C19.1 15.9 16.1 19.5 12 21.1 C7.9 19.5 4.9 15.9 4.9 11.3 V5.7 Z M10 11.3 H14 A0.9 0.9 0 0 1 14.9 12.2 V14.9 A0.9 0.9 0 0 1 14 15.8 H10 A0.9 0.9 0 0 1 9.1 14.9 V12.2 A0.9 0.9 0 0 1 10 11.3 Z M10.4 11.3 V9.9 A1.6 1.6 0 0 1 13.6 9.9 V11.3 M12 13.55 h0.01"/></symbol>
+  <symbol id="g-shield-check" viewBox="0 0 24 24"><path d="M12 2.9 L19.1 5.7 V11.3 C19.1 15.9 16.1 19.5 12 21.1 C7.9 19.5 4.9 15.9 4.9 11.3 V5.7 Z M8.9 12.1 L11.1 14.3 L15.3 10"/></symbol>
+  <symbol id="g-layers" viewBox="0 0 24 24"><path d="M12 3.6 L20.4 8 L12 12.4 L3.6 8 Z M3.6 12 L12 16.4 L20.4 12 M3.6 16 L12 20.4 L20.4 16"/></symbol>
+  <symbol id="g-key" viewBox="0 0 24 24"><path d="M11.4 16.3 A3.7 3.7 0 1 1 4 16.3 A3.7 3.7 0 1 1 11.4 16.3 Z M10.3 13.7 L19.6 4.4 M16.3 7.7 L18.6 10 M14 10 L15.8 11.8"/></symbol>
+  <symbol id="g-padlock" viewBox="0 0 24 24"><path d="M7.6 10.6 H16.4 A2 2 0 0 1 18.4 12.6 V18.4 A2 2 0 0 1 16.4 20.4 H7.6 A2 2 0 0 1 5.6 18.4 V12.6 A2 2 0 0 1 7.6 10.6 Z M8.4 10.6 V8 A3.6 3.6 0 0 1 15.6 8 V10.6 M12 14.3 V16.7"/></symbol>
+  <symbol id="g-gear" viewBox="0 0 24 24"><path d="M10.05 4.86 L10.35 2.54 A9.6 9.6 0 0 1 13.65 2.54 L13.95 4.86 A7.4 7.4 0 0 1 15.67 5.57 L15.67 5.57 L17.52 4.15 A9.6 9.6 0 0 1 19.85 6.48 L18.43 8.33 A7.4 7.4 0 0 1 19.14 10.05 L19.14 10.05 L21.46 10.35 A9.6 9.6 0 0 1 21.46 13.65 L19.14 13.95 A7.4 7.4 0 0 1 18.43 15.67 L18.43 15.67 L19.85 17.52 A9.6 9.6 0 0 1 17.52 19.85 L15.67 18.43 A7.4 7.4 0 0 1 13.95 19.14 L13.95 19.14 L13.65 21.46 A9.6 9.6 0 0 1 10.35 21.46 L10.05 19.14 A7.4 7.4 0 0 1 8.33 18.43 L8.33 18.43 L6.48 19.85 A9.6 9.6 0 0 1 4.15 17.52 L5.57 15.67 A7.4 7.4 0 0 1 4.86 13.95 L4.86 13.95 L2.54 13.65 A9.6 9.6 0 0 1 2.54 10.35 L4.86 10.05 A7.4 7.4 0 0 1 5.57 8.33 L5.57 8.33 L4.15 6.48 A9.6 9.6 0 0 1 6.48 4.15 L8.33 5.57 A7.4 7.4 0 0 1 10.05 4.86 Z M15 12 A3 3 0 1 1 9 12 A3 3 0 1 1 15 12 Z"/></symbol>
+  <symbol id="g-info" viewBox="0 0 24 24"><path d="M21 12 A9 9 0 1 1 3 12 A9 9 0 1 1 21 12 Z M12 11 V16.6 M12 7.9 h0.01"/></symbol>
+  <symbol id="g-compass" viewBox="0 0 24 24"><path d="M21 12 A9 9 0 1 1 3 12 A9 9 0 1 1 21 12 Z M15.6 8.4 L13.5 13.5 L8.4 15.6 L10.5 10.5 Z"/></symbol>
+  <symbol id="g-bolt" viewBox="0 0 24 24"><path d="M13.3 2.7 L5.7 13.4 H11.6 L10.7 21.3 L18.3 10.6 H12.4 Z"/></symbol>
+  <symbol id="g-chevron-right" viewBox="0 0 24 24"><path d="M9.4 5.6 L15.8 12 L9.4 18.4"/></symbol>
+  <symbol id="g-arrow-up" viewBox="0 0 24 24"><path d="M12 19.4 V4.8 M6.4 10.4 L12 4.8 L17.6 10.4"/></symbol>
+  <symbol id="g-check" viewBox="0 0 24 24"><path d="M5 12.7 L9.7 17.4 L19.1 7.3"/></symbol>
+  <symbol id="g-close" viewBox="0 0 24 24"><path d="M6.5 6.5 L17.5 17.5 M17.5 6.5 L6.5 17.5"/></symbol>
+  <symbol id="g-sun" viewBox="0 0 24 24"><path d="M15.8 12 A3.8 3.8 0 1 1 8.2 12 A3.8 3.8 0 1 1 15.8 12 Z M18.6 12 L21.1 12 M16.67 16.67 L18.43 18.43 M12 18.6 L12 21.1 M7.33 16.67 L5.57 18.43 M5.4 12 L2.9 12 M7.33 7.33 L5.57 5.57 M12 5.4 L12 2.9 M16.67 7.33 L18.43 5.57"/></symbol>
+  <symbol id="g-moon" viewBox="0 0 24 24"><path d="M19.4 14.7 A8 8 0 1 1 9.3 4.6 A6.3 6.3 0 0 0 19.4 14.7 Z"/></symbol>
+  <symbol id="g-swap" viewBox="0 0 24 24"><path d="M5 8.4 H18.6 M15.2 5 L18.6 8.4 L15.2 11.8 M19 15.6 H5.4 M8.8 12.2 L5.4 15.6 L8.8 19"/></symbol>
+  <symbol id="g-warning" viewBox="0 0 24 24"><path d="M12 3.8 L20.8 19.6 H3.2 Z M12 9.8 V14 M12 16.9 h0.01"/></symbol>
+  <symbol id="g-refresh" viewBox="0 0 24 24"><path d="M19.3 13.6 A7.4 7.4 0 1 1 17.7 7.3 L19.6 8.2 M19.6 3.6 V8.2 H15"/></symbol>
+  <symbol id="g-heart" viewBox="0 0 24 24"><path d="M12 20 C8.6 17.7 3.6 14.1 3.6 9.4 A4.4 4.4 0 0 1 12 7.5 A4.4 4.4 0 0 1 20.4 9.4 C20.4 14.1 15.4 17.7 12 20 Z"/></symbol>
+  <symbol id="g-globe" viewBox="0 0 24 24"><path d="M21 12 A9 9 0 1 1 3 12 A9 9 0 1 1 21 12 Z M3 12 H21 M12 3 A13 13 0 0 0 12 21 A13 13 0 0 0 12 3"/></symbol>
+  <symbol id="g-apps" viewBox="0 0 24 24"><path d="M5.6 4 H8.8 A1.6 1.6 0 0 1 10.4 5.6 V8.8 A1.6 1.6 0 0 1 8.8 10.4 H5.6 A1.6 1.6 0 0 1 4 8.8 V5.6 A1.6 1.6 0 0 1 5.6 4 Z M15.2 4 H18.4 A1.6 1.6 0 0 1 20 5.6 V8.8 A1.6 1.6 0 0 1 18.4 10.4 H15.2 A1.6 1.6 0 0 1 13.6 8.8 V5.6 A1.6 1.6 0 0 1 15.2 4 Z M5.6 13.6 H8.8 A1.6 1.6 0 0 1 10.4 15.2 V18.4 A1.6 1.6 0 0 1 8.8 20 H5.6 A1.6 1.6 0 0 1 4 18.4 V15.2 A1.6 1.6 0 0 1 5.6 13.6 Z M15.2 13.6 H18.4 A1.6 1.6 0 0 1 20 15.2 V18.4 A1.6 1.6 0 0 1 18.4 20 H15.2 A1.6 1.6 0 0 1 13.6 18.4 V15.2 A1.6 1.6 0 0 1 15.2 13.6 Z"/></symbol>
+  <symbol id="g-arrow-right" viewBox="0 0 24 24"><path d="M4.6 12 H19.4 M13.2 5.8 L19.4 12 L13.2 18.2"/></symbol>
+  <symbol id="g-download" viewBox="0 0 24 24"><path d="M12 4 V15 M7.4 10.6 L12 15.2 L16.6 10.6 M4.6 15.8 V18.2 A1.8 1.8 0 0 0 6.4 20 H17.6 A1.8 1.8 0 0 0 19.4 18.2 V15.8"/></symbol>
+  <symbol id="g-menu" viewBox="0 0 24 24"><path d="M4.4 7 H19.6 M4.4 12 H19.6 M4.4 17 H19.6"/></symbol>
+  <symbol id="g-copy" viewBox="0 0 24 24"><path d="M10.6 8.6 H18 A2 2 0 0 1 20 10.6 V18 A2 2 0 0 1 18 20 H10.6 A2 2 0 0 1 8.6 18 V10.6 A2 2 0 0 1 10.6 8.6 Z M15.4 8.6 V6 A2 2 0 0 0 13.4 4 H6 A2 2 0 0 0 4 6 V13.4 A2 2 0 0 0 6 15.4 H8.6"/></symbol>
+  <symbol id="g-mail" viewBox="0 0 24 24"><path d="M5.6 5.6 H18.4 A2.2 2.2 0 0 1 20.6 7.8 V16.2 A2.2 2.2 0 0 1 18.4 18.4 H5.6 A2.2 2.2 0 0 1 3.4 16.2 V7.8 A2.2 2.2 0 0 1 5.6 5.6 Z M4.2 7.4 L12 13 L19.8 7.4"/></symbol>
+  <symbol id="g-phone" viewBox="0 0 24 24"><path d="M8.4 2.8 H15.6 A1.8 1.8 0 0 1 17.4 4.6 V19.4 A1.8 1.8 0 0 1 15.6 21.2 H8.4 A1.8 1.8 0 0 1 6.6 19.4 V4.6 A1.8 1.8 0 0 1 8.4 2.8 Z M10.8 18.2 H13.2"/></symbol>
+  <symbol id="g-network" viewBox="0 0 24 24"><path d="M14.2 5 A2.2 2.2 0 1 1 9.8 5 A2.2 2.2 0 1 1 14.2 5 Z M7.7 17.6 A2.2 2.2 0 1 1 3.3 17.6 A2.2 2.2 0 1 1 7.7 17.6 Z M20.7 17.6 A2.2 2.2 0 1 1 16.3 17.6 A2.2 2.2 0 1 1 20.7 17.6 Z M10.7 7.5 L6.8 15.1 M13.3 7.5 L17.2 15.1 M8.3 17.6 H15.7"/></symbol>
+  <symbol id="g-window" viewBox="0 0 24 24"><path d="M4.6 4.6 H19.4 A1.6 1.6 0 0 1 21 6.2 V17.8 A1.6 1.6 0 0 1 19.4 19.4 H4.6 A1.6 1.6 0 0 1 3 17.8 V6.2 A1.6 1.6 0 0 1 4.6 4.6 Z M3 9.2 H21 M6.2 6.9 h0.01 M9 6.9 h0.01"/></symbol>
+  <symbol id="g-terminal" viewBox="0 0 24 24"><path d="M4.6 4.6 H19.4 A1.6 1.6 0 0 1 21 6.2 V17.8 A1.6 1.6 0 0 1 19.4 19.4 H4.6 A1.6 1.6 0 0 1 3 17.8 V6.2 A1.6 1.6 0 0 1 4.6 4.6 Z M7 9.2 L10 12 L7 14.8 M12.4 15 H16.8"/></symbol>
+  <symbol id="g-code" viewBox="0 0 24 24"><path d="M8.2 7 L3.2 12 L8.2 17 M15.8 7 L20.8 12 L15.8 17 M13.6 4.8 L10.4 19.2"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main" data-i18n="lnkSkip">Langsung ke konten</a>
+<canvas class="sky sky-base" aria-hidden="true"></canvas>
+<canvas class="sky sky-stars" aria-hidden="true"></canvas>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<header class="topbar" data-topbar>
+  <nav class="nav container" aria-label="Menu utama" data-i18n-attr="aria-label=altMainMenu">
+    <a class="brand" href="#home">
+      <img class="brand-photo" src="../img/avatar-96.webp" width="96" height="96" alt="">
+      <span class="brand-name">Obi Tirips</span>
+    </a>
+    <button class="icon-button nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu" data-label-open="Buka menu" data-label-close="Tutup menu" data-i18n-attr="aria-label=altMenuOpen;data-label-open=altMenuOpen;data-label-close=altMenuClose" data-nav-toggle>
+      <svg class="glyph icon-open" aria-hidden="true"><use href="#g-menu"/></svg>
+      <svg class="glyph icon-shut" aria-hidden="true"><use href="#g-close"/></svg>
+    </button>
+    <div class="nav-menu" id="nav-menu" data-nav-menu>
+      <ul class="nav-links">
+        <li><a href="#principles" data-i18n="mnuPrinciples">Prinsip</a></li>
+        <li><a href="#about" data-i18n="mnuAbout">Tentang saya</a></li>
+        <li><a href="#next" data-i18n="mnuNext">Selanjutnya</a></li>
+        <li><a href="#donate" data-i18n="mnuDonate">Donasi</a></li>
+        <li><a href="#contact" data-i18n="mnuContact">Kontak</a></li>
+      </ul>
+      <div class="nav-actions">
+        <!-- The projects, a card each: a popover of the browser's own, which needs no script. -->
+        <button class="icon-button apps-toggle" type="button" popovertarget="apps-panel"><svg class="glyph" aria-hidden="true"><use href="#g-apps"/></svg><span class="apps-label" data-i18n="btnProjects">Proyek kami</span></button>
+        <div class="apps-panel" id="apps-panel" popover role="dialog" aria-labelledby="apps-title" data-apps-panel>
+          <div class="apps-head">
+            <p class="apps-title" id="apps-title" data-i18n="btnProjects">Proyek kami</p>
+            <button class="icon-button apps-close" type="button" popovertarget="apps-panel" popovertargetaction="hide" aria-label="Tutup" title="Tutup" data-i18n-attr="aria-label=btnClose;title=btnClose"><svg class="glyph" aria-hidden="true"><use href="#g-close"/></svg></button>
+            <p class="apps-lead" data-i18n="txtApps">Alat gratis kami, semuanya dibuat dengan cara yang sama: offline, tanpa ada yang dikumpulkan atau dikirim.</p>
+          </div>
+          <ul class="apps-grid" aria-labelledby="apps-title">
+            <li>
+              <a class="app-card tone-encryption" href="https://obi-tirips.github.io/crypten/id-ID/" data-app-link="crypten">
+                <img class="app-banner" src="../img/apps/crypten-banner.webp" width="960" height="432" alt="" loading="lazy" fetchpriority="low" decoding="async">
+                <img class="app-icon" src="../img/apps/crypten.webp" width="160" height="160" alt="" loading="lazy" fetchpriority="low" decoding="async">
+                <span class="app-name">Crypten</span>
+                <span class="app-what" data-i18n="ttlAppCrypten">Enkripsi file dan folder, di perangkat Anda sendiri</span>
+                <span class="app-go"><span data-i18n="btnVisitWebsite">Kunjungi situsnya</span><svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="app-card tone-workspace" href="https://obi-tirips.github.io/crypten-notes/id-ID/" data-app-link="crypten-notes">
+                <img class="app-banner" src="../img/apps/crypten-notes-banner.webp" width="960" height="432" alt="" loading="lazy" fetchpriority="low" decoding="async">
+                <img class="app-icon" src="../img/apps/crypten-notes.webp" width="160" height="160" alt="" loading="lazy" fetchpriority="low" decoding="async">
+                <span class="app-name">Crypten Notes</span>
+                <span class="app-what" data-i18n="ttlMoreAppNotes">Catatan dan gambar, terenkripsi di perangkat Anda sendiri</span>
+                <span class="app-go"><span data-i18n="btnVisitWebsite">Kunjungi situsnya</span><svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="app-card tone-key" href="https://obi-tirips.github.io/crypten-wallet-organizer/id-ID/" data-app-link="crypten-wallet-organizer">
+                <img class="app-banner" src="../img/apps/crypten-wallet-organizer-banner.webp" width="960" height="432" alt="" loading="lazy" fetchpriority="low" decoding="async">
+                <img class="app-icon" src="../img/apps/crypten-wallet-organizer.webp" width="160" height="160" alt="" loading="lazy" fetchpriority="low" decoding="async">
+                <span class="app-name">Crypten Wallet Organizer</span>
+                <span class="app-what" data-i18n="ttlMoreAppWalletOrganizer">Setiap rahasia dompet, dalam satu ruang kerja terenkripsi</span>
+                <span class="app-go"><span data-i18n="btnVisitWebsite">Kunjungi situsnya</span><svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <!-- languages:start (the language menu: written by tools/build_pages.py) -->
+        <details class="language-menu" data-language-menu>
+          <summary class="icon-button language-toggle" aria-label="Bahasa" title="Bahasa">
+            <svg class="glyph" aria-hidden="true"><use href="#g-globe"/></svg><span class="language-code">id-ID</span>
+          </summary>
+          <ul class="language-list">
+            <li><a dir="ltr" href="../ar/" hreflang="ar" data-language="ar">Arabic ar - <span lang="ar">العربية</span> ar</a></li>
+            <li><a dir="ltr" href="../bn-BD/" hreflang="bn-BD" data-language="bn-BD">Bengali bn-BD - <span lang="bn-BD">বাংলা</span> bn-BD</a></li>
+            <li><a dir="ltr" href="../zh-CN/" hreflang="zh-CN" data-language="zh-CN">Chinese zh-CN - <span lang="zh-CN">简体中文</span> zh-CN</a></li>
+            <li><a dir="ltr" href="../nl-NL/" hreflang="nl-NL" data-language="nl-NL">Dutch nl-NL - <span lang="nl-NL">Nederlands</span> nl-NL</a></li>
+            <li><a dir="ltr" href="../" hreflang="en-US" data-language="en-US">English en-US - <span lang="en-US">English</span> en-US</a></li>
+            <li><a dir="ltr" href="../fi-FI/" hreflang="fi-FI" data-language="fi-FI">Finnish fi-FI - <span lang="fi-FI">Suomi</span> fi-FI</a></li>
+            <li><a dir="ltr" href="../fr-FR/" hreflang="fr-FR" data-language="fr-FR">French fr-FR - <span lang="fr-FR">Français</span> fr-FR</a></li>
+            <li><a dir="ltr" href="../de-DE/" hreflang="de-DE" data-language="de-DE">German de-DE - <span lang="de-DE">Deutsch</span> de-DE</a></li>
+            <li><a dir="ltr" href="../el-GR/" hreflang="el-GR" data-language="el-GR">Greek el-GR - <span lang="el-GR">Ελληνικά</span> el-GR</a></li>
+            <li><a dir="ltr" href="../hi-IN/" hreflang="hi-IN" data-language="hi-IN">Hindi hi-IN - <span lang="hi-IN">हिन्दी</span> hi-IN</a></li>
+            <li><a dir="ltr" href="../hu-HU/" hreflang="hu-HU" data-language="hu-HU">Hungarian hu-HU - <span lang="hu-HU">Magyar</span> hu-HU</a></li>
+            <li><a dir="ltr" href="../id-ID/" hreflang="id-ID" data-language="id-ID" aria-current="true">Indonesian id-ID - <span lang="id-ID">Bahasa Indonesia</span> id-ID</a></li>
+            <li><a dir="ltr" href="../it-IT/" hreflang="it-IT" data-language="it-IT">Italian it-IT - <span lang="it-IT">Italiano</span> it-IT</a></li>
+            <li><a dir="ltr" href="../ja-JP/" hreflang="ja-JP" data-language="ja-JP">Japanese ja-JP - <span lang="ja-JP">日本語</span> ja-JP</a></li>
+            <li><a dir="ltr" href="../ko-KR/" hreflang="ko-KR" data-language="ko-KR">Korean ko-KR - <span lang="ko-KR">한국어</span> ko-KR</a></li>
+            <li><a dir="ltr" href="../ar-LB/" hreflang="ar-LB" data-language="ar-LB">Lebanese ar-LB - <span lang="ar-LB">اللبنانية</span> ar-LB</a></li>
+            <li><a dir="ltr" href="../nb-NO/" hreflang="nb-NO" data-language="nb-NO">Norwegian nb-NO - <span lang="nb-NO">Norsk bokmål</span> nb-NO</a></li>
+            <li><a dir="ltr" href="../pl-PL/" hreflang="pl-PL" data-language="pl-PL">Polish pl-PL - <span lang="pl-PL">Polski</span> pl-PL</a></li>
+            <li><a dir="ltr" href="../pt-BR/" hreflang="pt-BR" data-language="pt-BR">Portuguese pt-BR - <span lang="pt-BR">Português</span> pt-BR</a></li>
+            <li><a dir="ltr" href="../pt-PT/" hreflang="pt-PT" data-language="pt-PT">Portuguese pt-PT - <span lang="pt-PT">Português</span> pt-PT</a></li>
+            <li><a dir="ltr" href="../ro-RO/" hreflang="ro-RO" data-language="ro-RO">Romanian ro-RO - <span lang="ro-RO">Română</span> ro-RO</a></li>
+            <li><a dir="ltr" href="../ru-RU/" hreflang="ru-RU" data-language="ru-RU">Russian ru-RU - <span lang="ru-RU">Русский</span> ru-RU</a></li>
+            <li><a dir="ltr" href="../es-ES/" hreflang="es-ES" data-language="es-ES">Spanish es-ES - <span lang="es-ES">Español</span> es-ES</a></li>
+            <li><a dir="ltr" href="../sv-SE/" hreflang="sv-SE" data-language="sv-SE">Swedish sv-SE - <span lang="sv-SE">Svenska</span> sv-SE</a></li>
+            <li><a dir="ltr" href="../th-TH/" hreflang="th-TH" data-language="th-TH">Thai th-TH - <span lang="th-TH">ไทย</span> th-TH</a></li>
+            <li><a dir="ltr" href="../tr-TR/" hreflang="tr-TR" data-language="tr-TR">Turkish tr-TR - <span lang="tr-TR">Türkçe</span> tr-TR</a></li>
+            <li><a dir="ltr" href="../ur-PK/" hreflang="ur-PK" data-language="ur-PK">Urdu ur-PK - <span lang="ur-PK">اردو</span> ur-PK</a></li>
+            <li><a dir="ltr" href="../vi-VN/" hreflang="vi-VN" data-language="vi-VN">Vietnamese vi-VN - <span lang="vi-VN">Tiếng Việt</span> vi-VN</a></li>
+          </ul>
+        </details>
+        <!-- languages:end -->
+        <button class="icon-button theme-toggle" type="button" aria-label="Beralih ke tema terang" data-label-light="Beralih ke tema terang" data-label-dark="Beralih ke tema gelap" data-i18n-attr="aria-label=altThemeLight;data-label-light=altThemeLight;data-label-dark=altThemeDark" data-theme-toggle>
+          <svg class="glyph icon-sun" aria-hidden="true"><use href="#g-sun"/></svg>
+          <svg class="glyph icon-moon" aria-hidden="true"><use href="#g-moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ==== Home ================================================================================================ -->
+  <section class="hero" id="home" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="pill tone-workspace" data-enter data-i18n="lblPromises"><svg class="glyph" aria-hidden="true"><use href="#g-shield-check"/></svg>Privat · Gratis · Sumber terbuka</p>
+        <h1 class="hero-title" id="hero-title" data-enter>Obi Tirips<br><span class="hero-accent" data-i18n="ttlGuardian">Penjaga kebebasan.</span></h1>
+        <p class="hero-lead" data-enter data-i18n="txtHome">Saya membangun perangkat lunak yang sepenuhnya privat, gratis, dan bersumber terbuka untuk Android, Windows, dan Linux. Tanpa akun, tanpa pelacakan, tanpa harga: alat yang menjaga milik Anda tetap di tangan Anda sendiri.</p>
+        <div class="hero-actions" data-enter>
+          <a class="button button-primary button-large" href="#projects" data-i18n="btnSeeProjects"><svg class="glyph" aria-hidden="true"><use href="#g-apps"/></svg>Lihat proyeknya</a>
+          <a class="button button-ghost button-large" href="#about" data-i18n="btnOwnWords">Dengan kata-kata saya sendiri<svg class="glyph" aria-hidden="true"><use href="#g-chevron-right"/></svg></a>
+        </div>
+        <ul class="hero-platforms" aria-label="Dibuat untuk" data-i18n-attr="aria-label=lblMadeFor" data-enter>
+          <li><svg class="glyph" aria-hidden="true"><use href="#g-phone"/></svg>Android</li>
+          <li><svg class="glyph" aria-hidden="true"><use href="#g-window"/></svg>Windows</li>
+          <li><svg class="glyph" aria-hidden="true"><use href="#g-terminal"/></svg>Linux</li>
+        </ul>
+      </div>
+
+      <div class="id-card tone-gold" data-tilt data-enter>
+        <svg class="id-halo" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+          <circle class="halo-ring" cx="300" cy="300" r="262"/>
+          <g class="halo-turn"><circle class="halo-ticks" cx="300" cy="300" r="282" pathLength="360"/></g>
+          <g class="halo-turn halo-turn-back">
+            <circle class="halo-arc" cx="300" cy="300" r="262" pathLength="100"/>
+            <circle class="halo-spark" cx="300" cy="38" r="6"/>
+          </g>
+        </svg>
+        <div class="id-frame">
+          <div class="id-face">
+            <div class="id-photo">
+              <img src="../img/obi-tirips.webp" width="640" height="640" fetchpriority="high" decoding="async"
+                   alt="Foto profil Obi Tirips: sosok berkerudung dalam warna putih dan emas, dengan lingkaran cahaya di belakang kerudung dan sayap cahaya di bahu." data-i18n-attr="alt=altObiPortrait">
+            </div>
+            <div class="id-body">
+              <p class="id-name">Obi Tirips</p>
+              <p class="id-role" data-i18n="lblRole">Pencinta teknologi</p>
+              <dl class="id-facts">
+                <div><dt data-i18n="lblWorksFor">Bekerja untuk</dt><dd data-i18n="lblFreedom">Kebebasan</dd></div>
+                <div><dt data-i18n="lblBuildsFor">Membangun untuk</dt><dd>Android, Windows, Linux</dd></div>
+                <div><dt data-i18n="lblTools">Alat</dt><dd data-i18n="lblKnowledgeTechnology">Pengetahuan dan teknologi</dd></div>
+                <div><dt data-i18n="lblStandsAgainst">Melawan</dt><dd data-i18n="lblEvil">Kejahatan, dalam segala bentuknya</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==== Projects ============================================================================================ -->
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow tone-encryption" data-i18n="lblProjects"><svg class="glyph" aria-hidden="true"><use href="#g-apps"/></svg>Proyek</p>
+        <h2 id="projects-title" data-i18n="ttlProjects">Perangkat lunak yang hanya tunduk kepada Anda</h2>
+        <p class="section-lead" data-i18n="txtProjects">Tiga aplikasi gratis di atas satu mesin enkripsi. Semuanya bekerja offline, di perangkat Anda sendiri, serta tidak mengumpulkan dan tidak mengirim apa pun.</p>
+      </header>
+      <div class="projects">
+        <article class="card project project-lead tone-encryption" id="project-crypten" data-reveal>
+          <div class="project-shot"><img src="../img/apps/crypten-banner.webp" width="960" height="432" alt="" loading="lazy" decoding="async"></div>
+          <div class="project-body">
+            <img class="project-icon" src="../img/apps/crypten.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
+            <h3>Crypten</h3>
+            <p class="project-what" data-i18n="ttlAppCrypten">Enkripsi file dan folder, di perangkat Anda sendiri</p>
+            <p data-i18n="txtCrypten">Mengenkripsi file, folder, dan seluruh ruang kerja Anda dengan AES-256-GCM, memeriksa setiap hasil dengan SHA3-512 sebelum menyimpannya, dan tidak pernah menimpa apa pun — bahkan ketika listrik padam di tengah jalan.</p>
+            <ul class="platforms" aria-label="Berjalan di" data-i18n-attr="aria-label=lblRunsOn">
+              <li><svg class="glyph" aria-hidden="true"><use href="#g-window"/></svg>Windows</li>
+              <li><svg class="glyph" aria-hidden="true"><use href="#g-terminal"/></svg>Linux</li>
+              <li class="platform-android"><svg class="glyph" aria-hidden="true"><use href="#g-phone"/></svg>Android</li>
+            </ul>
+            <div class="project-actions">
+              <a class="button button-secondary" href="https://obi-tirips.github.io/crypten/id-ID/" data-app-link="crypten" data-i18n="btnVisitWebsite">Kunjungi situsnya<svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></a>
+              <a class="button button-ghost" href="https://obi-tirips.github.io/crypten/id-ID/#download" data-app-link="crypten" aria-label="Unduh Crypten" data-i18n-attr="aria-label=btnDownloadCrypten" data-i18n="btnDownload"><svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>Unduh</a>
+            </div>
+          </div>
+        </article>
+        <article class="card project tone-workspace" id="project-crypten-notes" data-reveal>
+          <div class="project-shot"><img src="../img/apps/crypten-notes-banner.webp" width="960" height="432" alt="" loading="lazy" decoding="async"></div>
+          <div class="project-body">
+            <img class="project-icon" src="../img/apps/crypten-notes.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
+            <h3>Crypten Notes</h3>
+            <p class="project-what" data-i18n="ttlMoreAppNotes">Catatan dan gambar, terenkripsi di perangkat Anda sendiri</p>
+            <p data-i18n="txtNotes">Menyimpan catatan Anda, beserta folder, gambar, dan dokumen lampirannya, dalam satu ruang kerja terenkripsi yang hanya terbuka dengan file kunci dan kata sandinya. Tanpa akun, dan tidak pernah online.</p>
+            <ul class="platforms" aria-label="Berjalan di" data-i18n-attr="aria-label=lblRunsOn">
+              <li><svg class="glyph" aria-hidden="true"><use href="#g-window"/></svg>Windows</li>
+              <li><svg class="glyph" aria-hidden="true"><use href="#g-terminal"/></svg>Linux</li>
+              <li class="platform-android is-soon" data-i18n="lblAndroidSoon"><svg class="glyph" aria-hidden="true"><use href="#g-phone"/></svg>Android segera hadir</li>
+            </ul>
+            <div class="project-actions">
+              <a class="button button-secondary" href="https://obi-tirips.github.io/crypten-notes/id-ID/" data-app-link="crypten-notes" data-i18n="btnVisitWebsite">Kunjungi situsnya<svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></a>
+              <a class="button button-ghost" href="https://obi-tirips.github.io/crypten-notes/id-ID/#download" data-app-link="crypten-notes" aria-label="Unduh Crypten Notes" data-i18n-attr="aria-label=btnDownloadNotes" data-i18n="btnDownload"><svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>Unduh</a>
+            </div>
+          </div>
+        </article>
+        <article class="card project tone-key" id="project-crypten-wallet-organizer" data-reveal>
+          <div class="project-shot"><img src="../img/apps/crypten-wallet-organizer-banner.webp" width="960" height="432" alt="" loading="lazy" decoding="async"></div>
+          <div class="project-body">
+            <img class="project-icon" src="../img/apps/crypten-wallet-organizer.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
+            <h3>Crypten Wallet Organizer</h3>
+            <p class="project-what" data-i18n="ttlMoreAppWalletOrganizer">Setiap rahasia dompet, dalam satu ruang kerja terenkripsi</p>
+            <p data-i18n="txtWalletOrganizer">Menyimpan jaringan, alamat dompet, kunci privat, frasa seed, dan kata sandi dompet Anda dalam satu ruang kerja terenkripsi, di perangkat Anda sendiri. Tidak pernah online — sebuah brankas, bukan dompet.</p>
+            <ul class="platforms" aria-label="Berjalan di" data-i18n-attr="aria-label=lblRunsOn">
+              <li><svg class="glyph" aria-hidden="true"><use href="#g-window"/></svg>Windows</li>
+              <li><svg class="glyph" aria-hidden="true"><use href="#g-terminal"/></svg>Linux</li>
+              <li class="platform-android is-soon" data-i18n="lblAndroidSoon"><svg class="glyph" aria-hidden="true"><use href="#g-phone"/></svg>Android segera hadir</li>
+            </ul>
+            <div class="project-actions">
+              <a class="button button-secondary" href="https://obi-tirips.github.io/crypten-wallet-organizer/id-ID/" data-app-link="crypten-wallet-organizer" data-i18n="btnVisitWebsite">Kunjungi situsnya<svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></a>
+              <a class="button button-ghost" href="https://obi-tirips.github.io/crypten-wallet-organizer/id-ID/#download" data-app-link="crypten-wallet-organizer" aria-label="Unduh Crypten Wallet Organizer" data-i18n-attr="aria-label=btnDownloadWalletOrganizer" data-i18n="btnDownload"><svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>Unduh</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==== Principles ========================================================================================== -->
+  <section class="section" id="principles" aria-labelledby="principles-title">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow tone-workspace" data-i18n="mnuPrinciples"><svg class="glyph" aria-hidden="true"><use href="#g-shield-check"/></svg>Prinsip</p>
+        <h2 id="principles-title" data-i18n="ttlPrinciples">Tiga janji yang sama, setiap kali</h2>
+        <p class="section-lead" data-i18n="txtStatement">Teknologi, informasi, privasi, dan keamanan adalah milik semua orang.</p>
+      </header>
+      <div class="promises">
+        <article class="card promise tone-password" data-reveal>
+          <svg class="glyph promise-mark" aria-hidden="true"><use href="#g-padlock"/></svg>
+          <h3 class="promise-word" data-i18n="ttlPrivate">Privat</h3>
+          <p class="promise-text" data-i18n="txtPrivate">Milik Anda tetap milik Anda. Data Anda dienkripsi dengan kunci Anda, dan hanya Anda yang memegangnya — bukan saya, bukan siapa pun.</p>
+          <ul class="promise-list">
+            <li data-i18n="lblOffline"><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg>Bekerja offline, di perangkat Anda sendiri</li>
+            <li data-i18n="lblNothingSent"><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg>Tidak ada yang dikumpulkan atau dikirim</li>
+            <li data-i18n="lblNoAccount"><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg>Tidak perlu membuat akun</li>
+          </ul>
+        </article>
+        <article class="card promise tone-workspace" data-reveal>
+          <svg class="glyph promise-mark" aria-hidden="true"><use href="#g-heart"/></svg>
+          <h3 class="promise-word" data-i18n="ttlFree">Gratis</h3>
+          <p class="promise-text" data-i18n="txtFree">Alat terbaik tidak seharusnya bergantung pada berapa yang bisa Anda bayar. Semua yang saya buat gratis untuk siapa saja, di mana saja, selamanya.</p>
+          <ul class="promise-list">
+            <li data-i18n="lblNoPrice"><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg>Tanpa harga, tanpa langganan</li>
+            <li data-i18n="lblPriceNoAds"><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg>Tanpa iklan, tanpa pelacakan</li>
+            <li data-i18n="lblPriceDonations"><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg>Donasi diterima dengan senang hati, tidak pernah wajib</li>
+          </ul>
+        </article>
+        <article class="card promise tone-brand" data-reveal>
+          <svg class="glyph promise-mark" aria-hidden="true"><use href="#g-code"/></svg>
+          <h3 class="promise-word" data-i18n="ttlOpen">Terbuka</h3>
+          <p class="promise-text" data-i18n="txtOpen">Perangkat lunak yang menjaga kebebasan Anda seharusnya terbuka bagi mata semua orang: untuk dibaca, diperiksa, dan dikembangkan.</p>
+          <ul class="promise-list">
+            <li data-i18n="lblOpenStandards"><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg>Standar terbuka, tidak ada rahasia</li>
+            <li data-i18n="lblSigned"><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg>Setiap unduhan ditandatangani</li>
+            <li data-i18n="lblNoPermission"><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg>Tidak perlu meminta izin</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==== About: Obi's own words ============================================================================== -->
+  <section class="section about" id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-side">
+          <header class="section-head section-head-start" data-reveal>
+            <p class="eyebrow tone-password" data-i18n="btnOwnWords"><svg class="glyph" aria-hidden="true"><use href="#g-heart"/></svg>Dengan kata-kata saya sendiri</p>
+            <h2 id="about-title" data-i18n="ttlPath">Jalan <span class="obi-name">yang kita pilih</span></h2>
+          </header>
+          <p class="about-lead" data-reveal data-i18n="txtAboutLead">Seorang pencinta teknologi — dan sebuah janji.</p>
+          <p class="about-text" data-reveal data-i18n="txtAbout">Saya seorang pencinta teknologi yang membangun alat-alat yang dibutuhkan kebebasan — dan memberikannya kepada semua orang, gratis.</p>
+          <div class="expertise" data-reveal>
+            <p class="expertise-label" id="expertise-label" data-i18n="lblSpecialized">Keahlian</p>
+            <ul class="expertise-list" aria-labelledby="expertise-label">
+              <li class="tone-key" data-i18n="lblCryptography"><svg class="glyph" aria-hidden="true"><use href="#g-key"/></svg>Kriptografi</li>
+              <li class="tone-workspace" data-i18n="lblDigitalSecurity"><svg class="glyph" aria-hidden="true"><use href="#g-shield-check"/></svg>Keamanan digital</li>
+              <li class="tone-brand" data-i18n="lblDecentralizedSystems"><svg class="glyph" aria-hidden="true"><use href="#g-network"/></svg>Sistem terdesentralisasi</li>
+              <li class="tone-encryption" data-i18n="lblFinancialSystems"><svg class="glyph" aria-hidden="true"><use href="#g-layers"/></svg>Sistem keuangan</li>
+            </ul>
+          </div>
+        </div>
+        <div class="chapters">
+          <article class="chapter tone-danger" data-reveal>
+            <span class="chapter-number" aria-hidden="true">I</span>
+            <div class="chapter-body">
+              <h3 data-i18n="ttlChapterSystem">Sistem berusia ribuan tahun</h3>
+              <p data-i18n="txtChapterSystem">Pemerintah telah menjadi korup tanpa bisa diperbaiki. Cara kita diperintah adalah sistem berusia ribuan tahun, dan harus diganti dengan sesuatu yang lebih baik — sebelum ia memperbudak umat manusia lebih jauh lagi, dan sebelum ia menghapus kita dari muka Bumi, bersama planet ini dan segala yang hidup di atasnya.</p>
+            </div>
+          </article>
+          <article class="chapter tone-encryption" data-reveal>
+            <span class="chapter-number" aria-hidden="true">II</span>
+            <div class="chapter-body">
+              <h3 data-i18n="ttlChapterGovernment">Pemerintah bukan teman Anda</h3>
+              <p data-i18n="txtChapterGovernment">Tidak di mana pun di dunia. Pemerintah sudah lepas kendali, dan mereka memerintah untuk diri sendiri. Mereka memanipulasi dan memecah belah kita — rakyat. Mereka mengambil uang hasil kerja keras Anda dan memberikannya kepada diri mereka sendiri, kepada korporasi raksasa, kepada para elite, dan kepada proyek-proyek yang sia-sia; sisanya, kalau ada, menetes sampai ke orang miskin.</p>
+              <p class="chapter-turn" data-i18n="txtChapterGovernmentTurn">Mereka menguasai sebagian besar ekonomi. <strong>Tetapi tidak mata uang kripto.</strong></p>
+            </div>
+          </article>
+          <article class="chapter tone-password" data-reveal>
+            <span class="chapter-number" aria-hidden="true">III</span>
+            <div class="chapter-body">
+              <h3 data-i18n="ttlChapterSpirit">Jiwa kita harus mengejar</h3>
+              <p class="chapter-quote" data-i18n="txtChapterSpiritQuote">Setiap teknologi bisa dipakai untuk kebaikan atau kejahatan.</p>
+              <p data-i18n="txtChapterSpirit">Umat manusia sudah maju jauh secara teknologi, tetapi hanya sedikit secara rohani — dan karakter serta jiwa kita harus tumbuh sama besarnya. Sebagai manusia, kita harus bertanya pada diri sendiri jalan mana yang kita tempuh, dan apa yang kita pilih.</p>
+            </div>
+          </article>
+          <article class="chapter tone-workspace" data-reveal>
+            <span class="chapter-number" aria-hidden="true">IV</span>
+            <div class="chapter-body">
+              <h3 data-i18n="ttlChapterFreedom">Kebebasan, dibangun dalam kode</h3>
+              <p data-i18n="txtChapterFreedom">Saya akan melakukan segala yang saya bisa untuk membawa kebebasan kepada umat manusia — melalui teknologi, melalui anonimitas, melalui kemandirian. Bukan dengan memintanya, melainkan dengan membangunnya, dan memberikannya kepada semua orang, gratis.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="awaken">
+        <p class="awaken-call" data-reveal data-i18n="ttlAwaken">Buka mata Anda.<br><span class="awaken-accent">Bangunlah.</span></p>
+        <ul class="before-lines">
+          <li data-i18n="txtBeforeFreedom">Sebelum mereka merampas <strong>kebebasan Anda.</strong></li>
+          <li data-i18n="txtBeforeLife">Sebelum mereka menguasai <strong>hidup Anda.</strong></li>
+          <li data-i18n="txtBeforeTrade">Sebelum mereka menentukan <strong>apa yang boleh Anda beli dan jual.</strong></li>
+          <li data-i18n="txtBeforeBank">Sebelum mereka menguasai <strong>rekening bank Anda.</strong></li>
+        </ul>
+      </div>
+
+      <blockquote class="creed" data-reveal>
+        <p class="creed-line" data-i18n="txtCreed">Pengetahuan dan teknologi adalah kebebasan kita.</p>
+        <p class="creed-call" data-i18n="txtCreedCall">Percayalah. <strong>Lawan sistem mereka.</strong> Jangan menerimanya. Jangan mengadopsinya.</p>
+        <footer class="signature">— Obi Tirips</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ==== What is coming ====================================================================================== -->
+  <section class="section" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow tone-workspace" data-i18n="lblComing"><svg class="glyph" aria-hidden="true"><use href="#g-compass"/></svg>Yang akan datang</p>
+        <h2 id="next-title" data-i18n="ttlSmallStep">Perangkat lunak ini hanyalah langkah kecil</h2>
+        <p class="section-lead" data-i18n="txtSmallStep">— dari apa yang akan segera datang.</p>
+      </header>
+      <article class="neuralchain tone-workspace" aria-labelledby="neuralchain-title" data-reveal>
+        <div class="neuralchain-inner">
+          <div class="neuralchain-head">
+            <div class="neuralchain-copy">
+              <p class="eyebrow tone-workspace" data-i18n="lblSurprise"><svg class="glyph" aria-hidden="true"><use href="#g-network"/></svg>Kejutan besar · pertengahan 2027</p>
+              <h3 class="neuralchain-title" id="neuralchain-title">Neuralchain</h3>
+              <p class="neuralchain-tagline" data-i18n="ttlNeuralchainTagline">Konsep baru. Arsitektur baru. Evolusi blockchain.</p>
+              <p class="neuralchain-text" data-i18n="txtNeuralchain">Sistem keuangan mata uang kripto pascakuantum (PQC) yang baru — terdesentralisasi, sumber terbuka, dan gratis, untuk Anda semua. Saya yakin rencana para elite berikutnya adalah krisis keuangan besar dan masa ketidakstabilan global. Neuralchain dimaksudkan siap sebelum itu datang, supaya Anda memegang apa yang menjadi milik Anda, di jaringan yang bukan milik siapa pun.</p>
+            </div>
+            <svg class="neural-net" viewBox="0 0 400 240" aria-hidden="true" focusable="false">
+              <g class="net-links">
+                <path d="M50 50 L200 30 M50 50 L200 90 M50 50 L200 150 M50 50 L200 210"/>
+                <path d="M50 120 L200 30 M50 120 L200 90 M50 120 L200 150 M50 120 L200 210"/>
+                <path d="M50 190 L200 30 M50 190 L200 90 M50 190 L200 150 M50 190 L200 210"/>
+                <path d="M200 30 L350 50 M200 30 L350 120 M200 30 L350 190"/>
+                <path d="M200 90 L350 50 M200 90 L350 120 M200 90 L350 190"/>
+                <path d="M200 150 L350 50 M200 150 L350 120 M200 150 L350 190"/>
+                <path d="M200 210 L350 50 M200 210 L350 120 M200 210 L350 190"/>
+              </g>
+              <g class="net-pulses">
+                <path d="M50 120 L200 30 L350 120" pathLength="100"/>
+                <path d="M50 50 L200 150 L350 50" pathLength="100"/>
+                <path d="M50 190 L200 90 L350 190" pathLength="100"/>
+                <path d="M50 120 L200 210 L350 120" pathLength="100"/>
+              </g>
+              <g class="net-nodes">
+                <circle cx="50" cy="50" r="8"/>
+                <circle cx="50" cy="120" r="8"/>
+                <circle cx="50" cy="190" r="8"/>
+                <circle cx="200" cy="30" r="8"/>
+                <circle cx="200" cy="90" r="8"/>
+                <circle cx="200" cy="150" r="8"/>
+                <circle cx="200" cy="210" r="8"/>
+                <circle cx="350" cy="50" r="8"/>
+                <circle cx="350" cy="120" r="8"/>
+                <circle cx="350" cy="190" r="8"/>
+              </g>
+            </svg>
+          </div>
+          <ul class="neural-points">
+            <li class="tone-key"><svg class="glyph" aria-hidden="true"><use href="#g-shield-check"/></svg><span data-i18n="txtNcSignatures"><strong data-i18n="ttlNcSignatures">Tanda tangan pascakuantum</strong> ML-DSA-87, dibuat untuk bertahan dari komputer kuantum.</span></li>
+            <li class="tone-workspace"><svg class="glyph" aria-hidden="true"><use href="#g-refresh"/></svg><span data-i18n="txtNcUpgradeable"><strong data-i18n="ttlNcUpgradeable">Kriptografi yang bisa ditingkatkan</strong> Algoritmenya bisa diganti tanpa membahayakan jaringan.</span></li>
+            <li class="tone-password"><svg class="glyph" aria-hidden="true"><use href="#g-shield-lock"/></svg><span data-i18n="txtNcConsensus"><strong data-i18n="ttlNcConsensus">Konsensus yang sangat aman</strong> Cara jaringan mencapai kesepakatan dirancang, pertama-tama, untuk aman.</span></li>
+            <li class="tone-encryption"><svg class="glyph" aria-hidden="true"><use href="#g-key"/></svg><span data-i18n="txtNcHeritage"><strong data-i18n="ttlNcHeritage">Warisan dan suksesi</strong> Apa yang Anda miliki bisa diwariskan kepada orang-orang yang Anda pilih.</span></li>
+            <li class="tone-decryption"><svg class="glyph" aria-hidden="true"><use href="#g-bolt"/></svg><span data-i18n="txtNcTransactions"><strong data-i18n="ttlNcTransactions">Instan, terjadwal, berulang</strong> Jenis transaksi baru: sekarang juga, pada waktu yang Anda tetapkan, atau berulang kali.</span></li>
+            <li class="tone-brand"><svg class="glyph" aria-hidden="true"><use href="#g-globe"/></svg><span data-i18n="txtNcFree"><strong data-i18n="ttlNcFree">Terdesentralisasi dan bebas</strong> Tanpa pemilik, tanpa penjaga gerbang, tanpa izin yang harus diminta.</span></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==== Donate ============================================================================================== -->
+  <section class="section" id="donate" aria-labelledby="donate-title">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow tone-gold" data-i18n="mnuDonate"><svg class="glyph" aria-hidden="true"><use href="#g-heart"/></svg>Donasi</p>
+        <h2 id="donate-title" data-i18n="ttlDonate">Dukung karya ini</h2>
+        <p class="section-lead" data-i18n="txtDonate">Semua yang saya buat gratis digunakan. Donasi dalam Bitcoin, Ethereum, USDC, atau Solana membuatnya terus berjalan.</p>
+      </header>
+
+      <div class="donate">
+        <div class="donate-why" data-reveal>
+          <div class="donate-why-main">
+            <div class="thanks">
+              <img src="../img/donate-192.webp" width="96" height="96" alt="" loading="lazy" decoding="async">
+              <div>
+                <h3 data-i18n="ttlThanks">Terima kasih telah berdiri bersama kebebasan</h3>
+                <p data-i18n="txtThanks">Di balik proyek-proyek ini ada pengalaman bertahun-tahun di banyak bidang komputasi, di antaranya kriptografi dan AI. Setiap donasi, berapa pun besarnya, memberi tahu saya bahwa pekerjaan ini penting bagi Anda — dan itulah yang membuat saya terus maju.</p>
+              </div>
+            </div>
+            <p class="notice tone-gold"><svg class="glyph" aria-hidden="true"><use href="#g-heart"/></svg><span data-i18n="txtLove">Jika salah satu alat ini sudah mendapat tempat di perangkat Anda, tunjukkan bahwa Anda menyukainya. Dukungan Anda sangat saya hargai.</span></p>
+          </div>
+          <div class="donate-why-facts">
+            <h3 class="group-title" data-i18n="ttlMakesPossible">Yang dimungkinkan oleh donasi Anda</h3>
+            <ul class="facts">
+              <li class="tone-workspace">
+                <span class="fact-icon"><svg class="glyph" aria-hidden="true"><use href="#g-refresh"/></svg></span>
+                <div><h4 data-i18n="ttlUpToDate">Selalu terkini</h4><p data-i18n="txtUpToDate">Teknologi dan kriptografi tidak pernah berhenti berkembang. Dukungan Anda menjaga setiap proyek tetap terkini, rilis demi rilis.</p></div>
+              </li>
+              <li class="tone-key">
+                <span class="fact-icon"><svg class="glyph" aria-hidden="true"><use href="#g-gear"/></svg></span>
+                <div><h4 data-i18n="ttlAnswers">Jawaban dan perbaikan</h4><p data-i18n="txtAnswers">Setiap email yang dijawab dan setiap bug yang diperbaiki membutuhkan waktu dan ketelitian. Dukungan Anda memberi saya waktu itu.</p></div>
+              </li>
+              <li class="tone-password">
+                <span class="fact-icon"><svg class="glyph" aria-hidden="true"><use href="#g-layers"/></svg></span>
+                <div><h4 data-i18n="ttlComesNext">Yang datang berikutnya</h4><p data-i18n="txtComesNext">Dukungan itu membantu saya terus membangun: versi yang lebih baik dari yang ada di sini, dan setelahnya Neuralchain.</p></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="donate-how" data-reveal>
+          <h3 class="group-title" data-i18n="ttlHowToDonate">Cara berdonasi</h3>
+          <p class="muted" data-i18n="txtHowToDonate">Pindai kode dengan aplikasi dompet Anda, atau salin alamatnya. Kirim hanya mata uang kripto yang disebut kartu itu, di jaringan yang disebutnya: koin yang dikirim lewat jaringan lain bisa hilang selamanya.</p>
+
+          <div class="tabs wallet-menu" data-tabs="wallet" data-qr-label="Kode QR alamat {name}" data-i18n-attr="data-qr-label=altQrCode">
+            <div class="tablist coin-list" role="tablist" aria-label="Mata uang kripto" data-i18n-attr="aria-label=altCoins" aria-orientation="vertical">
+              <button class="tab coin" type="button" role="tab" id="coin-bitcoin" aria-controls="wallet-bitcoin" aria-selected="true"><span class="coin-ticker">BTC</span><span class="coin-name">Bitcoin</span></button>
+              <button class="tab coin" type="button" role="tab" id="coin-ethereum" aria-controls="wallet-ethereum" aria-selected="false" tabindex="-1"><span class="coin-ticker">ETH</span><span class="coin-name">Ethereum USDC</span></button>
+              <button class="tab coin" type="button" role="tab" id="coin-solana" aria-controls="wallet-solana" aria-selected="false" tabindex="-1"><span class="coin-ticker">SOL</span><span class="coin-name">Solana</span></button>
+            </div>
+
+            <!-- The wallets of Crypten's support.yaml, in its order: the same on every one of our websites. -->
+            <article class="tabpanel wallet" role="tabpanel" id="wallet-bitcoin" aria-labelledby="coin-bitcoin">
+              <div class="wallet-qr" data-qr></div>
+              <div class="wallet-body">
+                <h4 class="wallet-name">Bitcoin</h4>
+                <p class="wallet-network"><bdi>Bitcoin mainnet</bdi></p>
+                <code class="wallet-address" id="address-bitcoin">bc1qkau5dwwvnjw7x8rs0eae4mjdedsudwcnvp08qa</code>
+                <button class="button button-secondary copy" type="button" data-copy="#address-bitcoin" data-copied="Alamat Bitcoin telah disalin." data-i18n-attr="data-copied=msgCopiedBitcoin"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyAddress">Salin alamat</span></button>
+              </div>
+            </article>
+            <article class="tabpanel wallet" role="tabpanel" id="wallet-ethereum" aria-labelledby="coin-ethereum">
+              <div class="wallet-qr" data-qr></div>
+              <div class="wallet-body">
+                <h4 class="wallet-name">Ethereum USDC</h4>
+                <p class="wallet-network"><bdi>Ethereum mainnet (ERC-20)</bdi></p>
+                <code class="wallet-address" id="address-ethereum">0x5a12B72aC43De48F218ca638AC3fa3A1c145158B</code>
+                <button class="button button-secondary copy" type="button" data-copy="#address-ethereum" data-copied="Alamat Ethereum USDC telah disalin." data-i18n-attr="data-copied=msgCopiedEthereum"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyAddress">Salin alamat</span></button>
+              </div>
+            </article>
+            <article class="tabpanel wallet" role="tabpanel" id="wallet-solana" aria-labelledby="coin-solana">
+              <div class="wallet-qr" data-qr></div>
+              <div class="wallet-body">
+                <h4 class="wallet-name">Solana</h4>
+                <p class="wallet-network"><bdi>Solana mainnet</bdi></p>
+                <code class="wallet-address" id="address-solana">GLFXSGpupRF4ash1K8Z64Xp4jX7pZscgNhxnVZz4D678</code>
+                <button class="button button-secondary copy" type="button" data-copy="#address-solana" data-copied="Alamat Solana telah disalin." data-i18n-attr="data-copied=msgCopiedSolana"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyAddress">Salin alamat</span></button>
+              </div>
+            </article>
+          </div>
+
+          <div class="fingerprint">
+            <h3 class="group-title" data-i18n="ttlCheckAddresses">Periksa alamatnya</h3>
+            <p class="muted" data-i18n="txtFingerprint">Setiap salinan Crypten membawa alamat-alamat yang sama ini, alamat kontak saya, dan nama saya, lalu memeriksanya dengan sidik jari SHA3-512 ini setiap kali dimulai. Situs web ketiga proyek juga menampilkannya:</p>
+            <code class="hash" id="donation-hash">e310e1077aed007694ed157eb94a84b4ae3da326c01ac47dca0bcd46eb9d6f6b9ccbf82a93d7be09424b7edd4ce10a5b5c0584404400513f4114c0d64cbc7b21</code>
+            <button class="button button-ghost copy" type="button" data-copy="#donation-hash" data-copied="Sidik jari telah disalin." data-i18n-attr="data-copied=msgCopiedFingerprint"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyFingerprint">Salin sidik jari</span></button>
+            <p class="fingerprint-note" data-i18n="txtOnlyHere"><svg class="glyph" aria-hidden="true"><use href="#g-shield-check"/></svg>Berdonasilah hanya ke alamat di halaman ini atau di situs web milik proyek-proyek itu sendiri. Alamat yang dikirimkan seseorang kepada Anda bukan milik saya.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="refunds card tone-workspace" data-reveal>
+        <div class="refunds-head">
+          <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-swap"/></svg></span>
+          <div>
+            <h3 data-i18n="ttlRefunds">Mengirim terlalu banyak, atau jumlah yang salah?</h3>
+            <p class="refunds-lead" data-i18n="txtRefundsLead">Tidak perlu khawatir, dan jangan panik: Anda punya waktu 30 hari untuk memintanya kembali.</p>
+          </div>
+        </div>
+        <p data-i18n="txtRefunds">Tulis email kepada saya — di <a href="#contact" data-i18n-part="contact" data-i18n="mnuContact">Kontak</a>, pilih "Permintaan untuk mengubah donasi" — dan beri tahu saya apa yang salah: Anda mengirim terlalu banyak, jumlah yang salah, atau berubah pikiran. Saya mengirimkannya kembali kepada Anda.</p>
+        <h4 data-i18n="ttlRules">Aturannya</h4>
+        <ol class="rules">
+          <li data-i18n="txtRuleDays">Tulis kepada saya dalam 30 hari sejak hari Anda mengirim donasi.</li>
+          <li data-i18n="txtRuleTransaction">Kirimkan ID transaksi donasi tersebut kepada saya.</li>
+          <li data-i18n="txtRuleAddress">Kirimkan kepada saya alamat dompet tempat Anda mengirimnya — sama dengan yang ditunjukkan transaksi.</li>
+          <li data-i18n="txtRuleBack">Saya mengirimkannya kembali — seluruhnya, atau bagian yang tidak Anda maksudkan — hanya ke alamat yang sama itu.</li>
+        </ol>
+        <p class="muted" data-i18n="txtRefundReason">Mengapa seketat ini: seseorang yang tidak pernah berdonasi bisa saja mengaku memiliki suatu donasi dan meminta agar dikirim kepadanya. ID transaksi dan alamat asalnya menunjukkan bahwa donasi itu milik Anda, dan donasi itu tidak kembali ke tempat lain.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==== Contact ============================================================================================= -->
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow tone-brand" data-i18n="mnuContact"><svg class="glyph" aria-hidden="true"><use href="#g-mail"/></svg>Kontak</p>
+        <h2 id="contact-title" data-i18n="ttlContact">Tulis kepada saya</h2>
+        <p class="section-lead" data-i18n="txtContact">Pertanyaan, bug, ide, atau donasi yang perlu dikembalikan: pilih apa yang Anda tulis dan salin templat emailnya ke pesan baru di program email Anda sendiri.</p>
+      </header>
+      <div class="contact-grid" data-tabs="mail">
+        <div class="contact card tone-brand" data-reveal>
+          <p class="contact-label" data-i18n="lblOnlyAddress">Satu-satunya alamat saya</p>
+          <p class="contact-address"><a id="contact-address" href="mailto:obi.tirips@gmail.com">obi.tirips@gmail.com</a></p>
+          <div class="contact-actions">
+            <button class="button button-primary copy" type="button" data-copy="#contact-address" data-copied="Alamat telah disalin." data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyAddress">Salin alamat</span></button>
+          </div>
+          <div class="topic-picker">
+            <p class="topics-lead" data-i18n="txtTopicsLead">Anda menulis tentang apa? Pilih salah satu untuk melihat templat emailnya.</p>
+            <div class="topics" role="tablist" aria-label="Templat email" data-i18n-attr="aria-label=altTemplates">
+              <button class="topic tone-brand" type="button" role="tab" id="topic-question" aria-controls="template-question" aria-selected="true" data-i18n="lblContactQuestion"><span class="topic-icon" data-i18n-keep><svg class="glyph" aria-hidden="true"><use href="#g-info"/></svg></span>Ajukan pertanyaan<svg class="glyph topic-arrow" aria-hidden="true"><use href="#g-chevron-right"/></svg></button>
+              <button class="topic tone-danger" type="button" role="tab" id="topic-bug" aria-controls="template-bug" aria-selected="false" tabindex="-1" data-i18n="lblContactBug"><span class="topic-icon" data-i18n-keep><svg class="glyph" aria-hidden="true"><use href="#g-warning"/></svg></span>Laporkan bug<svg class="glyph topic-arrow" aria-hidden="true"><use href="#g-chevron-right"/></svg></button>
+              <button class="topic tone-encryption" type="button" role="tab" id="topic-feature" aria-controls="template-feature" aria-selected="false" tabindex="-1" data-i18n="lblContactFeature"><span class="topic-icon" data-i18n-keep><svg class="glyph" aria-hidden="true"><use href="#g-bolt"/></svg></span>Minta fitur<svg class="glyph topic-arrow" aria-hidden="true"><use href="#g-chevron-right"/></svg></button>
+              <button class="topic tone-key" type="button" role="tab" id="topic-change" aria-controls="template-change" aria-selected="false" tabindex="-1" data-i18n="lblContactChange"><span class="topic-icon" data-i18n-keep><svg class="glyph" aria-hidden="true"><use href="#g-swap"/></svg></span>Minta perubahan<svg class="glyph topic-arrow" aria-hidden="true"><use href="#g-chevron-right"/></svg></button>
+              <button class="topic tone-workspace" type="button" role="tab" id="topic-donation" aria-controls="template-donation" aria-selected="false" tabindex="-1" data-i18n="lblContactDonation"><span class="topic-icon" data-i18n-keep><svg class="glyph" aria-hidden="true"><use href="#g-heart"/></svg></span>Permintaan untuk mengubah donasi<svg class="glyph topic-arrow" aria-hidden="true"><use href="#g-chevron-right"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="templates" data-reveal>
+          <article class="card mail-template tabpanel tone-brand" role="tabpanel" id="template-question" aria-labelledby="topic-question" tabindex="0">
+            <p class="template-tag" data-i18n="lblTemplateTag"><svg class="glyph" aria-hidden="true"><use href="#g-mail"/></svg>Templat email — contoh untuk disalin</p>
+            <h3 data-i18n="lblContactQuestion">Ajukan pertanyaan</h3>
+            <p class="template-note" data-i18n="txtTemplateNote">Tidak ada yang dikirim dari halaman ini. Salin alamat, subjek, dan pesannya ke email baru di program email Anda sendiri, jawab pertanyaannya, lalu kirim.</p>
+            <dl class="template">
+              <div class="template-line"><dt data-i18n="lblTo">Kepada</dt><dd><code id="template-question-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-question-to" data-copied="Alamat telah disalin." data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">Salin</span></button></dd></div>
+              <div class="template-line"><dt data-i18n="lblSubject">Subjek</dt><dd><code id="template-question-subject" data-i18n="lblSubjectQuestion">Obi Tirips: pertanyaan</code><button class="button button-ghost copy" type="button" data-copy="#template-question-subject" data-copied="Subjek telah disalin." data-i18n-attr="data-copied=msgCopiedSubject"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">Salin</span></button></dd></div>
+              <div class="template-line template-message"><dt data-i18n="lblMessage">Pesan</dt><dd><pre id="template-question-body" data-i18n="txtContactFormQuestion">Yang ingin Anda ketahui:</pre><button class="button button-ghost copy" type="button" data-copy="#template-question-body" data-copied="Pesan telah disalin." data-i18n-attr="data-copied=msgCopiedMessage"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyMessage">Salin pesan</span></button></dd></div>
+            </dl>
+          </article>
+          <article class="card mail-template tabpanel tone-danger" role="tabpanel" id="template-bug" aria-labelledby="topic-bug" tabindex="0">
+            <p class="template-tag" data-i18n="lblTemplateTag"><svg class="glyph" aria-hidden="true"><use href="#g-mail"/></svg>Templat email — contoh untuk disalin</p>
+            <h3 data-i18n="lblContactBug">Laporkan bug</h3>
+            <p class="template-note" data-i18n="txtTemplateNote">Tidak ada yang dikirim dari halaman ini. Salin alamat, subjek, dan pesannya ke email baru di program email Anda sendiri, jawab pertanyaannya, lalu kirim.</p>
+            <dl class="template">
+              <div class="template-line"><dt data-i18n="lblTo">Kepada</dt><dd><code id="template-bug-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-bug-to" data-copied="Alamat telah disalin." data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">Salin</span></button></dd></div>
+              <div class="template-line"><dt data-i18n="lblSubject">Subjek</dt><dd><code id="template-bug-subject" data-i18n="lblSubjectBug">Obi Tirips: laporan bug</code><button class="button button-ghost copy" type="button" data-copy="#template-bug-subject" data-copied="Subjek telah disalin." data-i18n-attr="data-copied=msgCopiedSubject"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">Salin</span></button></dd></div>
+              <div class="template-line template-message"><dt data-i18n="lblMessage">Pesan</dt><dd><pre id="template-bug-body" data-i18n="txtFormBug">Proyeknya (Crypten, Crypten Notes, atau Crypten Wallet Organizer), versinya, dan sistem Anda:
+
+
+Apa yang terjadi:
+
+
+Apa yang Anda harapkan terjadi:
+
+
+Langkah-langkah agar terjadi lagi:
+1. 
+
+
+Mohon jangan lampirkan kunci, kata sandi, atau dokumen: saya tidak pernah membutuhkannya.</pre><button class="button button-ghost copy" type="button" data-copy="#template-bug-body" data-copied="Pesan telah disalin." data-i18n-attr="data-copied=msgCopiedMessage"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyMessage">Salin pesan</span></button></dd></div>
+            </dl>
+          </article>
+          <article class="card mail-template tabpanel tone-encryption" role="tabpanel" id="template-feature" aria-labelledby="topic-feature" tabindex="0">
+            <p class="template-tag" data-i18n="lblTemplateTag"><svg class="glyph" aria-hidden="true"><use href="#g-mail"/></svg>Templat email — contoh untuk disalin</p>
+            <h3 data-i18n="lblContactFeature">Minta fitur</h3>
+            <p class="template-note" data-i18n="txtTemplateNote">Tidak ada yang dikirim dari halaman ini. Salin alamat, subjek, dan pesannya ke email baru di program email Anda sendiri, jawab pertanyaannya, lalu kirim.</p>
+            <dl class="template">
+              <div class="template-line"><dt data-i18n="lblTo">Kepada</dt><dd><code id="template-feature-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-feature-to" data-copied="Alamat telah disalin." data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">Salin</span></button></dd></div>
+              <div class="template-line"><dt data-i18n="lblSubject">Subjek</dt><dd><code id="template-feature-subject" data-i18n="lblSubjectFeature">Obi Tirips: permintaan fitur</code><button class="button button-ghost copy" type="button" data-copy="#template-feature-subject" data-copied="Subjek telah disalin." data-i18n-attr="data-copied=msgCopiedSubject"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">Salin</span></button></dd></div>
+              <div class="template-line template-message"><dt data-i18n="lblMessage">Pesan</dt><dd><pre id="template-feature-body" data-i18n="txtFormFeature">Proyeknya (Crypten, Crypten Notes, atau Crypten Wallet Organizer), versinya, dan sistem Anda:
+
+
+Fitur yang Anda inginkan:
+
+
+Apa yang akan terbantu olehnya:</pre><button class="button button-ghost copy" type="button" data-copy="#template-feature-body" data-copied="Pesan telah disalin." data-i18n-attr="data-copied=msgCopiedMessage"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyMessage">Salin pesan</span></button></dd></div>
+            </dl>
+          </article>
+          <article class="card mail-template tabpanel tone-key" role="tabpanel" id="template-change" aria-labelledby="topic-change" tabindex="0">
+            <p class="template-tag" data-i18n="lblTemplateTag"><svg class="glyph" aria-hidden="true"><use href="#g-mail"/></svg>Templat email — contoh untuk disalin</p>
+            <h3 data-i18n="lblContactChange">Minta perubahan</h3>
+            <p class="template-note" data-i18n="txtTemplateNote">Tidak ada yang dikirim dari halaman ini. Salin alamat, subjek, dan pesannya ke email baru di program email Anda sendiri, jawab pertanyaannya, lalu kirim.</p>
+            <dl class="template">
+              <div class="template-line"><dt data-i18n="lblTo">Kepada</dt><dd><code id="template-change-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-change-to" data-copied="Alamat telah disalin." data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">Salin</span></button></dd></div>
+              <div class="template-line"><dt data-i18n="lblSubject">Subjek</dt><dd><code id="template-change-subject" data-i18n="lblSubjectChange">Obi Tirips: permintaan perubahan</code><button class="button button-ghost copy" type="button" data-copy="#template-change-subject" data-copied="Subjek telah disalin." data-i18n-attr="data-copied=msgCopiedSubject"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">Salin</span></button></dd></div>
+              <div class="template-line template-message"><dt data-i18n="lblMessage">Pesan</dt><dd><pre id="template-change-body" data-i18n="txtFormChange">Proyeknya (Crypten, Crypten Notes, atau Crypten Wallet Organizer), versinya, dan sistem Anda:
+
+
+Apa yang seharusnya bekerja dengan cara lain:
+
+
+Bagaimana cara kerjanya sekarang, dan mengapa itu menjadi masalah:</pre><button class="button button-ghost copy" type="button" data-copy="#template-change-body" data-copied="Pesan telah disalin." data-i18n-attr="data-copied=msgCopiedMessage"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyMessage">Salin pesan</span></button></dd></div>
+            </dl>
+          </article>
+          <article class="card mail-template tabpanel tone-workspace" role="tabpanel" id="template-donation" aria-labelledby="topic-donation" tabindex="0">
+            <p class="template-tag" data-i18n="lblTemplateTag"><svg class="glyph" aria-hidden="true"><use href="#g-mail"/></svg>Templat email — contoh untuk disalin</p>
+            <h3 data-i18n="lblContactDonation">Permintaan untuk mengubah donasi</h3>
+            <p class="template-note" data-i18n="txtTemplateNote">Tidak ada yang dikirim dari halaman ini. Salin alamat, subjek, dan pesannya ke email baru di program email Anda sendiri, jawab pertanyaannya, lalu kirim.</p>
+            <dl class="template">
+              <div class="template-line"><dt data-i18n="lblTo">Kepada</dt><dd><code id="template-donation-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-donation-to" data-copied="Alamat telah disalin." data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">Salin</span></button></dd></div>
+              <div class="template-line"><dt data-i18n="lblSubject">Subjek</dt><dd><code id="template-donation-subject" data-i18n="lblSubjectDonation">Obi Tirips: permintaan untuk mengubah donasi</code><button class="button button-ghost copy" type="button" data-copy="#template-donation-subject" data-copied="Subjek telah disalin." data-i18n-attr="data-copied=msgCopiedSubject"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">Salin</span></button></dd></div>
+              <div class="template-line template-message"><dt data-i18n="lblMessage">Pesan</dt><dd><pre id="template-donation-body" data-i18n="txtContactFormDonation">ID transaksi donasi:
+
+
+Alamat dompet tempat Anda mengirimnya:
+
+
+Mata uang kripto, dan jaringan tempat Anda mengirimnya:
+
+
+Hari Anda mengirimnya:
+
+
+Apa yang salah, dan apa yang Anda inginkan - seluruhnya kembali, atau bagian yang tidak Anda maksudkan:</pre><button class="button button-ghost copy" type="button" data-copy="#template-donation-body" data-copied="Pesan telah disalin." data-i18n-attr="data-copied=msgCopiedMessage"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyMessage">Salin pesan</span></button></dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+      <aside class="warning contact-warning tone-danger" aria-labelledby="contact-warning-title" data-reveal>
+        <div class="warning-head">
+          <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-warning"/></svg></span>
+          <h3 id="contact-warning-title" data-i18n="ttlBeforeWrite">Sebelum Anda menulis — atau membalas</h3>
+        </div>
+        <p data-i18n="txtNeverAsk">Saya tidak akan pernah meminta kata sandi, kunci, atau data Anda. Tulislah hanya ke alamat di halaman ini, dan selalu periksa dari siapa sebuah pesan benar-benar berasal sebelum Anda membalasnya, membuka tautannya, atau mengunduh apa yang dikirimnya.</p>
+        <p class="muted" data-i18n="txtMistake">Untuk donasi yang terkirim karena keliru, baca dulu <a href="#donate" data-i18n-part="rules" data-i18n="lnkRules">aturannya</a>: di sana tertulis apa yang perlu Anda kirimkan kepada saya.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#home">
+        <img class="brand-photo" src="../img/avatar-96.webp" width="96" height="96" alt="" loading="lazy">
+        <span class="brand-name">Obi Tirips</span>
+      </a>
+      <p data-i18n="ttlGuardian">Penjaga kebebasan.</p>
+      <p class="muted" data-i18n="txtFreeForEveryone">Gratis untuk semua orang, selamanya.</p>
+    </div>
+    <nav class="footer-links" aria-label="Lainnya" data-i18n-attr="aria-label=altFooterMenu">
+      <ul>
+        <li><a href="https://obi-tirips.github.io/crypten/id-ID/" data-app-link="crypten">Crypten</a></li>
+        <li><a href="https://obi-tirips.github.io/crypten-notes/id-ID/" data-app-link="crypten-notes">Crypten Notes</a></li>
+        <li><a href="https://obi-tirips.github.io/crypten-wallet-organizer/id-ID/" data-app-link="crypten-wallet-organizer">Crypten Wallet Organizer</a></li>
+        <li><a href="https://github.com/obi-tirips" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+      <ul>
+        <li><a href="#principles" data-i18n="mnuPrinciples">Prinsip</a></li>
+        <li><a href="#about" data-i18n="mnuAbout">Tentang saya</a></li>
+        <li><a href="#next" data-i18n="mnuNext">Selanjutnya</a></li>
+        <li><a href="#donate" data-i18n="mnuDonate">Donasi</a></li>
+        <li><a href="#contact" data-i18n="mnuContact">Kontak</a></li>
+      </ul>
+    </nav>
+    <p class="footer-note tone-workspace"><svg class="glyph" aria-hidden="true"><use href="#g-shield-check"/></svg><span data-i18n="txtNoCookies">Situs web ini tidak memasang cookie, tidak menjalankan pelacak, dan tidak memuat apa pun dari pihak lain: semua yang Anda lihat berasal dari beberapa filenya sendiri.</span></p>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 Obi Tirips</p>
+    <a class="to-top" href="#home" data-i18n="lnkBackToTop">Kembali ke atas<svg class="glyph" aria-hidden="true"><use href="#g-arrow-up"/></svg></a>
+  </div>
+</footer>
+
+<div class="toast" role="status" aria-live="polite" data-say-copied="Disalin." data-say-copied-label="Disalin" data-say-refused="Peramban Anda tidak mengizinkan halaman menyalinnya: pilih teksnya dan salin sendiri." data-i18n-attr="data-say-copied=msgCopied;data-say-copied-label=lblCopied;data-say-refused=errCopyRefused" data-toast></div>
+</body>
+</html>

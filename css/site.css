@@ -1,0 +1,3219 @@
+/*
+ * Obi Tirips's website, in the look of the Crypten websites: dark first and neon, with a light twin; translucent glass
+ * over a drawn sky; one colour per kind of thing (the tones). Its own colour is gold, the light of the profile picture.
+ * The theme follows the system, or the switch in the top bar. Motion happens only while the system does not ask for less.
+ */
+
+/* ==== Tokens ===================================================================================================== */
+
+:root {
+    color-scheme: dark light;
+    --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, "Helvetica Neue", Roboto, "Noto Sans", Ubuntu, Arial,
+        sans-serif;
+    --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, "Helvetica Neue", Roboto, "Noto Sans", Ubuntu,
+        Arial, sans-serif;
+    --font-mono: ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas, "Liberation Mono", "DejaVu Sans Mono",
+        monospace;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --radius: 22px;
+    --radius-small: 14px;
+    --topbar-height: 72px;
+    /* The brand's button, deep enough for white text on both themes. */
+    --button-top: #2f7cf0;
+    --button-bottom: #1a5fd6;
+
+    /* The dark theme: the default, and all a browser without light-dark() gets. */
+    --bg: #050a17;
+    --text: #e9f0ff;
+    --text-muted: #a3b3d1;
+    --text-dim: #7d8fb2;
+    --glass: rgba(13, 22, 48, 0.66);
+    --glass-strong: rgba(12, 21, 46, 0.94);
+    --glass-line: rgba(130, 165, 255, 0.16);
+    --glass-line-strong: rgba(130, 165, 255, 0.3);
+    --glass-shadow: rgba(0, 0, 0, 0.55);
+    --topbar: rgba(5, 10, 23, 0.68);
+    --code-bg: rgba(3, 8, 20, 0.62);
+    --accent-start: #4da3ff;
+    --accent-end: #a8dcff;
+    --glow-edge: rgba(255, 255, 255, 0.6);
+    --brand: #4da3ff;
+    --brand-text: #74b8ff;
+    --workspace: #3ee08f;
+    --workspace-text: #3ee08f;
+    --encryption: #ffb52e;
+    --encryption-text: #ffbf4d;
+    --decryption: #d3dced;
+    --decryption-text: #d3dced;
+    --key: #3f8cff;
+    --key-text: #74a9ff;
+    --password: #b07cff;
+    --password-text: #c29bff;
+    --danger: #ff5c6c;
+    --danger-text: #ff7d8a;
+}
+
+/* Each colour once, as light-dark(light, dark): the root's colour scheme picks which. */
+@supports (color: light-dark(#000, #fff)) {
+    :root {
+        --bg: light-dark(#f4f8ff, #050a17);
+        --text: light-dark(#0f1b33, #e9f0ff);
+        --text-muted: light-dark(#46577a, #a3b3d1);
+        --text-dim: light-dark(#566582, #7d8fb2);
+        --glass: light-dark(rgba(255, 255, 255, 0.74), rgba(13, 22, 48, 0.66));
+        --glass-strong: light-dark(rgba(255, 255, 255, 0.95), rgba(12, 21, 46, 0.94));
+        --glass-line: light-dark(rgba(40, 80, 160, 0.15), rgba(130, 165, 255, 0.16));
+        --glass-line-strong: light-dark(rgba(40, 80, 160, 0.26), rgba(130, 165, 255, 0.3));
+        --glass-shadow: light-dark(rgba(30, 60, 120, 0.22), rgba(0, 0, 0, 0.55));
+        --topbar: light-dark(rgba(247, 250, 255, 0.76), rgba(5, 10, 23, 0.68));
+        --code-bg: light-dark(rgba(226, 235, 250, 0.75), rgba(3, 8, 20, 0.62));
+        --accent-start: light-dark(#1f6fe5, #4da3ff);
+        --accent-end: light-dark(#3d9bff, #a8dcff);
+        --glow-edge: light-dark(rgba(31, 111, 229, 0.45), rgba(255, 255, 255, 0.6));
+        --brand: light-dark(#1f6fe5, #4da3ff);
+        --brand-text: light-dark(#185abf, #74b8ff);
+        --workspace: light-dark(#0f9a57, #3ee08f);
+        --workspace-text: light-dark(#0b7d46, #3ee08f);
+        --encryption: light-dark(#c47a00, #ffb52e);
+        --encryption-text: light-dark(#9a5f00, #ffbf4d);
+        --decryption: light-dark(#56657e, #d3dced);
+        --decryption-text: light-dark(#46546b, #d3dced);
+        --key: light-dark(#1d63d8, #3f8cff);
+        --key-text: light-dark(#1a56bd, #74a9ff);
+        --password: light-dark(#7b3fe4, #b07cff);
+        --password-text: light-dark(#6a32cc, #c29bff);
+        --danger: light-dark(#d1243a, #ff5c6c);
+        --danger-text: light-dark(#b51f33, #ff7d8a);
+    }
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+}
+
+/* The tones (Tone.java): whatever sits in one takes its colour. */
+:root,
+.tone-brand { --tone: var(--brand); --tone-text: var(--brand-text); }
+.tone-workspace { --tone: var(--workspace); --tone-text: var(--workspace-text); }
+.tone-encryption { --tone: var(--encryption); --tone-text: var(--encryption-text); }
+.tone-decryption { --tone: var(--decryption); --tone-text: var(--decryption-text); }
+.tone-key { --tone: var(--key); --tone-text: var(--key-text); }
+.tone-password { --tone: var(--password); --tone-text: var(--password-text); }
+.tone-danger { --tone: var(--danger); --tone-text: var(--danger-text); }
+
+:root,
+[class*="tone-"] {
+    --tone-fill: color-mix(in srgb, var(--tone) 10%, transparent);
+    --tone-fill-strong: color-mix(in srgb, var(--tone) 18%, transparent);
+    --tone-line: color-mix(in srgb, var(--tone) 45%, transparent);
+    --tone-glow: color-mix(in srgb, var(--tone) 55%, transparent);
+}
+
+@supports (color: light-dark(#000, #fff)) {
+    :root,
+    [class*="tone-"] {
+        --tone-fill: light-dark(color-mix(in srgb, var(--tone) 7%, transparent),
+            color-mix(in srgb, var(--tone) 10%, transparent));
+        --tone-fill-strong: light-dark(color-mix(in srgb, var(--tone) 13%, transparent),
+            color-mix(in srgb, var(--tone) 18%, transparent));
+        --tone-line: light-dark(color-mix(in srgb, var(--tone) 36%, transparent),
+            color-mix(in srgb, var(--tone) 45%, transparent));
+        --tone-glow: light-dark(color-mix(in srgb, var(--tone) 30%, transparent),
+            color-mix(in srgb, var(--tone) 55%, transparent));
+    }
+}
+
+/* Gold: the light of the profile picture. */
+:root {
+    --gold: #ffc861;
+    --gold-text: #ffd27d;
+    --gold-start: #ffb84d;
+    --gold-end: #fff0cc;
+}
+
+@supports (color: light-dark(#000, #fff)) {
+    :root {
+        --gold: light-dark(#b87400, #ffc861);
+        --gold-text: light-dark(#8a5600, #ffd27d);
+        --gold-start: light-dark(#a35f00, #ffb84d);
+        --gold-end: light-dark(#d98a00, #fff0cc);
+    }
+}
+
+.tone-gold { --tone: var(--gold); --tone-text: var(--gold-text); }
+
+@property --angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes circle-edge {
+    to { --angle: 360deg; }
+}
+
+@keyframes sheen {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* ==== Base ======================================================================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--topbar-height) + 16px);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    background: var(--bg);
+    color: var(--text);
+    font: 400 1.0625rem/1.65 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg,
+canvas {
+    display: block;
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+a {
+    color: var(--brand-text);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
+h1, h2, h3, h4 {
+    margin: 0;
+    font-family: var(--font-display);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+}
+
+p {
+    margin: 0;
+    text-wrap: pretty;
+}
+
+ul,
+ol {
+    margin: 0;
+    padding: 0;
+}
+
+code,
+var {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+}
+
+/* Read from its own first letter, whatever the page's direction: on an Arabic, Lebanese or Urdu page a command that ends
+   in <file> showed its last sign at its other end. */
+code {
+    padding: 0.12em 0.42em;
+    border-radius: 6px;
+    background: var(--code-bg);
+    border: 1px solid var(--glass-line);
+    color: var(--text);
+    unicode-bidi: plaintext;
+}
+
+strong {
+    font-weight: 650;
+    color: var(--text);
+}
+
+button {
+    font: inherit;
+}
+
+::selection {
+    background: color-mix(in srgb, var(--brand) 35%, transparent);
+}
+
+:focus-visible {
+    outline: 2px solid var(--tone-text);
+    outline-offset: 3px;
+}
+
+.muted {
+    color: var(--text-muted);
+}
+
+.sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+/* A line icon: thin round strokes on the 24 x 24 grid, in the colour of the text or of its tone. */
+.glyph {
+    width: 1.25em;
+    height: 1.25em;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+}
+
+.skip-link {
+    position: fixed;
+    top: 12px;
+    inset-inline-start: 12px;
+    z-index: 100;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--glass-strong);
+    border: 1px solid var(--glass-line-strong);
+    color: var(--text);
+    font-weight: 600;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+.copy-buffer {
+    position: fixed;
+    top: 0;
+    left: -9999px;
+    opacity: 0;
+}
+
+/* ==== The sky (drawn by site.js, as the app's Backdrop draws it) =================================================== */
+
+.sky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    z-index: -2;
+    pointer-events: none;
+}
+
+.sky-stars {
+    z-index: -1;
+}
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    height: 2px;
+    transform-origin: 0 50%;
+    transform: scaleX(var(--progress, 0));
+    background: linear-gradient(90deg, var(--brand), var(--gold));
+    box-shadow: 0 0 12px color-mix(in srgb, var(--gold) 60%, transparent);
+    pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+    .scroll-progress {
+        animation: progress linear both;
+        animation-timeline: scroll(root);
+    }
+}
+
+@keyframes progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+/* ==== Layout ===================================================================================================== */
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 4vw, 32px);
+}
+
+.section {
+    position: relative;
+    padding-block: clamp(72px, 9vw, 128px);
+}
+
+.section-head {
+    display: grid;
+    /* As wide as the page, never as its longest word. */
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 18px;
+    max-width: 780px;
+    margin: 0 auto clamp(36px, 5vw, 56px);
+    text-align: center;
+}
+
+.section-head-start {
+    justify-items: start;
+    margin-inline: 0;
+    margin-bottom: 0;
+    text-align: start;
+}
+
+.section-head h2 {
+    font-size: clamp(2rem, 1.3rem + 2.6vw, 3.3rem);
+    font-weight: 760;
+    letter-spacing: -0.03em;
+}
+
+.section-lead {
+    max-width: 680px;
+    color: var(--text-muted);
+    font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+}
+
+.group-title {
+    margin-bottom: 18px;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+/* ==== Top bar ==================================================================================================== */
+
+.topbar {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    height: var(--topbar-height);
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.topbar.is-scrolled,
+.nav-open .topbar {
+    background: var(--topbar);
+    border-bottom-color: var(--glass-line);
+    box-shadow: 0 12px 40px -24px var(--glass-shadow);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+}
+
+.nav {
+    --nav-gap: 24px;
+    --nav-link-gap: 4px;
+    --nav-link-padding: 14px;
+    --nav-link-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: var(--nav-gap);
+    height: 100%;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+}
+
+.nav-menu {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--nav-gap);
+}
+
+.nav-links {
+    display: flex;
+    gap: var(--nav-link-gap);
+    margin-inline: auto;
+    list-style: none;
+}
+
+.nav-links a {
+    display: block;
+    padding: 8px var(--nav-link-padding);
+    border-radius: 10px;
+    color: var(--text-muted);
+    font-size: var(--nav-link-size);
+    font-weight: 550;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+/* From the width the bar stands open at (narrower, it folds behind the menu button: "Narrower windows", and the same
+   width in site.js) up to the page's full width, its entries stand closer together: with the longest words, Spanish,
+   Vietnamese and Russian, the last button would be cut off. Russian's need it in every window. */
+@media (max-width: 1279px) {
+    .nav {
+        --nav-gap: 16px;
+        --nav-link-gap: 0;
+        --nav-link-padding: 9px;
+        --nav-link-size: 0.9rem;
+    }
+}
+
+:root:lang(ru) .nav {
+    --nav-gap: 16px;
+    --nav-link-gap: 0;
+    --nav-link-padding: 8px;
+    --nav-link-size: 0.9rem;
+}
+
+.nav-links a:hover {
+    color: var(--text);
+    background: var(--glass);
+}
+
+.nav-links a[aria-current] {
+    color: var(--text);
+    background: var(--tone-fill);
+    box-shadow: inset 0 0 0 1px var(--tone-line);
+}
+
+/* They never give way, however little room there is: made smaller, the button's edges cut its word short. */
+.nav-actions {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 10px;
+}
+
+/* The bar gives its links less room before it breaks its button's word. */
+.nav-actions .button {
+    white-space: nowrap;
+}
+
+.icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-line);
+    background: var(--glass);
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.icon-button:hover {
+    border-color: var(--tone-line);
+    color: var(--tone-text);
+    box-shadow: 0 0 20px -8px var(--tone-glow);
+}
+
+.icon-button .glyph {
+    width: 22px;
+    height: 22px;
+}
+
+.nav-toggle {
+    display: none;
+    margin-inline-start: auto;
+}
+
+.nav-toggle .icon-shut,
+.nav-open .nav-toggle .icon-open,
+.theme-toggle .icon-moon,
+[data-theme="light"] .theme-toggle .icon-sun {
+    display: none;
+}
+
+.nav-open .nav-toggle .icon-shut,
+[data-theme="light"] .theme-toggle .icon-moon {
+    display: block;
+}
+
+html:not(.js) .copy,
+html:not(.js) .theme-toggle {
+    display: none;
+}
+
+/* ==== Buttons, pills, notices ==================================================================================== */
+
+.button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    /* Words that have no room on one line take a second one: kept to one, the button's own edges cut them short. */
+    padding: 8px 20px;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font: 650 0.95rem/1.2 var(--font-sans);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background-color 0.25s,
+        border-color 0.25s, color 0.25s;
+}
+
+.button .glyph {
+    width: 20px;
+    height: 20px;
+}
+
+.button-primary {
+    color: #fff;
+    background: linear-gradient(180deg, var(--button-top), var(--button-bottom));
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 10px 28px -10px rgba(47, 124, 240, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.button-primary:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px -10px rgba(47, 124, 240, 0.95), 0 0 0 1px rgba(120, 180, 255, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.button-secondary {
+    color: var(--tone-text);
+    background: var(--tone-fill);
+    border-color: var(--tone-line);
+}
+
+.button-secondary:hover {
+    background: var(--tone-fill-strong);
+    box-shadow: 0 10px 28px -14px var(--tone-glow);
+    transform: translateY(-2px);
+}
+
+.button-ghost {
+    color: var(--text);
+    background: var(--glass);
+    border-color: var(--glass-line-strong);
+}
+
+.button-ghost:hover {
+    border-color: var(--tone-line);
+    box-shadow: 0 10px 28px -16px var(--tone-glow);
+    transform: translateY(-2px);
+}
+
+.button:active {
+    transform: translateY(1px);
+}
+
+.button-large {
+    min-height: 54px;
+    padding: 8px 26px;
+    border-radius: 14px;
+    font-size: 1.02rem;
+}
+
+.button.is-done {
+    color: var(--workspace-text);
+    border-color: color-mix(in srgb, var(--workspace) 45%, transparent);
+}
+
+.ripple {
+    position: absolute;
+    z-index: -1;
+    left: var(--rx);
+    top: var(--ry);
+    width: var(--rs);
+    height: var(--rs);
+    margin: calc(var(--rs) / -2) 0 0 calc(var(--rs) / -2);
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.28;
+    transform: scale(0);
+    animation: ripple 0.65s var(--ease) forwards;
+    pointer-events: none;
+}
+
+@keyframes ripple {
+    to { transform: scale(1); opacity: 0; }
+}
+
+.pill,
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-block: 6px;
+    padding-inline: 10px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--tone-line);
+    background: var(--tone-fill);
+    color: var(--tone-text);
+    font-size: 0.82rem;
+    font-weight: 650;
+    letter-spacing: 0.02em;
+}
+
+.eyebrow {
+    padding-inline-start: 11px;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.pill .glyph,
+.eyebrow .glyph {
+    width: 16px;
+    height: 16px;
+}
+
+.notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--radius-small);
+    border: 1px solid var(--tone-line);
+    background: var(--tone-fill);
+    color: var(--text);
+    font-size: 0.95rem;
+}
+
+.notice .glyph {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    color: var(--tone-text);
+}
+
+/* The brand is Obi's picture, round, in its own light. */
+.brand-photo {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    box-shadow: 0 0 16px -2px color-mix(in srgb, var(--gold) 65%, transparent);
+}
+
+.brand-name {
+    white-space: nowrap;
+}
+
+/* ==== Home ======================================================================================================= */
+
+.hero {
+    overflow-x: clip;
+    padding-top: calc(var(--topbar-height) + clamp(28px, 5vw, 72px));
+    padding-bottom: clamp(56px, 8vw, 104px);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 80px);
+}
+
+.hero-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 24px;
+}
+
+.hero-title {
+    font-size: clamp(2.75rem, 1.4rem + 5vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+}
+
+.hero-accent {
+    background: linear-gradient(100deg, var(--gold-start) 8%, var(--gold-end) 45%, var(--gold-start) 82%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: sheen 9s ease-in-out infinite;
+}
+
+.hero-lead {
+    max-width: 600px;
+    color: var(--text-muted);
+    font-size: clamp(1.08rem, 1rem + 0.45vw, 1.28rem);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.hero-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 26px;
+    margin-top: 6px;
+    list-style: none;
+    font-weight: 600;
+}
+
+.hero-platforms li {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hero-platforms .glyph {
+    width: 22px;
+    height: 22px;
+    color: var(--gold);
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--gold) 50%, transparent));
+}
+
+/* ---- The profile card: Obi's picture under the light that circles its edge, a halo turning behind it ---- */
+
+.id-card {
+    position: relative;
+    isolation: isolate;
+    justify-self: end;
+    width: min(100%, 410px);
+    perspective: 1400px;
+}
+
+.id-card::before {
+    content: "";
+    position: absolute;
+    inset: -8% -14% 22%;
+    z-index: -2;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--gold) 34%, transparent), transparent);
+    filter: blur(20px);
+    animation: glow 7s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% { opacity: 0.65; }
+    50% { opacity: 1; }
+}
+
+.id-halo {
+    position: absolute;
+    top: 33%;
+    left: 50%;
+    z-index: -1;
+    width: 142%;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    overflow: visible;
+}
+
+.halo-ring,
+.halo-ticks,
+.halo-arc {
+    fill: none;
+    stroke: var(--gold);
+}
+
+.halo-ring {
+    stroke-width: 1.2;
+    opacity: 0.35;
+}
+
+.halo-ticks {
+    stroke-width: 9;
+    stroke-dasharray: 0.35 2.65;
+    opacity: 0.32;
+}
+
+.halo-arc {
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 22 78;
+    stroke-dashoffset: 47;
+    filter: drop-shadow(0 0 8px var(--gold));
+}
+
+.halo-spark {
+    fill: var(--gold-end);
+    filter: drop-shadow(0 0 8px var(--gold));
+}
+
+.halo-turn {
+    transform-box: view-box;
+    transform-origin: 300px 300px;
+    animation: orbit 90s linear infinite;
+}
+
+.halo-turn-back {
+    animation-duration: 36s;
+    animation-direction: reverse;
+}
+
+@keyframes orbit {
+    to { transform: rotate(360deg); }
+}
+
+.id-frame {
+    position: relative;
+    isolation: isolate;
+    padding: 1.5px;
+    border-radius: 30px;
+    box-shadow: 0 50px 110px -40px color-mix(in srgb, var(--gold) 45%, transparent),
+        0 40px 80px -40px var(--glass-shadow);
+    transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 0.5s var(--ease);
+}
+
+.id-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: conic-gradient(from var(--angle), var(--tone-line) 0 45%, var(--gold) 66%, var(--gold-end) 76%,
+        var(--gold) 84%, var(--tone-line) 94%);
+    animation: circle-edge 9s linear infinite;
+}
+
+.id-face {
+    --face: color-mix(in srgb, var(--bg) 93%, var(--brand));
+    position: relative;
+    overflow: hidden;
+    border-radius: 28.5px;
+    background: var(--face);
+}
+
+/* The light that slides over the card with the pointer (site.js sets --gx and --gy). */
+.id-face::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 240, 205, 0.28), transparent 60%);
+    transition: opacity 0.4s;
+    pointer-events: none;
+}
+
+.id-photo {
+    position: relative;
+}
+
+.id-photo img {
+    width: 100%;
+    aspect-ratio: 1 / 0.94;
+    object-fit: cover;
+    object-position: 50% 0;
+}
+
+.id-photo::after {
+    content: "";
+    position: absolute;
+    inset: 55% 0 -1px;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--face) 78%, transparent) 62%, var(--face));
+}
+
+.id-body {
+    position: relative;
+    padding: 0 26px 22px;
+    margin-top: -44px;
+}
+
+.id-name {
+    font: 780 1.9rem/1.15 var(--font-display);
+    letter-spacing: -0.03em;
+}
+
+.id-role {
+    color: var(--gold-text);
+    font-weight: 650;
+}
+
+.id-facts {
+    margin: 14px 0 0;
+}
+
+.id-facts div {
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 12px;
+    padding-block: 8px;
+    border-top: 1px solid var(--glass-line);
+}
+
+.id-facts dt {
+    color: var(--text-dim);
+    font-size: 0.86rem;
+}
+
+.id-facts dd {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 600;
+}
+
+@media (hover: hover) {
+    .id-card:hover .id-face::after {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    [data-enter] {
+        animation: enter 0.9s var(--ease) both;
+    }
+
+    .hero-copy > :nth-child(2) { animation-delay: 0.08s; }
+    .hero-copy > :nth-child(3) { animation-delay: 0.16s; }
+    .hero-copy > :nth-child(4) { animation-delay: 0.24s; }
+    .hero-copy > :nth-child(5) { animation-delay: 0.32s; }
+
+    .id-card[data-enter] {
+        animation: enter-card 1.2s var(--ease) 0.1s both;
+    }
+}
+
+@keyframes enter {
+    from { opacity: 0; transform: translateY(16px); }
+}
+
+@keyframes enter-card {
+    from { opacity: 0; transform: translateY(26px) scale(0.95); }
+}
+
+/* ==== Cards ====================================================================================================== */
+
+.card {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    padding: clamp(22px, 2.4vw, 30px);
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: var(--radius);
+    border: 1px solid var(--glass-line);
+    background: var(--glass);
+    box-shadow: 0 24px 60px -36px var(--glass-shadow);
+    transition: transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(130% 90% at 0% 0%, var(--tone-fill), transparent 55%);
+}
+
+/* The glow that follows the pointer (site.js sets --mx and --my). */
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0;
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), var(--tone-fill-strong), transparent 60%);
+    transition: opacity 0.35s;
+}
+
+.card h3 {
+    font-size: 1.16rem;
+    font-weight: 680;
+    letter-spacing: -0.01em;
+}
+
+.card p {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+}
+
+.card-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 6px;
+    border-radius: 15px;
+    border: 1px solid var(--tone-line);
+    background: var(--tone-fill);
+    color: var(--tone);
+    box-shadow: 0 0 24px -6px var(--tone-glow), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: box-shadow 0.35s, transform 0.35s var(--ease);
+}
+
+.card-icon .glyph {
+    width: 28px;
+    height: 28px;
+    filter: drop-shadow(0 0 6px var(--tone-glow));
+}
+
+@media (hover: hover) {
+    .card:hover {
+        border-color: var(--tone-line);
+        box-shadow: 0 30px 70px -34px var(--tone-glow);
+        transform: translateY(-4px);
+    }
+
+    .card:hover::after {
+        opacity: 1;
+    }
+
+    .card:hover .card-icon {
+        box-shadow: 0 0 34px -2px var(--tone-glow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        transform: scale(1.06);
+    }
+}
+
+/* ==== Projects =================================================================================================== */
+
+/* The first one across the page, its window beside its words; the others under it, two to a row. */
+.projects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 2.2vw, 26px);
+}
+
+.project {
+    grid-template-rows: auto 1fr;
+    gap: 0;
+    padding: 0;
+    border-color: var(--tone-line);
+}
+
+.project-shot {
+    overflow: hidden;
+}
+
+.project-shot img {
+    width: 100%;
+    aspect-ratio: 960 / 432;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease);
+}
+
+.project-body {
+    position: relative;
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 12px;
+    padding: 0 clamp(20px, 2.6vw, 32px) clamp(22px, 2.6vw, 32px);
+}
+
+.project-icon {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    margin: -46px 0 4px;
+    border-radius: 21px;
+    box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.6), 0 0 30px -6px var(--tone-glow);
+}
+
+.card.project h3 {
+    font-size: clamp(1.45rem, 1.2rem + 0.9vw, 1.9rem);
+    font-weight: 760;
+    letter-spacing: -0.025em;
+}
+
+.card .project-what {
+    color: var(--tone-text);
+    font-size: 1.02rem;
+    font-weight: 620;
+}
+
+.platforms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin-top: 2px;
+    list-style: none;
+    font-size: 0.94rem;
+    font-weight: 600;
+}
+
+.platforms li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.platforms .glyph {
+    width: 18px;
+    height: 18px;
+    color: var(--tone);
+}
+
+.platforms .is-soon {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.platforms .is-soon .glyph {
+    color: var(--text-dim);
+}
+
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-self: end;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+@media (hover: hover) {
+    .project:hover .project-shot img {
+        transform: scale(1.035);
+    }
+}
+
+/* As long as the others stand two to a row (.projects becomes one column at 720). */
+@media (min-width: 721px) {
+    .project-lead {
+        grid-column: 1 / -1;
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        grid-template-rows: auto;
+        align-content: stretch;
+    }
+
+    .project-lead .project-shot {
+        order: 1;
+    }
+
+    .project-lead .project-shot img {
+        height: 100%;
+        min-height: clamp(340px, 34vw, 400px);
+        aspect-ratio: auto;
+        object-position: 22% 50%;
+    }
+
+    .project-lead .project-body {
+        align-content: center;
+        padding: clamp(28px, 3.4vw, 46px);
+    }
+
+    .project-lead .project-icon {
+        margin: 0 0 6px;
+    }
+}
+
+.warning {
+    display: grid;
+    gap: 16px;
+    margin-top: clamp(20px, 3vw, 28px);
+    padding: clamp(22px, 3vw, 34px);
+    border-radius: var(--radius);
+    border: 1px solid var(--tone-line);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--danger) 11%, var(--glass)), var(--glass));
+    box-shadow: 0 0 60px -30px var(--tone-glow);
+}
+
+.warning-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.warning-head .card-icon {
+    flex: none;
+    margin: 0;
+}
+
+.warning-head h3 {
+    color: var(--tone-text);
+    font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+}
+
+.tabs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+}
+
+.tab {
+    padding: 11px 18px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.tab:hover {
+    color: var(--text);
+}
+
+.tab[aria-selected="true"] {
+    border-color: var(--tone-line);
+    background: var(--tone-fill-strong);
+    color: var(--text);
+    box-shadow: 0 0 22px -8px var(--tone-glow);
+}
+
+html:not(.js) .tablist {
+    display: none;
+}
+
+.tabpanel:focus-visible {
+    outline-offset: 6px;
+    border-radius: 12px;
+}
+
+/* ==== Principles ================================================================================================= */
+
+.promises {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2.2vw, 26px);
+}
+
+.promise {
+    gap: 16px;
+    padding: clamp(26px, 3vw, 38px);
+}
+
+/* The promise's sign, drawn large and cut by the card's corner. */
+.promise-mark {
+    position: absolute;
+    top: -22px;
+    inset-inline-end: -22px;
+    z-index: -1;
+    /* As the word beside it grows, so that it never reaches the text under both. */
+    width: clamp(112px, 90px + 4.2vw, 144px);
+    height: auto;
+    aspect-ratio: 1;
+    color: var(--tone);
+    stroke-width: 0.8;
+    opacity: 0.3;
+    transition: opacity 0.4s, transform 0.6s var(--ease);
+}
+
+.card .promise-word {
+    padding-bottom: 0.08em;
+    background: linear-gradient(120deg, var(--text) 20%, var(--tone) 85%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: clamp(2.5rem, 1.6rem + 2.4vw, 3.7rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+}
+
+.card .promise-text {
+    color: var(--text);
+    font-size: 1.05rem;
+}
+
+.promise-list {
+    display: grid;
+    align-self: end;
+    gap: 10px;
+    padding-top: 18px;
+    border-top: 1px solid var(--glass-line);
+    list-style: none;
+    color: var(--text-muted);
+    font-size: 0.97rem;
+}
+
+.promise-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.promise-list .glyph {
+    width: 19px;
+    height: 19px;
+    margin-top: 4px;
+    color: var(--tone);
+}
+
+@media (hover: hover) {
+    .promise:hover .promise-mark {
+        opacity: 0.55;
+        transform: scale(1.06) rotate(-3deg);
+    }
+}
+
+/* ==== About: Obi's own words ===================================================================================== */
+
+.about {
+    isolation: isolate;
+}
+
+/* A violet dawn behind the section that turns gold towards its end. */
+.about::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(50% 24% at 12% 10%, color-mix(in srgb, var(--password) 15%, transparent), transparent 70%),
+        radial-gradient(55% 22% at 80% 62%, color-mix(in srgb, var(--danger) 9%, transparent), transparent 70%),
+        radial-gradient(60% 20% at 50% 94%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 70%);
+    /* It fades in and out: no edge shows where the section begins and ends. */
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+    pointer-events: none;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: clamp(32px, 6vw, 88px);
+}
+
+/* It stays beside the chapters while they pass. */
+.about-side {
+    position: sticky;
+    top: calc(var(--topbar-height) + 32px);
+    display: grid;
+    gap: 20px;
+}
+
+.about-side .section-head h2 {
+    font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.2rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+}
+
+.obi-name {
+    background: linear-gradient(100deg, var(--password) 10%, var(--brand) 45%, var(--password) 80%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: sheen 9s ease-in-out infinite;
+}
+
+.about-lead {
+    font: 700 clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem)/1.25 var(--font-display);
+    letter-spacing: -0.02em;
+}
+
+.about-text {
+    color: var(--text-muted);
+    font-size: clamp(1.05rem, 1rem + 0.3vw, 1.18rem);
+}
+
+.expertise {
+    display: grid;
+    gap: 12px;
+}
+
+.expertise-label {
+    color: var(--text-dim);
+    font-size: 0.92rem;
+}
+
+.expertise-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+}
+
+.expertise-list li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 15px 7px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--tone-line);
+    background: var(--tone-fill);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.expertise-list .glyph {
+    width: 18px;
+    height: 18px;
+    color: var(--tone);
+}
+
+/* Four chapters on one thread. */
+.chapters {
+    position: relative;
+    display: grid;
+    gap: clamp(36px, 5vw, 64px);
+}
+
+.chapters::before {
+    content: "";
+    position: absolute;
+    inset-block: 32px;
+    inset-inline-start: 31px;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--danger), var(--encryption) 35%, var(--password) 65%, var(--workspace));
+    opacity: 0.5;
+}
+
+.chapter {
+    position: relative;
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: clamp(18px, 2.6vw, 30px);
+}
+
+.chapter-number {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 1px solid var(--tone-line);
+    background: linear-gradient(var(--tone-fill-strong), var(--tone-fill-strong)), var(--bg);
+    color: var(--tone-text);
+    font: 750 1.2rem/1 var(--font-display);
+    letter-spacing: 0.04em;
+    box-shadow: 0 0 34px -8px var(--tone-glow);
+}
+
+.chapter-body {
+    display: grid;
+    gap: 14px;
+    padding-top: 12px;
+}
+
+.chapter h3 {
+    font-size: clamp(1.45rem, 1.15rem + 1.1vw, 2rem);
+    font-weight: 740;
+    letter-spacing: -0.02em;
+}
+
+.chapter p {
+    color: var(--text-muted);
+    font-size: clamp(1.04rem, 1rem + 0.25vw, 1.16rem);
+    line-height: 1.7;
+}
+
+.chapter .chapter-turn {
+    color: var(--text);
+    font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.chapter-turn strong {
+    color: var(--tone-text);
+}
+
+.chapter .chapter-quote {
+    padding: 14px 20px;
+    border-radius: var(--radius-small);
+    background: var(--tone-fill-strong);
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.55rem);
+    font-weight: 650;
+    line-height: 1.35;
+}
+
+/* The call to wake up, and the lines that light up one after the other as they pass. */
+.awaken {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 88px);
+    margin-top: clamp(96px, 13vw, 190px);
+}
+
+.awaken-call {
+    font: 800 clamp(2.6rem, 1.4rem + 4vw, 4.8rem)/1.04 var(--font-display);
+    letter-spacing: -0.04em;
+}
+
+.awaken-accent {
+    background: linear-gradient(100deg, var(--danger) 10%, var(--encryption) 45%, var(--danger) 80%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: sheen 7s ease-in-out infinite;
+}
+
+.before-lines {
+    display: grid;
+    gap: clamp(18px, 2.4vw, 30px);
+    list-style: none;
+    color: var(--text-muted);
+    font: 600 clamp(1.3rem, 1rem + 1.7vw, 2.3rem)/1.2 var(--font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+
+.before-lines strong {
+    color: var(--danger-text);
+    font-weight: 760;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        .before-lines li {
+            animation: light-up linear both;
+            animation-timeline: view();
+        }
+    }
+}
+
+@keyframes light-up {
+    cover 6% { opacity: 0.2; transform: translateX(var(--from, 26px)); }
+    cover 34%, cover 78% { opacity: 1; transform: none; }
+    cover 100% { opacity: 0.35; transform: none; }
+}
+
+.creed {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    max-width: 960px;
+    margin: clamp(88px, 12vw, 170px) auto 0;
+    text-align: center;
+}
+
+.creed-line {
+    padding-bottom: 0.06em;
+    background: linear-gradient(90deg, var(--gold-start), var(--gold-end) 50%, var(--gold-start));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font: 800 clamp(2.1rem, 1.2rem + 3.4vw, 4rem)/1.1 var(--font-display);
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+.creed-call {
+    color: var(--text-muted);
+    font-size: clamp(1.05rem, 1rem + 0.4vw, 1.25rem);
+}
+
+.signature {
+    position: relative;
+    margin-top: 12px;
+    padding: 0 14px 10px;
+    font: italic 350 clamp(1.5rem, 1.2rem + 1.2vw, 2.2rem)/1.3 var(--font-display);
+    letter-spacing: 0.02em;
+}
+
+.signature::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    box-shadow: 0 0 14px var(--gold);
+}
+
+.creed.is-visible .signature::after {
+    animation: underline 1.2s var(--ease) 0.5s both;
+}
+
+@keyframes underline {
+    from { transform: scaleX(0); }
+}
+
+/* ==== What is coming: Neuralchain, behind a light that circles its edge ========================================== */
+
+.neuralchain {
+    position: relative;
+    isolation: isolate;
+    padding: 1.5px;
+    border-radius: 30px;
+}
+
+.neuralchain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: conic-gradient(from var(--angle), var(--glass-line) 0 40%, var(--workspace) 62%, var(--brand) 72%,
+        var(--password) 82%, var(--glass-line) 94%);
+    animation: circle-edge 8s linear infinite;
+}
+
+.neuralchain-inner {
+    display: grid;
+    gap: clamp(28px, 4vw, 48px);
+    padding: clamp(22px, 4vw, 52px);
+    border-radius: 28.5px;
+    background: var(--glass-strong);
+    box-shadow: 0 50px 120px -60px var(--tone-glow);
+}
+
+.neuralchain-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 56px);
+}
+
+.neuralchain-copy {
+    display: grid;
+    justify-items: start;
+    gap: 16px;
+}
+
+.neuralchain-title {
+    padding-bottom: 0.06em;
+    background: linear-gradient(100deg, var(--workspace) 10%, var(--brand) 40%, var(--password) 65%, var(--workspace) 90%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: clamp(2.4rem, 1.4rem + 4vw, 4.8rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    animation: sheen 10s ease-in-out infinite;
+}
+
+.neuralchain-tagline {
+    font: 650 clamp(1.15rem, 1rem + 0.6vw, 1.45rem)/1.3 var(--font-display);
+}
+
+.neuralchain-text {
+    color: var(--text-muted);
+}
+
+/* A small neural network: signals run from layer to layer. */
+.neural-net {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    color: var(--tone);
+}
+
+.net-links path {
+    fill: none;
+    stroke: var(--tone-line);
+    stroke-width: 1;
+}
+
+.net-pulses path {
+    fill: none;
+    stroke: var(--tone);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 9 191;
+    stroke-dashoffset: 9;
+    filter: drop-shadow(0 0 4px var(--tone));
+    animation: signal 4s linear infinite;
+}
+
+.net-pulses path:nth-child(2) { animation-delay: 1s; stroke: var(--brand); }
+.net-pulses path:nth-child(3) { animation-delay: 2s; stroke: var(--password); }
+.net-pulses path:nth-child(4) { animation-delay: 3s; }
+
+@keyframes signal {
+    to { stroke-dashoffset: -100; }
+}
+
+.net-nodes circle {
+    fill: var(--bg);
+    stroke: var(--tone);
+    stroke-width: 2;
+    filter: drop-shadow(0 0 5px var(--tone-glow));
+}
+
+.net-nodes circle:nth-child(-n + 3) { stroke: var(--brand); }
+.net-nodes circle:nth-child(n + 8) { stroke: var(--password); }
+
+.neural-points {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px clamp(20px, 3vw, 40px);
+    padding-top: clamp(24px, 3vw, 36px);
+    border-top: 1px solid var(--glass-line);
+    list-style: none;
+}
+
+.neural-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    line-height: 1.55;
+}
+
+.neural-points .glyph {
+    width: 26px;
+    height: 26px;
+    margin-top: 1px;
+    color: var(--tone);
+    filter: drop-shadow(0 0 6px var(--tone-glow));
+}
+
+.neural-points strong {
+    display: block;
+    font-size: 1.04rem;
+}
+
+/* ==== Donate ===================================================================================================== */
+
+.donate {
+    display: grid;
+    gap: clamp(16px, 2.5vw, 24px);
+}
+
+.donate-why,
+.donate-how {
+    padding: clamp(22px, 3vw, 36px);
+    border-radius: 28px;
+    border: 1px solid var(--glass-line);
+    background: var(--glass);
+}
+
+.donate-why {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 48px);
+}
+
+.donate-why-main {
+    display: grid;
+    align-content: start;
+    gap: 22px;
+}
+
+.donate-why .group-title,
+.donate-how .group-title {
+    margin: 0;
+    text-align: start;
+}
+
+.thanks {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.thanks img {
+    flex: none;
+    width: 96px;
+    height: 96px;
+    filter: drop-shadow(0 10px 24px rgba(255, 181, 46, 0.35));
+}
+
+.thanks h3 {
+    margin-bottom: 6px;
+    font-size: 1.2rem;
+}
+
+.thanks p {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+}
+
+.donate-why-facts {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+}
+
+.facts {
+    display: grid;
+    gap: 16px;
+    list-style: none;
+}
+
+.facts li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.fact-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid var(--tone-line);
+    background: var(--tone-fill);
+    color: var(--tone);
+}
+
+.fact-icon .glyph {
+    width: 22px;
+    height: 22px;
+}
+
+.facts h4 {
+    margin-bottom: 2px;
+    font-size: 1rem;
+}
+
+.facts p {
+    color: var(--text-muted);
+    font-size: 0.93rem;
+}
+
+.donate-how {
+    display: grid;
+    gap: 18px;
+    container-type: inline-size;
+}
+
+/* The donation menu: the cryptocurrencies down the left, the chosen one's wallet beside them. */
+.wallet-menu {
+    grid-template-columns: 200px minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+}
+
+html:not(.js) .wallet-menu {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.coin-list {
+    display: grid;
+    gap: 6px;
+}
+
+.coin {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    text-align: start;
+}
+
+.coin-ticker {
+    display: inline-grid;
+    place-items: center;
+    min-width: 50px;
+    height: 26px;
+    padding: 0 6px;
+    border-radius: 8px;
+    border: 1px solid var(--tone-line);
+    background: var(--tone-fill);
+    color: var(--tone-text);
+    font: 700 0.72rem/1 var(--font-mono);
+    letter-spacing: 0.04em;
+}
+
+.coin-name {
+    font-weight: 600;
+}
+
+.wallet {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+    padding: 22px;
+    border-radius: 20px;
+    border: 1px solid var(--glass-line);
+    background: var(--glass-strong);
+}
+
+.wallet[hidden] {
+    display: none;
+}
+
+.wallet-qr {
+    width: 220px;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--glass-line), 0 16px 40px -18px rgba(77, 163, 255, 0.6);
+}
+
+.wallet-qr svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Without scripts there is no QR code, and every wallet is shown: the address takes the whole card. */
+html:not(.js) .wallet {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+html:not(.js) .wallet-qr {
+    display: none;
+}
+
+.wallet-body {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    min-width: 0;
+}
+
+.wallet-name {
+    font-size: 1.35rem;
+}
+
+.wallet-network {
+    color: var(--tone-text);
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.wallet-address,
+.hash {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.84rem;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+    word-break: break-all;
+    -webkit-user-select: all;
+    user-select: all;
+}
+.copy {
+    justify-self: start;
+}
+
+/* The QR code beside the address only while the address keeps some 300 px of its own. */
+@container (max-width: 820px) {
+    .wallet {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        text-align: center;
+    }
+
+    .wallet-body {
+        justify-items: center;
+    }
+
+    .wallet-body .copy {
+        justify-self: center;
+    }
+}
+
+@container (max-width: 470px) {
+    .wallet-menu {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .coin-list {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .coin {
+        justify-content: center;
+        padding: 8px 4px;
+    }
+
+    .coin-name {
+        display: none;
+    }
+
+    .coin-ticker {
+        min-width: 0;
+        width: 100%;
+        border: 0;
+        background: none;
+    }
+
+    .wallet-qr {
+        width: min(100%, 240px);
+    }
+}
+
+.fingerprint {
+    display: grid;
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--glass-line);
+}
+
+.fingerprint-note {
+    display: flex;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+.fingerprint-note .glyph {
+    margin-top: 2px;
+    color: var(--workspace);
+}
+
+.refunds {
+    margin-top: clamp(16px, 2.5vw, 24px);
+}
+
+.refunds-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.refunds-head .card-icon {
+    flex: none;
+    margin: 0;
+}
+
+.refunds .refunds-lead {
+    color: var(--tone-text);
+    font-weight: 600;
+}
+
+.refunds h4 {
+    margin-top: 6px;
+}
+
+.rules {
+    display: grid;
+    gap: 8px;
+    padding-inline-start: 1.4em;
+    color: var(--text);
+}
+
+.rules li::marker {
+    color: var(--tone-text);
+    font-weight: 700;
+}
+
+/* ==== Contact ==================================================================================================== */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: clamp(16px, 2.5vw, 24px);
+}
+
+.contact {
+    gap: 16px;
+}
+
+.contact-label {
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    font-weight: 650;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.contact .contact-address {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 1rem + 1.6vw, 2.1rem);
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+}
+
+.contact-address a {
+    background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-decoration: none;
+}
+
+.contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.topics {
+    display: grid;
+    /* Two columns, never three, where the longest topic of any language fits beside its icon and arrow; else one. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(13rem, 34%)), 1fr));
+    gap: 10px;
+    margin-top: 8px;
+    list-style: none;
+}
+
+/* Five topics in two columns: the last one takes its row alone. */
+.topic:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+.topics-lead {
+    margin-top: 4px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* The topics pick the email template beside them (tabs); without scripts every template shows, so they hide. */
+html:not(.js) .topic-picker {
+    display: none;
+}
+
+.topic {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    height: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid var(--glass-line);
+    background: var(--glass-strong);
+    color: var(--text);
+    font-weight: 600;
+    text-align: start;
+    cursor: pointer;
+    transition: border-color 0.25s, transform 0.25s var(--ease), box-shadow 0.25s;
+}
+
+.topic[aria-selected="true"] {
+    border-color: var(--tone-line);
+    background: var(--tone-fill-strong);
+    box-shadow: 0 0 22px -8px var(--tone-glow);
+}
+
+.topic[aria-selected="true"] .topic-arrow {
+    color: var(--tone-text);
+    transform: translateX(3px);
+}
+
+.topic:hover {
+    border-color: var(--tone-line);
+    box-shadow: 0 16px 40px -24px var(--tone-glow);
+    transform: translateY(-2px);
+}
+
+.topic-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--tone-line);
+    background: var(--tone-fill);
+    color: var(--tone);
+}
+
+.topic-icon .glyph {
+    width: 20px;
+    height: 20px;
+}
+
+.topic-arrow {
+    width: 18px;
+    height: 18px;
+    margin-inline-start: auto;
+    color: var(--text-dim);
+    transition: transform 0.25s var(--ease), color 0.25s;
+}
+
+.topic:hover .topic-arrow {
+    color: var(--tone-text);
+    transform: translateX(3px);
+}
+
+/* The email template: an example to copy, never sent from the page. */
+.templates {
+    display: grid;
+    gap: 18px;
+}
+
+.mail-template[hidden] {
+    display: none;
+}
+
+.template-tag {
+    display: inline-flex;
+    justify-self: start;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--tone-line);
+    background: var(--tone-fill);
+    color: var(--tone-text);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.template-tag .glyph {
+    width: 16px;
+    height: 16px;
+}
+
+.template-note {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.template {
+    display: grid;
+    gap: 14px;
+}
+
+.template-line dt {
+    margin-bottom: 6px;
+    color: var(--text-dim);
+    font-size: 0.78rem;
+    font-weight: 650;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.template-line dd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    margin: 0;
+}
+
+.template-line code {
+    flex: 1 1 220px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border-style: dashed;
+    overflow-wrap: anywhere;
+}
+
+.template-message dd {
+    display: grid;
+    justify-items: start;
+}
+
+.template-message pre {
+    justify-self: stretch;
+    max-height: 22em;
+    margin: 0;
+    overflow: auto;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px dashed var(--glass-line);
+    background: var(--code-bg);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.contact-warning {
+    margin-top: clamp(16px, 2.5vw, 24px);
+}
+
+/* ==== Footer ===================================================================================================== */
+
+.footer {
+    margin-top: clamp(24px, 4vw, 48px);
+    border-top: 1px solid var(--glass-line);
+    background: linear-gradient(180deg, var(--glass), transparent 140%);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.35fr 1.3fr;
+    align-items: start;
+    gap: 32px;
+    padding-block: 48px 28px;
+}
+
+.footer-brand {
+    display: grid;
+    gap: 10px;
+}
+
+.footer-links {
+    display: grid;
+    /* Two equal columns, but none narrower than its longest word, which ran into the other one. */
+    grid-template-columns: repeat(2, minmax(min-content, 1fr));
+    gap: 16px;
+}
+
+.footer-links ul {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    list-style: none;
+}
+
+.footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: var(--text);
+}
+
+.footer-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid var(--tone-line);
+    background: var(--tone-fill);
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+.footer-note .glyph {
+    width: 22px;
+    height: 22px;
+    color: var(--tone-text);
+}
+
+.footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 18px max(32px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--glass-line);
+    color: var(--text-dim);
+    font-size: 0.88rem;
+}
+
+.to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+.to-top .glyph {
+    width: 16px;
+    height: 16px;
+}
+
+/* ==== Messages =================================================================================================== */
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    z-index: 80;
+    max-width: calc(100vw - 32px);
+    padding: 12px 18px;
+    border-radius: 14px;
+    border: 1px solid var(--glass-line-strong);
+    background: var(--glass-strong);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-align: center;
+    box-shadow: 0 20px 50px -20px var(--glass-shadow);
+    opacity: 0;
+    transform: translate(-50%, 140%);
+    transition: transform 0.35s var(--ease), opacity 0.35s;
+    pointer-events: none;
+}
+
+.toast.is-shown {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* ==== Appearing as they scroll into view (site.js; only while motion is welcome) ================================== */
+
+.reveal-ready [data-reveal]:not(.is-visible) {
+    opacity: 0;
+}
+
+.reveal-ready [data-reveal].is-visible {
+    animation: reveal 0.8s var(--ease) var(--reveal-delay, 0ms) both;
+}
+
+@keyframes reveal {
+    from { opacity: 0; transform: translateY(24px); }
+}
+
+/* ==== The language menu: left of the theme switch, written by tools/build_pages.py ================================ */
+
+.language-menu {
+    position: relative;
+}
+
+.language-toggle {
+    width: auto;
+    min-width: 44px;
+    padding: 0 10px;
+    grid-auto-flow: column;
+    gap: 6px;
+    list-style: none;
+    font: 600 0.82rem/1 var(--font-sans);
+    /* A code with a region (ur-PK) stays on one line: the hyphen would otherwise break it where the bar is tight. */
+    white-space: nowrap;
+}
+
+.language-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.language-menu[open] > .language-toggle {
+    border-color: var(--glass-line-strong);
+}
+
+.language-list {
+    position: absolute;
+    inset-inline-end: 0;
+    top: calc(100% + 8px);
+    z-index: 60;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    width: max-content;
+    max-width: min(92vw, 460px);
+    max-height: min(70vh, 540px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: var(--radius-small);
+    border: 1px solid var(--glass-line-strong);
+    background: color-mix(in srgb, var(--bg) 94%, var(--brand));
+    box-shadow: 0 24px 60px -20px var(--glass-shadow);
+}
+
+.language-list a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 10px;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    /* Inside the entry: the edge of the list, which scrolls, would cut it off. */
+    outline-offset: -2px;
+}
+
+.language-list a:hover,
+.language-list a:focus-visible {
+    color: var(--text);
+    background: var(--glass);
+}
+
+.language-list a[aria-current] {
+    color: var(--text);
+    background: var(--tone-fill);
+    box-shadow: inset 0 0 0 1px var(--tone-line);
+}
+
+/* Inside a narrow window's menu the list lies over the sections, above the row its button stands in: hung from the
+   button, most of it would lie past the window's edges. */
+@media (max-width: 1099px) {
+    .js .language-toggle {
+        height: 48px;
+    }
+
+    .js .topbar .language-menu {
+        position: static;
+    }
+
+    .js .topbar .language-list {
+        inset-inline: 14px;
+        top: 14px;
+        bottom: 70px;
+        width: auto;
+        max-width: none;
+        max-height: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .language-list a {
+        white-space: normal;
+    }
+}
+
+/* ==== Our projects: a button in the bar, and the projects under it, a card each ======================================= */
+
+.apps-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto;
+    min-width: 44px;
+    padding-inline: 11px 14px;
+    border-color: var(--tone-line);
+    background: var(--tone-fill);
+    color: var(--tone-text);
+    font: 650 0.92rem/1 var(--font-sans);
+    white-space: nowrap;
+}
+
+.apps-toggle:hover,
+.apps-toggle:has(+ .apps-panel:popover-open) {
+    border-color: var(--tone);
+    background: var(--tone-fill-strong);
+    box-shadow: 0 0 24px -8px var(--tone-glow);
+}
+
+/* In a narrow window's menu it takes a row of its own, over the other buttons. */
+@media (max-width: 1099px) {
+    .js .nav-actions {
+        flex-wrap: wrap;
+    }
+
+    .js .apps-toggle {
+        flex: 1 0 100%;
+        min-height: 48px;
+        font-size: 1.02rem;
+    }
+
+    .js .nav-menu .theme-toggle {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+/* A popover of the browser's own: it opens without the script, Esc and a click beside it close it, and it lies over
+   everything, so nothing it stands in cuts it off. As wide as the page and never higher than the window: the cards
+   scroll, their title and the button that closes them stay. Solid, for the page lies under it. */
+.apps-panel {
+    position: fixed;
+    inset: calc(var(--topbar-height) + 8px) 0 auto;
+    width: min(100% - 24px, 1136px);
+    max-height: calc(100dvh - var(--topbar-height) - 20px);
+    margin: 0 auto;
+    padding: 0;
+    overflow: hidden;
+    /* The button's ancestors hide and dim it while a narrow window's menu is shut; never the panel. */
+    visibility: visible;
+    border: 1px solid var(--glass-line-strong);
+    border-radius: 26px;
+    background:
+        radial-gradient(60% 90% at 88% 0, color-mix(in srgb, var(--brand) 16%, transparent), transparent),
+        color-mix(in srgb, var(--bg) 94%, var(--brand));
+    color: var(--text);
+    box-shadow: 0 40px 90px -24px var(--glass-shadow);
+}
+
+.apps-panel:popover-open {
+    display: flex;
+    flex-direction: column;
+}
+
+.apps-panel::backdrop {
+    background: color-mix(in srgb, var(--bg) 58%, transparent);
+}
+
+.apps-head {
+    display: grid;
+    flex: none;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2px 16px;
+    padding: 20px 24px 16px;
+}
+
+.apps-title {
+    margin: 0;
+    font: 750 1.45rem/1.2 var(--font-display);
+    letter-spacing: -0.02em;
+}
+
+.apps-lead {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    line-height: 1.5;
+}
+
+.apps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    min-height: 0;
+    margin: 0;
+    /* Room for a lifted card and its glow, which the edge of a list that scrolls would cut off. */
+    padding: 8px 24px 26px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--glass-line-strong) transparent;
+    list-style: none;
+}
+
+/* ---- A card: the app's banner, its icon over the banner's edge, its name, what it is and where the card leads ---- */
+
+.app-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 100%;
+    padding-bottom: 18px;
+    overflow: hidden;
+    border: 1px solid var(--tone-line);
+    border-radius: 20px;
+    background: linear-gradient(180deg, var(--tone-fill), transparent 80%), var(--glass);
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.25s;
+}
+
+.app-card:hover,
+.app-card:focus-visible {
+    border-color: var(--tone);
+    color: var(--text);
+    box-shadow: 0 22px 44px -22px var(--tone-glow), 0 0 0 1px var(--tone-glow);
+}
+
+.app-card:focus-visible {
+    outline: 2px solid var(--tone);
+    outline-offset: 3px;
+    border-radius: 20px;
+}
+
+.app-banner {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 960 / 432;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease);
+}
+
+.app-icon {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    margin-block: -38px 12px;
+    margin-inline-start: 18px;
+    border-radius: 17px;
+    box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6), 0 0 26px -6px var(--tone-glow);
+}
+
+.app-name,
+.app-what,
+.app-go {
+    margin-inline: 18px;
+}
+
+.app-name {
+    font: 750 1.18rem/1.25 var(--font-display);
+    letter-spacing: -0.015em;
+}
+
+.app-what {
+    margin-block: 5px 14px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.45;
+}
+
+.app-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    color: var(--tone-text);
+    font-size: 0.95rem;
+    font-weight: 650;
+    line-height: 1.3;
+}
+
+.app-go .glyph {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    transition: transform 0.3s var(--ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .apps-panel {
+        opacity: 0;
+        transform: translateY(-14px) scale(0.985);
+        transition: opacity 0.22s, transform 0.32s var(--ease), display 0.32s, overlay 0.32s;
+        transition-behavior: allow-discrete;
+    }
+
+    .apps-panel:popover-open {
+        opacity: 1;
+        transform: none;
+    }
+
+    .apps-panel::backdrop {
+        opacity: 0;
+        transition: opacity 0.28s, display 0.28s, overlay 0.28s;
+        transition-behavior: allow-discrete;
+    }
+
+    .apps-panel:popover-open::backdrop {
+        opacity: 1;
+    }
+
+    @starting-style {
+        .apps-panel:popover-open {
+            opacity: 0;
+            transform: translateY(-14px) scale(0.985);
+        }
+
+        .apps-panel:popover-open::backdrop {
+            opacity: 0;
+        }
+    }
+
+    /* The cards follow the panel one after the other. */
+    .apps-panel:popover-open .apps-grid > li {
+        animation: app-rise 0.5s var(--ease) both;
+    }
+
+    .apps-panel:popover-open .apps-grid > li:nth-child(2) {
+        animation-delay: 0.06s;
+    }
+
+    .apps-panel:popover-open .apps-grid > li:nth-child(3) {
+        animation-delay: 0.12s;
+    }
+
+    @keyframes app-rise {
+        from {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+    }
+
+    .app-card:hover {
+        transform: translateY(-4px);
+    }
+
+    .app-card:hover .app-banner {
+        transform: scale(1.045);
+    }
+
+    .app-card:hover .app-go .glyph {
+        transform: translateX(4px);
+    }
+}
+
+/* Two cards beside each other would leave the third alone: one under the other, as wide as the window. */
+@media (max-width: 820px) {
+    .apps-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        padding: 4px 16px 18px;
+    }
+
+    .apps-head {
+        padding: 14px 16px 12px;
+    }
+
+    .app-banner {
+        aspect-ratio: 960 / 380;
+    }
+}
+
+/* A tablet's one column has room for the banner beside the words. */
+@media (min-width: 560px) and (max-width: 820px) {
+    .app-card {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+        grid-template-rows: auto auto auto 1fr;
+        justify-items: start;
+        padding-bottom: 0;
+    }
+
+    .app-banner {
+        grid-row: 1 / -1;
+        height: 100%;
+        min-height: 168px;
+        aspect-ratio: auto;
+    }
+
+    .app-icon {
+        width: 52px;
+        height: 52px;
+        margin-block: 16px 8px;
+        border-radius: 13px;
+    }
+
+    .app-go {
+        margin-block: auto 16px;
+    }
+}
+
+/* A phone held sideways: the cards need what the sentence above them takes. */
+@media (max-height: 480px) {
+    .apps-lead {
+        display: none;
+    }
+
+    .apps-head {
+        padding-block: 10px 8px;
+    }
+}
+
+/* A browser without popovers would show the panel always, and open. */
+@supports not selector(:popover-open) {
+    .apps-toggle,
+    .apps-panel {
+        display: none;
+    }
+}
+
+/* ==== Narrower windows =========================================================================================== */
+
+/* The menu folds behind its button (the same width in site.js). */
+@media (max-width: 1099px) {
+    .js .nav-toggle {
+        display: inline-grid;
+    }
+
+    .js .nav-menu {
+        position: fixed;
+        top: calc(var(--topbar-height) - 4px);
+        left: 12px;
+        right: 12px;
+        /* Never higher than the window, a phone's held sideways: the entries scroll, the buttons under them stay. */
+        max-height: calc(100dvh - var(--topbar-height) - 8px);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 14px;
+        border-radius: 20px;
+        border: 1px solid var(--glass-line-strong);
+        /* Opaque: the top bar's blur cannot reach through to the page, so glass would let the text show through. */
+        --menu: color-mix(in srgb, var(--bg) 94%, var(--brand));
+        background: var(--menu);
+        box-shadow: 0 30px 80px -20px var(--glass-shadow);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px) scale(0.98);
+        transition: opacity 0.25s, transform 0.25s var(--ease), visibility 0s 0.25s;
+    }
+
+    .js.nav-open .nav-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition: opacity 0.25s, transform 0.25s var(--ease);
+    }
+
+    .js .nav-links {
+        flex-direction: column;
+        min-height: 0;
+        margin: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        /* A line where more entries lie past the edge, for a phone shows no scroll bar: the first two layers move with
+           the entries and cover the lines at the list's two ends. */
+        background:
+            linear-gradient(var(--menu), var(--menu)) top / 100% 3px no-repeat local,
+            linear-gradient(var(--menu), var(--menu)) bottom / 100% 3px no-repeat local,
+            linear-gradient(var(--tone-line), var(--tone-line)) top / 100% 2px no-repeat,
+            linear-gradient(var(--tone-line), var(--tone-line)) bottom / 100% 2px no-repeat;
+    }
+
+    .js .nav-links a {
+        padding: 12px 14px;
+        font-size: 1.05rem;
+        /* Inside the entry: the edges of the list, which scrolls, would cut it off. */
+        outline-offset: -2px;
+    }
+
+    html:not(.js) .topbar {
+        position: absolute;
+        height: auto;
+    }
+
+    html:not(.js) .nav,
+    html:not(.js) .nav-menu,
+    html:not(.js) .nav-links {
+        flex-wrap: wrap;
+    }
+
+    html:not(.js) .nav {
+        padding-block: 12px;
+    }
+}
+
+@media (max-width: 960px) {
+    .promises,
+    .about-grid,
+    .awaken,
+    .neuralchain-head,
+    .donate-why,
+    .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about-side {
+        position: static;
+    }
+
+    /* The card is at its narrowest before the picture moves over the words: a fact's name stands over it. */
+    .id-facts div {
+        display: block;
+    }
+
+    .neural-net {
+        max-width: 460px;
+        justify-self: center;
+    }
+
+    .neural-points {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-note {
+        grid-column: 1 / -1;
+    }
+}
+
+/* The picture first, then the words. */
+@media (max-width: 820px) {
+    .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        text-align: center;
+    }
+
+    .hero-copy {
+        justify-items: center;
+    }
+
+    .hero-actions,
+    .hero-platforms {
+        justify-content: center;
+    }
+
+    .id-card {
+        order: -1;
+        justify-self: center;
+        width: min(100%, 440px);
+        text-align: start;
+    }
+
+    .id-halo {
+        width: 128%;
+    }
+
+    .id-photo img {
+        aspect-ratio: 1 / 0.8;
+    }
+
+    .id-facts {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 18px;
+        padding-top: 14px;
+        border-top: 1px solid var(--glass-line);
+    }
+
+    .id-facts div {
+        display: block;
+        padding: 0;
+        border: 0;
+    }
+
+    .id-facts dd {
+        line-height: 1.35;
+    }
+}
+
+@media (max-width: 720px) {
+    .projects {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    body {
+        font-size: 1rem;
+    }
+
+    /* Where a phone's own font is wider still, a word breaks rather than leave the window. */
+    .hero-title,
+    .section-head h2 {
+        overflow-wrap: anywhere;
+    }
+
+    .hero-actions,
+    .hero-actions .button {
+        width: 100%;
+    }
+
+    .id-body {
+        padding-inline: 20px;
+    }
+
+    .project-actions,
+    .project-actions .button {
+        width: 100%;
+    }
+
+    .chapters::before {
+        inset-block: 22px;
+        inset-inline-start: 21px;
+    }
+
+    .chapter {
+        grid-template-columns: 44px minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .chapter-number {
+        width: 44px;
+        height: 44px;
+        font-size: 1rem;
+    }
+
+    .chapter-body {
+        padding-top: 6px;
+    }
+
+    .neural-points {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .thanks {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .warning-head,
+    .refunds-head {
+        align-items: flex-start;
+    }
+}
+
+/* ==== Languages ================================================================================================== */
+
+/* A browser ends a Korean or a Japanese line after any letter, inside a word too: Korean breaks between its words,
+   Japanese between its phrases where the browser knows them. */
+:root:lang(ko) {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+:root:lang(ja) {
+    word-break: auto-phrase;
+    line-break: strict;
+}
+
+/* A phrase longer than one of these narrow boxes is broken rather than leave it. Only in them: elsewhere it would tear
+   short words apart. */
+:root:lang(ja) :is(.promise, .topic, .id-facts dd) {
+    overflow-wrap: anywhere;
+}
+
+/* "Request a feature" and "Request a change" are too long for two columns beside each other. */
+:root:lang(ja) .topics {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(17rem, 34%)), 1fr));
+}
+
+/* These scripts carry marks far above and below their letters: at the Latin headings' height two lines run into each
+   other, and the gradient texts, painted no higher than their line, lose the marks. */
+:root:is(:lang(ar), :lang(bn), :lang(hi), :lang(th), :lang(ur)) :is(h1, h2, h3, h4, .hero-title, .awaken-call,
+    .creed-line, .before-lines) {
+    line-height: 1.35;
+    letter-spacing: normal;
+}
+
+:root:lang(vi) :is(.hero-title, .awaken-call, .creed-line) {
+    line-height: 1.16;
+}
+
+/* Its "Wake up." is one long word. */
+:root:lang(ru) .awaken-call {
+    font-size: clamp(2.4rem, 1.3rem + 3.6vw, 4.3rem);
+}
+
+/* The letters of Arabic, Lebanese and Urdu join: space between them pulls them apart, and the monospace fonts hold none
+   of their joined forms. Their words keep the body's font, a code element's too when it holds words (data-i18n: the
+   email subjects); addresses and the fingerprint stay monospace. */
+:root:is(:lang(ar), :lang(ur)) * {
+    letter-spacing: normal;
+}
+
+:root:is(:lang(ar), :lang(ur)) :is(.template-message pre, code[data-i18n]) {
+    font-family: var(--font-sans);
+}
+
+/* From right to left: arrows point along the reading, and what moves in or grows comes from the line's start. */
+:root[dir="rtl"] .glyph:has(> use[href$="-right"]) {
+    scale: -1 1;
+}
+
+:root[dir="rtl"] .scroll-progress {
+    transform-origin: 100% 50%;
+}
+
+:root[dir="rtl"] .before-lines {
+    --from: -26px;
+}
+
+/* ==== The theme's change: one picture fades into the other (site.js) ============================================== */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.45s;
+}
+
+/* ==== Less motion: the colours and glows stay, nothing moves ====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        animation-delay: 0s !important;
+        transition-duration: 0.001ms !important;
+    }
+
+    .card:hover,
+    .button:hover,
+    .topic:hover {
+        transform: none;
+    }
+
+    .net-pulses {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
