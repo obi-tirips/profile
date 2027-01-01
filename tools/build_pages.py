@@ -14,6 +14,9 @@ index.html, the English page, is the template of every other one, and languages/
     <!-- alternates:start/end    the links that tell a search engine where the page is in every language.
     <!-- languages:start/end     the language menu.
 
+On the Thai page the words of languages/th-TH.whole.txt are held together, each in an element of the class "whole", so
+that no browser ends a line inside one.
+
 Standard library only.
 """
 import re
@@ -56,9 +59,17 @@ LANGUAGES = [
     ("vi-VN", "Vietnamese", "Tiếng Việt"),
 ]
 RIGHT_TO_LEFT = {"ar", "ar-LB", "ur-PK"}
+THAI = "th-TH"
 
 # Keys the page itself does not name: this script uses them.
 OWN_KEYS = {"lblLanguage"}
+
+# Thai: any letter or sign; the vowels written before their consonant; the signs that belong to the letter before them;
+# and the sign that repeats the word before it.
+THAI_LETTER = re.compile("[\u0e00-\u0e7f]")
+LEADING = "[\u0e40-\u0e44]"
+HANGING = "[\u0e30-\u0e3a\u0e45\u0e47-\u0e4e]"
+REPEAT = "\u0e46"
 
 PLACEHOLDER = re.compile(r"\{([a-z][A-Za-z0-9]*)\}")
 TAG = re.compile(r"<[^>]*>")
@@ -106,6 +117,39 @@ def compare(code, words, english):
             raise Broken(f"{code}: {key} has other parts in braces than English")
         if code in RIGHT_TO_LEFT and re.match(r"[A-Za-z]", TAG.sub("", value)):
             raise Broken(f"{code}: {key} starts with a Latin word, so a browser would lay it out left to right")
+
+
+class Whole:
+    """The Thai words no line may end inside of, languages/th-TH.whole.txt: one a line, "#" before a comment."""
+
+    PATH = ROOT / "languages" / f"{THAI}.whole.txt"
+
+    def __init__(self):
+        self.words = [line for line in read(self.PATH).splitlines() if line and not line.startswith("#")]
+        if self.words != sorted(set(self.words)):
+            raise Broken(f"{self.PATH.name}: a word is there twice, or out of order")
+        longest = "|".join(re.escape(word) for word in sorted(self.words, key=len, reverse=True))
+        self.pattern = re.compile(f"(?<!{LEADING})(?:{longest})(?!{HANGING})")
+        self.held = set()
+
+    def hold(self, value):
+        """A text with each of the words in an element that stays on one line: no sign in the text, which a visitor
+        would copy. A line may end beside it where more Thai stands there, as a browser that does not know the word may
+        not see its end either. And all of the text is one element: laid out as a row, beside an icon, each held word
+        would else be an item of its own, with a gap on either side."""
+        pieces, last = [], 0
+        for found in self.pattern.finditer(value):
+            start, end = found.span()
+            self.held.add(found.group())
+            whole = f'<span class="whole">{found.group()}</span>'
+            if (start, end) == (0, len(value)):
+                return whole
+            pieces += [value[last:start],
+                       "<wbr>" if start > last and THAI_LETTER.match(value[start - 1]) else "",
+                       whole,
+                       "<wbr>" if THAI_LETTER.match(value[end:]) and value[end] != REPEAT else ""]
+            last = end
+        return "<span>" + "".join(pieces) + value[last:] + "</span>" if last else value
 
 
 # ---- The page, as a tree that writes back exactly what was read -----------------------------------------------------
@@ -239,7 +283,7 @@ def menu(code, words):
     return [*lines, "  </ul>", "</details>"]
 
 
-def page(template, code, words):
+def page(template, code, words, whole):
     """The page in one language, and the keys it took."""
     tree = parse(template)
     used = set(OWN_KEYS)
@@ -256,7 +300,9 @@ def page(template, code, words):
             element.set("dir", "rtl" if code in RIGHT_TO_LEFT else "ltr")
         if element.has("data-i18n"):
             key = element.attribute("data-i18n")
-            fill(element, word(key), key)
+            # The page's title would show an element's tag.
+            held = code == THAI and element.name != "title"
+            fill(element, whole.hold(word(key)) if held else word(key), key)
         for pair in filter(None, (element.attribute("data-i18n-attr") or "").split(";")):
             name, _, key = pair.partition("=")
             element.set(name, word(key))
@@ -294,16 +340,19 @@ def main():
         sys.exit(__doc__)
     english = read_words(ENGLISH)
     template = read(ROOT / "index.html")
+    whole = Whole()
     files = [theme_script()]
     for code, _, _ in LANGUAGES:
         words = read_words(code)
         compare(code, words, english)
-        html, used = page(template, code, words)
+        html, used = page(template, code, words, whole)
         if used != set(words):
             raise Broken(f"no text of the page uses {sorted(set(words) - used)}")
         files.append((ROOT / "index.html" if code == ENGLISH else ROOT / code / "index.html", html))
-    known = {code for code, _, _ in LANGUAGES}
-    stray = [p.name for p in (ROOT / "languages").iterdir() if p.stem not in known or p.suffix != ".properties"]
+    if whole.held != set(whole.words):
+        raise Broken(f"{whole.PATH.name}: no text of the page has {sorted(set(whole.words) - whole.held)}")
+    known = {whole.PATH.name, *(f"{code}.properties" for code, _, _ in LANGUAGES)}
+    stray = [p.name for p in (ROOT / "languages").iterdir() if p.name not in known]
     if stray:
         raise Broken(f"languages/ holds {stray}, which no page is made from")
 

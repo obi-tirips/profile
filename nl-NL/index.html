@@ -7,7 +7,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title data-i18n="ttlPage">Obi Tirips — Hoeder van de vrijheid</title>
-  <meta name="description" content="Obi Tirips bouwt volledig private, gratis opensourcesoftware voor Android, Windows en Linux: Crypten, Crypten Notes en Crypten Wallet Organizer." data-i18n-attr="content=txtDescription">
+  <meta name="description" content="Obi Tirips bouwt volledig private, gratis opensourcesoftware voor Android, Windows en Linux: Crypten, Crypten Notes, Crypten Wallet Organizer, Crypten Authenticator en Crypten Password Manager." data-i18n-attr="content=txtDescription">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#050a17" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f7faff" media="(prefers-color-scheme: light)">
@@ -149,6 +149,24 @@
                 <span class="app-go"><span data-i18n="btnVisitWebsite">Naar de website</span><svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></span>
               </a>
             </li>
+            <li>
+              <a class="app-card tone-brand" href="https://obi-tirips.github.io/crypten-authenticator/nl-NL/" data-app-link="crypten-authenticator">
+                <img class="app-banner" src="../img/apps/crypten-authenticator-banner.webp" width="960" height="432" alt="" loading="lazy" fetchpriority="low" decoding="async">
+                <img class="app-icon" src="../img/apps/crypten-authenticator.webp" width="160" height="160" alt="" loading="lazy" fetchpriority="low" decoding="async">
+                <span class="app-name">Crypten Authenticator</span>
+                <span class="app-what" data-i18n="ttlMoreAppAuthenticator">Codes voor tweestapsverificatie, versleuteld op je eigen apparaat</span>
+                <span class="app-go"><span data-i18n="btnVisitWebsite">Naar de website</span><svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="app-card tone-password" href="https://obi-tirips.github.io/crypten-password-manager/nl-NL/" data-app-link="crypten-password-manager">
+                <img class="app-banner" src="../img/apps/crypten-password-manager-banner.webp" width="960" height="432" alt="" loading="lazy" fetchpriority="low" decoding="async">
+                <img class="app-icon" src="../img/apps/crypten-password-manager.webp" width="160" height="160" alt="" loading="lazy" fetchpriority="low" decoding="async">
+                <span class="app-name">Crypten Password Manager</span>
+                <span class="app-what" data-i18n="ttlMoreAppPasswordManager">Gebruikersnamen, wachtwoorden en notities, versleuteld op je eigen apparaat</span>
+                <span class="app-go"><span data-i18n="btnVisitWebsite">Naar de website</span><svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></span>
+              </a>
+            </li>
           </ul>
         </div>
         <!-- languages:start (the language menu: written by tools/build_pages.py) -->
@@ -254,7 +272,7 @@
       <header class="section-head" data-reveal>
         <p class="eyebrow tone-encryption" data-i18n="lblProjects"><svg class="glyph" aria-hidden="true"><use href="#g-apps"/></svg>Projecten</p>
         <h2 id="projects-title" data-i18n="ttlProjects">Software die alleen naar jou luistert</h2>
-        <p class="section-lead" data-i18n="txtProjects">Drie gratis apps op één versleutelingsengine. Ze werken offline, op je eigen apparaat, en verzamelen en versturen niets.</p>
+        <p class="section-lead" data-i18n="txtProjects">Vijf gratis apps op één versleutelingsengine. Ze werken offline, op je eigen apparaat, en verzamelen en versturen niets.</p>
       </header>
       <div class="projects">
         <article class="card project project-lead tone-encryption" id="project-crypten" data-reveal>
@@ -308,6 +326,42 @@
             <div class="project-actions">
               <a class="button button-secondary" href="https://obi-tirips.github.io/crypten-wallet-organizer/nl-NL/" data-app-link="crypten-wallet-organizer" data-i18n="btnVisitWebsite">Naar de website<svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></a>
               <a class="button button-ghost" href="https://obi-tirips.github.io/crypten-wallet-organizer/nl-NL/#download" data-app-link="crypten-wallet-organizer" aria-label="Crypten Wallet Organizer downloaden" data-i18n-attr="aria-label=btnDownloadWalletOrganizer" data-i18n="btnDownload"><svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>Downloaden</a>
+            </div>
+          </div>
+        </article>
+        <article class="card project tone-brand" id="project-crypten-authenticator" data-reveal>
+          <div class="project-shot"><img src="../img/apps/crypten-authenticator-banner.webp" width="960" height="432" alt="" loading="lazy" decoding="async"></div>
+          <div class="project-body">
+            <img class="project-icon" src="../img/apps/crypten-authenticator.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
+            <h3>Crypten Authenticator</h3>
+            <p class="project-what" data-i18n="ttlMoreAppAuthenticator">Codes voor tweestapsverificatie, versleuteld op je eigen apparaat</p>
+            <p data-i18n="txtAuthenticator">Toont de codes waar websites na je wachtwoord om vragen, en bewaart de sleutels daarvoor, met hun QR-codes en je notities, versleuteld op je eigen apparaat, achter een sleutelbestand en het wachtwoord ervan. Geen account, en het gaat nooit online.</p>
+            <ul class="platforms" aria-label="Werkt op" data-i18n-attr="aria-label=lblRunsOn">
+              <li><svg class="glyph" aria-hidden="true"><use href="#g-window"/></svg>Windows</li>
+              <li><svg class="glyph" aria-hidden="true"><use href="#g-terminal"/></svg>Linux</li>
+              <li class="platform-android is-soon" data-i18n="lblAndroidSoon"><svg class="glyph" aria-hidden="true"><use href="#g-phone"/></svg>Android onderweg</li>
+            </ul>
+            <div class="project-actions">
+              <a class="button button-secondary" href="https://obi-tirips.github.io/crypten-authenticator/nl-NL/" data-app-link="crypten-authenticator" data-i18n="btnVisitWebsite">Naar de website<svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></a>
+              <a class="button button-ghost" href="https://obi-tirips.github.io/crypten-authenticator/nl-NL/#download" data-app-link="crypten-authenticator" aria-label="Crypten Authenticator downloaden" data-i18n-attr="aria-label=btnDownloadAuthenticator" data-i18n="btnDownload"><svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>Downloaden</a>
+            </div>
+          </div>
+        </article>
+        <article class="card project tone-password" id="project-crypten-password-manager" data-reveal>
+          <div class="project-shot"><img src="../img/apps/crypten-password-manager-banner.webp" width="960" height="432" alt="" loading="lazy" decoding="async"></div>
+          <div class="project-body">
+            <img class="project-icon" src="../img/apps/crypten-password-manager.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
+            <h3>Crypten Password Manager</h3>
+            <p class="project-what" data-i18n="ttlMoreAppPasswordManager">Gebruikersnamen, wachtwoorden en notities, versleuteld op je eigen apparaat</p>
+            <p data-i18n="txtPasswordManager">Bewaart je gebruikersnamen en wachtwoorden, elk met een titel en notities, in één versleutelde werkruimte die alleen opengaat met een sleutelbestand en het wachtwoord ervan. Geen account, en het gaat nooit online.</p>
+            <ul class="platforms" aria-label="Werkt op" data-i18n-attr="aria-label=lblRunsOn">
+              <li><svg class="glyph" aria-hidden="true"><use href="#g-window"/></svg>Windows</li>
+              <li><svg class="glyph" aria-hidden="true"><use href="#g-terminal"/></svg>Linux</li>
+              <li class="platform-android is-soon" data-i18n="lblAndroidSoon"><svg class="glyph" aria-hidden="true"><use href="#g-phone"/></svg>Android onderweg</li>
+            </ul>
+            <div class="project-actions">
+              <a class="button button-secondary" href="https://obi-tirips.github.io/crypten-password-manager/nl-NL/" data-app-link="crypten-password-manager" data-i18n="btnVisitWebsite">Naar de website<svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></a>
+              <a class="button button-ghost" href="https://obi-tirips.github.io/crypten-password-manager/nl-NL/#download" data-app-link="crypten-password-manager" aria-label="Crypten Password Manager downloaden" data-i18n-attr="aria-label=btnDownloadPasswordManager" data-i18n="btnDownload"><svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>Downloaden</a>
             </div>
           </div>
         </article>
@@ -574,7 +628,7 @@
 
           <div class="fingerprint">
             <h3 class="group-title" data-i18n="ttlCheckAddresses">Controleer de adressen</h3>
-            <p class="muted" data-i18n="txtFingerprint">Elk exemplaar van Crypten bevat dezelfde adressen, mijn contactadres en mijn naam, en controleert ze bij elke start met deze SHA3-512-vingerafdruk. De websites van alle drie de projecten tonen hem ook:</p>
+            <p class="muted" data-i18n="txtFingerprint">Elk exemplaar van Crypten bevat dezelfde adressen, mijn contactadres en mijn naam, en controleert ze bij elke start met deze SHA3-512-vingerafdruk. De websites van alle vijf de projecten tonen hem ook:</p>
             <code class="hash" id="donation-hash">e310e1077aed007694ed157eb94a84b4ae3da326c01ac47dca0bcd46eb9d6f6b9ccbf82a93d7be09424b7edd4ce10a5b5c0584404400513f4114c0d64cbc7b21</code>
             <button class="button button-ghost copy" type="button" data-copy="#donation-hash" data-copied="De vingerafdruk is gekopieerd." data-i18n-attr="data-copied=msgCopiedFingerprint"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyFingerprint">Vingerafdruk kopiëren</span></button>
             <p class="fingerprint-note" data-i18n="txtOnlyHere"><svg class="glyph" aria-hidden="true"><use href="#g-shield-check"/></svg>Doneer alleen aan de adressen op deze pagina of op de eigen websites van de projecten. Adressen die iemand je stuurt, zijn niet van mij.</p>
@@ -647,7 +701,7 @@
             <dl class="template">
               <div class="template-line"><dt data-i18n="lblTo">Aan</dt><dd><code id="template-bug-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-bug-to" data-copied="Het adres is gekopieerd." data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">Kopiëren</span></button></dd></div>
               <div class="template-line"><dt data-i18n="lblSubject">Onderwerp</dt><dd><code id="template-bug-subject" data-i18n="lblSubjectBug">Obi Tirips: bugmelding</code><button class="button button-ghost copy" type="button" data-copy="#template-bug-subject" data-copied="Het onderwerp is gekopieerd." data-i18n-attr="data-copied=msgCopiedSubject"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">Kopiëren</span></button></dd></div>
-              <div class="template-line template-message"><dt data-i18n="lblMessage">Bericht</dt><dd><pre id="template-bug-body" data-i18n="txtFormBug">Het project (Crypten, Crypten Notes of Crypten Wallet Organizer), de versie ervan en je systeem:
+              <div class="template-line template-message"><dt data-i18n="lblMessage">Bericht</dt><dd><pre id="template-bug-body" data-i18n="txtFormBug">Het project (Crypten, Crypten Notes, Crypten Wallet Organizer, Crypten Authenticator of Crypten Password Manager), de versie ervan en je systeem:
 
 
 Wat er gebeurde:
@@ -670,7 +724,7 @@ Voeg geen sleutels, wachtwoorden of documenten toe: ik heb ze nooit nodig.</pre>
             <dl class="template">
               <div class="template-line"><dt data-i18n="lblTo">Aan</dt><dd><code id="template-feature-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-feature-to" data-copied="Het adres is gekopieerd." data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">Kopiëren</span></button></dd></div>
               <div class="template-line"><dt data-i18n="lblSubject">Onderwerp</dt><dd><code id="template-feature-subject" data-i18n="lblSubjectFeature">Obi Tirips: functieverzoek</code><button class="button button-ghost copy" type="button" data-copy="#template-feature-subject" data-copied="Het onderwerp is gekopieerd." data-i18n-attr="data-copied=msgCopiedSubject"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">Kopiëren</span></button></dd></div>
-              <div class="template-line template-message"><dt data-i18n="lblMessage">Bericht</dt><dd><pre id="template-feature-body" data-i18n="txtFormFeature">Het project (Crypten, Crypten Notes of Crypten Wallet Organizer), de versie ervan en je systeem:
+              <div class="template-line template-message"><dt data-i18n="lblMessage">Bericht</dt><dd><pre id="template-feature-body" data-i18n="txtFormFeature">Het project (Crypten, Crypten Notes, Crypten Wallet Organizer, Crypten Authenticator of Crypten Password Manager), de versie ervan en je systeem:
 
 
 De functie die je zou willen:
@@ -686,7 +740,7 @@ Waarmee die je zou helpen:</pre><button class="button button-ghost copy" type="b
             <dl class="template">
               <div class="template-line"><dt data-i18n="lblTo">Aan</dt><dd><code id="template-change-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-change-to" data-copied="Het adres is gekopieerd." data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">Kopiëren</span></button></dd></div>
               <div class="template-line"><dt data-i18n="lblSubject">Onderwerp</dt><dd><code id="template-change-subject" data-i18n="lblSubjectChange">Obi Tirips: wijzigingsverzoek</code><button class="button button-ghost copy" type="button" data-copy="#template-change-subject" data-copied="Het onderwerp is gekopieerd." data-i18n-attr="data-copied=msgCopiedSubject"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">Kopiëren</span></button></dd></div>
-              <div class="template-line template-message"><dt data-i18n="lblMessage">Bericht</dt><dd><pre id="template-change-body" data-i18n="txtFormChange">Het project (Crypten, Crypten Notes of Crypten Wallet Organizer), de versie ervan en je systeem:
+              <div class="template-line template-message"><dt data-i18n="lblMessage">Bericht</dt><dd><pre id="template-change-body" data-i18n="txtFormChange">Het project (Crypten, Crypten Notes, Crypten Wallet Organizer, Crypten Authenticator of Crypten Password Manager), de versie ervan en je systeem:
 
 
 Wat er anders zou moeten werken:
@@ -746,6 +800,8 @@ Wat er misging, en wat je zou willen - alles terug, of het deel dat je niet wild
         <li><a href="https://obi-tirips.github.io/crypten/nl-NL/" data-app-link="crypten">Crypten</a></li>
         <li><a href="https://obi-tirips.github.io/crypten-notes/nl-NL/" data-app-link="crypten-notes">Crypten Notes</a></li>
         <li><a href="https://obi-tirips.github.io/crypten-wallet-organizer/nl-NL/" data-app-link="crypten-wallet-organizer">Crypten Wallet Organizer</a></li>
+        <li><a href="https://obi-tirips.github.io/crypten-authenticator/nl-NL/" data-app-link="crypten-authenticator">Crypten Authenticator</a></li>
+        <li><a href="https://obi-tirips.github.io/crypten-password-manager/nl-NL/" data-app-link="crypten-password-manager">Crypten Password Manager</a></li>
         <li><a href="https://github.com/obi-tirips" rel="noopener noreferrer">GitHub</a></li>
       </ul>
       <ul>

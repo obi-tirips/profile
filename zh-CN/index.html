@@ -7,7 +7,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title data-i18n="ttlPage">Obi Tirips — 自由的守护者</title>
-  <meta name="description" content="Obi Tirips 为 Android、Windows 和 Linux 打造完全私密、免费、开源的软件：Crypten、Crypten Notes 和 Crypten Wallet Organizer。" data-i18n-attr="content=txtDescription">
+  <meta name="description" content="Obi Tirips 为 Android、Windows 和 Linux 打造完全私密、免费、开源的软件：Crypten、Crypten Notes、Crypten Wallet Organizer、Crypten Authenticator 和 Crypten Password Manager。" data-i18n-attr="content=txtDescription">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#050a17" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f7faff" media="(prefers-color-scheme: light)">
@@ -149,6 +149,24 @@
                 <span class="app-go"><span data-i18n="btnVisitWebsite">访问它的网站</span><svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></span>
               </a>
             </li>
+            <li>
+              <a class="app-card tone-brand" href="https://obi-tirips.github.io/crypten-authenticator/zh-CN/" data-app-link="crypten-authenticator">
+                <img class="app-banner" src="../img/apps/crypten-authenticator-banner.webp" width="960" height="432" alt="" loading="lazy" fetchpriority="low" decoding="async">
+                <img class="app-icon" src="../img/apps/crypten-authenticator.webp" width="160" height="160" alt="" loading="lazy" fetchpriority="low" decoding="async">
+                <span class="app-name">Crypten Authenticator</span>
+                <span class="app-what" data-i18n="ttlMoreAppAuthenticator">双重身份验证代码，加密保存在您自己的设备上</span>
+                <span class="app-go"><span data-i18n="btnVisitWebsite">访问它的网站</span><svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="app-card tone-password" href="https://obi-tirips.github.io/crypten-password-manager/zh-CN/" data-app-link="crypten-password-manager">
+                <img class="app-banner" src="../img/apps/crypten-password-manager-banner.webp" width="960" height="432" alt="" loading="lazy" fetchpriority="low" decoding="async">
+                <img class="app-icon" src="../img/apps/crypten-password-manager.webp" width="160" height="160" alt="" loading="lazy" fetchpriority="low" decoding="async">
+                <span class="app-name">Crypten Password Manager</span>
+                <span class="app-what" data-i18n="ttlMoreAppPasswordManager">在您自己的设备上加密的用户名、密码和备注</span>
+                <span class="app-go"><span data-i18n="btnVisitWebsite">访问它的网站</span><svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></span>
+              </a>
+            </li>
           </ul>
         </div>
         <!-- languages:start (the language menu: written by tools/build_pages.py) -->
@@ -254,7 +272,7 @@
       <header class="section-head" data-reveal>
         <p class="eyebrow tone-encryption" data-i18n="lblProjects"><svg class="glyph" aria-hidden="true"><use href="#g-apps"/></svg>项目</p>
         <h2 id="projects-title" data-i18n="ttlProjects">只听命于您的软件</h2>
-        <p class="section-lead" data-i18n="txtProjects">三款免费应用，同一个加密引擎。它们在您自己的设备上离线工作，不收集也不发送任何东西。</p>
+        <p class="section-lead" data-i18n="txtProjects">五款免费应用，同一个加密引擎。它们在您自己的设备上离线工作，不收集也不发送任何东西。</p>
       </header>
       <div class="projects">
         <article class="card project project-lead tone-encryption" id="project-crypten" data-reveal>
@@ -308,6 +326,42 @@
             <div class="project-actions">
               <a class="button button-secondary" href="https://obi-tirips.github.io/crypten-wallet-organizer/zh-CN/" data-app-link="crypten-wallet-organizer" data-i18n="btnVisitWebsite">访问它的网站<svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></a>
               <a class="button button-ghost" href="https://obi-tirips.github.io/crypten-wallet-organizer/zh-CN/#download" data-app-link="crypten-wallet-organizer" aria-label="下载 Crypten Wallet Organizer" data-i18n-attr="aria-label=btnDownloadWalletOrganizer" data-i18n="btnDownload"><svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>下载</a>
+            </div>
+          </div>
+        </article>
+        <article class="card project tone-brand" id="project-crypten-authenticator" data-reveal>
+          <div class="project-shot"><img src="../img/apps/crypten-authenticator-banner.webp" width="960" height="432" alt="" loading="lazy" decoding="async"></div>
+          <div class="project-body">
+            <img class="project-icon" src="../img/apps/crypten-authenticator.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
+            <h3>Crypten Authenticator</h3>
+            <p class="project-what" data-i18n="ttlMoreAppAuthenticator">双重身份验证代码，加密保存在您自己的设备上</p>
+            <p data-i18n="txtAuthenticator">显示网站在输入密码之后要求的代码，并把生成代码的密钥连同二维码和您的备注，加密保存在您自己的设备上，只有用密钥文件及其密码才能打开。无需账户，也从不联网。</p>
+            <ul class="platforms" aria-label="运行于" data-i18n-attr="aria-label=lblRunsOn">
+              <li><svg class="glyph" aria-hidden="true"><use href="#g-window"/></svg>Windows</li>
+              <li><svg class="glyph" aria-hidden="true"><use href="#g-terminal"/></svg>Linux</li>
+              <li class="platform-android is-soon" data-i18n="lblAndroidSoon"><svg class="glyph" aria-hidden="true"><use href="#g-phone"/></svg>Android 即将推出</li>
+            </ul>
+            <div class="project-actions">
+              <a class="button button-secondary" href="https://obi-tirips.github.io/crypten-authenticator/zh-CN/" data-app-link="crypten-authenticator" data-i18n="btnVisitWebsite">访问它的网站<svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></a>
+              <a class="button button-ghost" href="https://obi-tirips.github.io/crypten-authenticator/zh-CN/#download" data-app-link="crypten-authenticator" aria-label="下载 Crypten Authenticator" data-i18n-attr="aria-label=btnDownloadAuthenticator" data-i18n="btnDownload"><svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>下载</a>
+            </div>
+          </div>
+        </article>
+        <article class="card project tone-password" id="project-crypten-password-manager" data-reveal>
+          <div class="project-shot"><img src="../img/apps/crypten-password-manager-banner.webp" width="960" height="432" alt="" loading="lazy" decoding="async"></div>
+          <div class="project-body">
+            <img class="project-icon" src="../img/apps/crypten-password-manager.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
+            <h3>Crypten Password Manager</h3>
+            <p class="project-what" data-i18n="ttlMoreAppPasswordManager">在您自己的设备上加密的用户名、密码和备注</p>
+            <p data-i18n="txtPasswordManager">把您的用户名和密码连同各自的标题和备注保存在一个加密的工作区中，只有用密钥文件及其密码才能打开。无需账户，也从不联网。</p>
+            <ul class="platforms" aria-label="运行于" data-i18n-attr="aria-label=lblRunsOn">
+              <li><svg class="glyph" aria-hidden="true"><use href="#g-window"/></svg>Windows</li>
+              <li><svg class="glyph" aria-hidden="true"><use href="#g-terminal"/></svg>Linux</li>
+              <li class="platform-android is-soon" data-i18n="lblAndroidSoon"><svg class="glyph" aria-hidden="true"><use href="#g-phone"/></svg>Android 即将推出</li>
+            </ul>
+            <div class="project-actions">
+              <a class="button button-secondary" href="https://obi-tirips.github.io/crypten-password-manager/zh-CN/" data-app-link="crypten-password-manager" data-i18n="btnVisitWebsite">访问它的网站<svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></a>
+              <a class="button button-ghost" href="https://obi-tirips.github.io/crypten-password-manager/zh-CN/#download" data-app-link="crypten-password-manager" aria-label="下载 Crypten Password Manager" data-i18n-attr="aria-label=btnDownloadPasswordManager" data-i18n="btnDownload"><svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>下载</a>
             </div>
           </div>
         </article>
@@ -574,7 +628,7 @@
 
           <div class="fingerprint">
             <h3 class="group-title" data-i18n="ttlCheckAddresses">核对地址</h3>
-            <p class="muted" data-i18n="txtFingerprint">每一份 Crypten 都带有这些相同的地址、我的联系地址和我的名字，并在每次启动时用这个 SHA3-512 指纹核对它们。三个项目的网站上也都显示它：</p>
+            <p class="muted" data-i18n="txtFingerprint">每一份 Crypten 都带有这些相同的地址、我的联系地址和我的名字，并在每次启动时用这个 SHA3-512 指纹核对它们。五个项目的网站上也都显示它：</p>
             <code class="hash" id="donation-hash">e310e1077aed007694ed157eb94a84b4ae3da326c01ac47dca0bcd46eb9d6f6b9ccbf82a93d7be09424b7edd4ce10a5b5c0584404400513f4114c0d64cbc7b21</code>
             <button class="button button-ghost copy" type="button" data-copy="#donation-hash" data-copied="已复制指纹。" data-i18n-attr="data-copied=msgCopiedFingerprint"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyFingerprint">复制指纹</span></button>
             <p class="fingerprint-note" data-i18n="txtOnlyHere"><svg class="glyph" aria-hidden="true"><use href="#g-shield-check"/></svg>请只向本页或各项目自己网站上的地址捐赠。别人发给您的地址不是我的。</p>
@@ -647,7 +701,7 @@
             <dl class="template">
               <div class="template-line"><dt data-i18n="lblTo">收件人</dt><dd><code id="template-bug-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-bug-to" data-copied="已复制地址。" data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">复制</span></button></dd></div>
               <div class="template-line"><dt data-i18n="lblSubject">主题</dt><dd><code id="template-bug-subject" data-i18n="lblSubjectBug">Obi Tirips：错误报告</code><button class="button button-ghost copy" type="button" data-copy="#template-bug-subject" data-copied="已复制主题。" data-i18n-attr="data-copied=msgCopiedSubject"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">复制</span></button></dd></div>
-              <div class="template-line template-message"><dt data-i18n="lblMessage">正文</dt><dd><pre id="template-bug-body" data-i18n="txtFormBug">项目（Crypten、Crypten Notes 或 Crypten Wallet Organizer）、其版本以及您的系统：
+              <div class="template-line template-message"><dt data-i18n="lblMessage">正文</dt><dd><pre id="template-bug-body" data-i18n="txtFormBug">项目（Crypten、Crypten Notes、Crypten Wallet Organizer、Crypten Authenticator 或 Crypten Password Manager）、其版本以及您的系统：
 
 
 发生了什么：
@@ -670,7 +724,7 @@
             <dl class="template">
               <div class="template-line"><dt data-i18n="lblTo">收件人</dt><dd><code id="template-feature-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-feature-to" data-copied="已复制地址。" data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">复制</span></button></dd></div>
               <div class="template-line"><dt data-i18n="lblSubject">主题</dt><dd><code id="template-feature-subject" data-i18n="lblSubjectFeature">Obi Tirips：功能建议</code><button class="button button-ghost copy" type="button" data-copy="#template-feature-subject" data-copied="已复制主题。" data-i18n-attr="data-copied=msgCopiedSubject"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">复制</span></button></dd></div>
-              <div class="template-line template-message"><dt data-i18n="lblMessage">正文</dt><dd><pre id="template-feature-body" data-i18n="txtFormFeature">项目（Crypten、Crypten Notes 或 Crypten Wallet Organizer）、其版本以及您的系统：
+              <div class="template-line template-message"><dt data-i18n="lblMessage">正文</dt><dd><pre id="template-feature-body" data-i18n="txtFormFeature">项目（Crypten、Crypten Notes、Crypten Wallet Organizer、Crypten Authenticator 或 Crypten Password Manager）、其版本以及您的系统：
 
 
 您希望有的功能：
@@ -686,7 +740,7 @@
             <dl class="template">
               <div class="template-line"><dt data-i18n="lblTo">收件人</dt><dd><code id="template-change-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-change-to" data-copied="已复制地址。" data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">复制</span></button></dd></div>
               <div class="template-line"><dt data-i18n="lblSubject">主题</dt><dd><code id="template-change-subject" data-i18n="lblSubjectChange">Obi Tirips：更改请求</code><button class="button button-ghost copy" type="button" data-copy="#template-change-subject" data-copied="已复制主题。" data-i18n-attr="data-copied=msgCopiedSubject"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">复制</span></button></dd></div>
-              <div class="template-line template-message"><dt data-i18n="lblMessage">正文</dt><dd><pre id="template-change-body" data-i18n="txtFormChange">项目（Crypten、Crypten Notes 或 Crypten Wallet Organizer）、其版本以及您的系统：
+              <div class="template-line template-message"><dt data-i18n="lblMessage">正文</dt><dd><pre id="template-change-body" data-i18n="txtFormChange">项目（Crypten、Crypten Notes、Crypten Wallet Organizer、Crypten Authenticator 或 Crypten Password Manager）、其版本以及您的系统：
 
 
 哪里应该换种方式工作：
@@ -746,6 +800,8 @@
         <li><a href="https://obi-tirips.github.io/crypten/zh-CN/" data-app-link="crypten">Crypten</a></li>
         <li><a href="https://obi-tirips.github.io/crypten-notes/zh-CN/" data-app-link="crypten-notes">Crypten Notes</a></li>
         <li><a href="https://obi-tirips.github.io/crypten-wallet-organizer/zh-CN/" data-app-link="crypten-wallet-organizer">Crypten Wallet Organizer</a></li>
+        <li><a href="https://obi-tirips.github.io/crypten-authenticator/zh-CN/" data-app-link="crypten-authenticator">Crypten Authenticator</a></li>
+        <li><a href="https://obi-tirips.github.io/crypten-password-manager/zh-CN/" data-app-link="crypten-password-manager">Crypten Password Manager</a></li>
         <li><a href="https://github.com/obi-tirips" rel="noopener noreferrer">GitHub</a></li>
       </ul>
       <ul>

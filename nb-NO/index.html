@@ -7,7 +7,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title data-i18n="ttlPage">Obi Tirips — Frihetens vokter</title>
-  <meta name="description" content="Obi Tirips bygger helt privat, gratis programvare med åpen kildekode for Android, Windows og Linux: Crypten, Crypten Notes og Crypten Wallet Organizer." data-i18n-attr="content=txtDescription">
+  <meta name="description" content="Obi Tirips bygger helt privat, gratis programvare med åpen kildekode for Android, Windows og Linux: Crypten, Crypten Notes, Crypten Wallet Organizer, Crypten Authenticator og Crypten Password Manager." data-i18n-attr="content=txtDescription">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#050a17" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f7faff" media="(prefers-color-scheme: light)">
@@ -149,6 +149,24 @@
                 <span class="app-go"><span data-i18n="btnVisitWebsite">Besøk nettstedet</span><svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></span>
               </a>
             </li>
+            <li>
+              <a class="app-card tone-brand" href="https://obi-tirips.github.io/crypten-authenticator/nb-NO/" data-app-link="crypten-authenticator">
+                <img class="app-banner" src="../img/apps/crypten-authenticator-banner.webp" width="960" height="432" alt="" loading="lazy" fetchpriority="low" decoding="async">
+                <img class="app-icon" src="../img/apps/crypten-authenticator.webp" width="160" height="160" alt="" loading="lazy" fetchpriority="low" decoding="async">
+                <span class="app-name">Crypten Authenticator</span>
+                <span class="app-what" data-i18n="ttlMoreAppAuthenticator">Tofaktorkoder, kryptert på din egen enhet</span>
+                <span class="app-go"><span data-i18n="btnVisitWebsite">Besøk nettstedet</span><svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="app-card tone-password" href="https://obi-tirips.github.io/crypten-password-manager/nb-NO/" data-app-link="crypten-password-manager">
+                <img class="app-banner" src="../img/apps/crypten-password-manager-banner.webp" width="960" height="432" alt="" loading="lazy" fetchpriority="low" decoding="async">
+                <img class="app-icon" src="../img/apps/crypten-password-manager.webp" width="160" height="160" alt="" loading="lazy" fetchpriority="low" decoding="async">
+                <span class="app-name">Crypten Password Manager</span>
+                <span class="app-what" data-i18n="ttlMoreAppPasswordManager">Brukernavn, passord og notater, kryptert på din egen enhet</span>
+                <span class="app-go"><span data-i18n="btnVisitWebsite">Besøk nettstedet</span><svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></span>
+              </a>
+            </li>
           </ul>
         </div>
         <!-- languages:start (the language menu: written by tools/build_pages.py) -->
@@ -254,7 +272,7 @@
       <header class="section-head" data-reveal>
         <p class="eyebrow tone-encryption" data-i18n="lblProjects"><svg class="glyph" aria-hidden="true"><use href="#g-apps"/></svg>Prosjekter</p>
         <h2 id="projects-title" data-i18n="ttlProjects">Programvare som bare lyder deg</h2>
-        <p class="section-lead" data-i18n="txtProjects">Tre gratisapper på én og samme krypteringsmotor. De fungerer frakoblet, på din egen enhet, og samler inn og sender ingenting.</p>
+        <p class="section-lead" data-i18n="txtProjects">Fem gratisapper på én og samme krypteringsmotor. De fungerer frakoblet, på din egen enhet, og samler inn og sender ingenting.</p>
       </header>
       <div class="projects">
         <article class="card project project-lead tone-encryption" id="project-crypten" data-reveal>
@@ -308,6 +326,42 @@
             <div class="project-actions">
               <a class="button button-secondary" href="https://obi-tirips.github.io/crypten-wallet-organizer/nb-NO/" data-app-link="crypten-wallet-organizer" data-i18n="btnVisitWebsite">Besøk nettstedet<svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></a>
               <a class="button button-ghost" href="https://obi-tirips.github.io/crypten-wallet-organizer/nb-NO/#download" data-app-link="crypten-wallet-organizer" aria-label="Last ned Crypten Wallet Organizer" data-i18n-attr="aria-label=btnDownloadWalletOrganizer" data-i18n="btnDownload"><svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>Last ned</a>
+            </div>
+          </div>
+        </article>
+        <article class="card project tone-brand" id="project-crypten-authenticator" data-reveal>
+          <div class="project-shot"><img src="../img/apps/crypten-authenticator-banner.webp" width="960" height="432" alt="" loading="lazy" decoding="async"></div>
+          <div class="project-body">
+            <img class="project-icon" src="../img/apps/crypten-authenticator.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
+            <h3>Crypten Authenticator</h3>
+            <p class="project-what" data-i18n="ttlMoreAppAuthenticator">Tofaktorkoder, kryptert på din egen enhet</p>
+            <p data-i18n="txtAuthenticator">Viser kodene som nettsteder ber om etter passordet, og oppbevarer nøklene til dem, med QR-kodene og notatene dine, kryptert på din egen enhet, bak en nøkkelfil og passordet til den. Ingen konto, og det går aldri på nett.</p>
+            <ul class="platforms" aria-label="Kjører på" data-i18n-attr="aria-label=lblRunsOn">
+              <li><svg class="glyph" aria-hidden="true"><use href="#g-window"/></svg>Windows</li>
+              <li><svg class="glyph" aria-hidden="true"><use href="#g-terminal"/></svg>Linux</li>
+              <li class="platform-android is-soon" data-i18n="lblAndroidSoon"><svg class="glyph" aria-hidden="true"><use href="#g-phone"/></svg>Android er på vei</li>
+            </ul>
+            <div class="project-actions">
+              <a class="button button-secondary" href="https://obi-tirips.github.io/crypten-authenticator/nb-NO/" data-app-link="crypten-authenticator" data-i18n="btnVisitWebsite">Besøk nettstedet<svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></a>
+              <a class="button button-ghost" href="https://obi-tirips.github.io/crypten-authenticator/nb-NO/#download" data-app-link="crypten-authenticator" aria-label="Last ned Crypten Authenticator" data-i18n-attr="aria-label=btnDownloadAuthenticator" data-i18n="btnDownload"><svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>Last ned</a>
+            </div>
+          </div>
+        </article>
+        <article class="card project tone-password" id="project-crypten-password-manager" data-reveal>
+          <div class="project-shot"><img src="../img/apps/crypten-password-manager-banner.webp" width="960" height="432" alt="" loading="lazy" decoding="async"></div>
+          <div class="project-body">
+            <img class="project-icon" src="../img/apps/crypten-password-manager.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
+            <h3>Crypten Password Manager</h3>
+            <p class="project-what" data-i18n="ttlMoreAppPasswordManager">Brukernavn, passord og notater, kryptert på din egen enhet</p>
+            <p data-i18n="txtPasswordManager">Oppbevarer brukernavnene og passordene dine, hvert med en tittel og notater, i ett kryptert arbeidsområde som bare åpnes med en nøkkelfil og passordet til den. Ingen konto, og det går aldri på nett.</p>
+            <ul class="platforms" aria-label="Kjører på" data-i18n-attr="aria-label=lblRunsOn">
+              <li><svg class="glyph" aria-hidden="true"><use href="#g-window"/></svg>Windows</li>
+              <li><svg class="glyph" aria-hidden="true"><use href="#g-terminal"/></svg>Linux</li>
+              <li class="platform-android is-soon" data-i18n="lblAndroidSoon"><svg class="glyph" aria-hidden="true"><use href="#g-phone"/></svg>Android er på vei</li>
+            </ul>
+            <div class="project-actions">
+              <a class="button button-secondary" href="https://obi-tirips.github.io/crypten-password-manager/nb-NO/" data-app-link="crypten-password-manager" data-i18n="btnVisitWebsite">Besøk nettstedet<svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></a>
+              <a class="button button-ghost" href="https://obi-tirips.github.io/crypten-password-manager/nb-NO/#download" data-app-link="crypten-password-manager" aria-label="Last ned Crypten Password Manager" data-i18n-attr="aria-label=btnDownloadPasswordManager" data-i18n="btnDownload"><svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>Last ned</a>
             </div>
           </div>
         </article>
@@ -574,7 +628,7 @@
 
           <div class="fingerprint">
             <h3 class="group-title" data-i18n="ttlCheckAddresses">Kontroller adressene</h3>
-            <p class="muted" data-i18n="txtFingerprint">Hvert eksemplar av Crypten inneholder de samme adressene, kontaktadressen min og navnet mitt, og kontrollerer dem mot dette SHA3-512-fingeravtrykket hver gang det starter. Nettstedene til alle tre prosjektene viser det også:</p>
+            <p class="muted" data-i18n="txtFingerprint">Hvert eksemplar av Crypten inneholder de samme adressene, kontaktadressen min og navnet mitt, og kontrollerer dem mot dette SHA3-512-fingeravtrykket hver gang det starter. Nettstedene til alle fem prosjektene viser det også:</p>
             <code class="hash" id="donation-hash">e310e1077aed007694ed157eb94a84b4ae3da326c01ac47dca0bcd46eb9d6f6b9ccbf82a93d7be09424b7edd4ce10a5b5c0584404400513f4114c0d64cbc7b21</code>
             <button class="button button-ghost copy" type="button" data-copy="#donation-hash" data-copied="Fingeravtrykket er kopiert." data-i18n-attr="data-copied=msgCopiedFingerprint"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyFingerprint">Kopier fingeravtrykket</span></button>
             <p class="fingerprint-note" data-i18n="txtOnlyHere"><svg class="glyph" aria-hidden="true"><use href="#g-shield-check"/></svg>Doner bare til adressene på denne siden eller på prosjektenes egne nettsteder. Adresser noen sender deg, er ikke mine.</p>
@@ -647,7 +701,7 @@
             <dl class="template">
               <div class="template-line"><dt data-i18n="lblTo">Til</dt><dd><code id="template-bug-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-bug-to" data-copied="Adressen er kopiert." data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">Kopier</span></button></dd></div>
               <div class="template-line"><dt data-i18n="lblSubject">Emne</dt><dd><code id="template-bug-subject" data-i18n="lblSubjectBug">Obi Tirips: feilrapport</code><button class="button button-ghost copy" type="button" data-copy="#template-bug-subject" data-copied="Emnet er kopiert." data-i18n-attr="data-copied=msgCopiedSubject"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">Kopier</span></button></dd></div>
-              <div class="template-line template-message"><dt data-i18n="lblMessage">Melding</dt><dd><pre id="template-bug-body" data-i18n="txtFormBug">Prosjektet (Crypten, Crypten Notes eller Crypten Wallet Organizer), versjonen og systemet ditt:
+              <div class="template-line template-message"><dt data-i18n="lblMessage">Melding</dt><dd><pre id="template-bug-body" data-i18n="txtFormBug">Prosjektet (Crypten, Crypten Notes, Crypten Wallet Organizer, Crypten Authenticator eller Crypten Password Manager), versjonen og systemet ditt:
 
 
 Hva som skjedde:
@@ -670,7 +724,7 @@ Ikke legg ved nøkler, passord eller dokumenter: jeg trenger dem aldri.</pre><bu
             <dl class="template">
               <div class="template-line"><dt data-i18n="lblTo">Til</dt><dd><code id="template-feature-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-feature-to" data-copied="Adressen er kopiert." data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">Kopier</span></button></dd></div>
               <div class="template-line"><dt data-i18n="lblSubject">Emne</dt><dd><code id="template-feature-subject" data-i18n="lblSubjectFeature">Obi Tirips: funksjonsønske</code><button class="button button-ghost copy" type="button" data-copy="#template-feature-subject" data-copied="Emnet er kopiert." data-i18n-attr="data-copied=msgCopiedSubject"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">Kopier</span></button></dd></div>
-              <div class="template-line template-message"><dt data-i18n="lblMessage">Melding</dt><dd><pre id="template-feature-body" data-i18n="txtFormFeature">Prosjektet (Crypten, Crypten Notes eller Crypten Wallet Organizer), versjonen og systemet ditt:
+              <div class="template-line template-message"><dt data-i18n="lblMessage">Melding</dt><dd><pre id="template-feature-body" data-i18n="txtFormFeature">Prosjektet (Crypten, Crypten Notes, Crypten Wallet Organizer, Crypten Authenticator eller Crypten Password Manager), versjonen og systemet ditt:
 
 
 Funksjonen du ønsker deg:
@@ -686,7 +740,7 @@ Hva den ville hjelpe deg med:</pre><button class="button button-ghost copy" type
             <dl class="template">
               <div class="template-line"><dt data-i18n="lblTo">Til</dt><dd><code id="template-change-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-change-to" data-copied="Adressen er kopiert." data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">Kopier</span></button></dd></div>
               <div class="template-line"><dt data-i18n="lblSubject">Emne</dt><dd><code id="template-change-subject" data-i18n="lblSubjectChange">Obi Tirips: endringsforespørsel</code><button class="button button-ghost copy" type="button" data-copy="#template-change-subject" data-copied="Emnet er kopiert." data-i18n-attr="data-copied=msgCopiedSubject"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">Kopier</span></button></dd></div>
-              <div class="template-line template-message"><dt data-i18n="lblMessage">Melding</dt><dd><pre id="template-change-body" data-i18n="txtFormChange">Prosjektet (Crypten, Crypten Notes eller Crypten Wallet Organizer), versjonen og systemet ditt:
+              <div class="template-line template-message"><dt data-i18n="lblMessage">Melding</dt><dd><pre id="template-change-body" data-i18n="txtFormChange">Prosjektet (Crypten, Crypten Notes, Crypten Wallet Organizer, Crypten Authenticator eller Crypten Password Manager), versjonen og systemet ditt:
 
 
 Hva som burde fungere annerledes:
@@ -746,6 +800,8 @@ Hva som gikk galt, og hva du ønsker - alt tilbake, eller den delen du ikke ment
         <li><a href="https://obi-tirips.github.io/crypten/nb-NO/" data-app-link="crypten">Crypten</a></li>
         <li><a href="https://obi-tirips.github.io/crypten-notes/nb-NO/" data-app-link="crypten-notes">Crypten Notes</a></li>
         <li><a href="https://obi-tirips.github.io/crypten-wallet-organizer/nb-NO/" data-app-link="crypten-wallet-organizer">Crypten Wallet Organizer</a></li>
+        <li><a href="https://obi-tirips.github.io/crypten-authenticator/nb-NO/" data-app-link="crypten-authenticator">Crypten Authenticator</a></li>
+        <li><a href="https://obi-tirips.github.io/crypten-password-manager/nb-NO/" data-app-link="crypten-password-manager">Crypten Password Manager</a></li>
         <li><a href="https://github.com/obi-tirips" rel="noopener noreferrer">GitHub</a></li>
       </ul>
       <ul>

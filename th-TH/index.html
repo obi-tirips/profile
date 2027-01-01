@@ -7,7 +7,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title data-i18n="ttlPage">Obi Tirips — ผู้พิทักษ์อิสรภาพ</title>
-  <meta name="description" content="Obi Tirips สร้างซอฟต์แวร์ที่เป็นส่วนตัวเต็มรูปแบบ ฟรี และโอเพนซอร์ส สำหรับ Android, Windows และ Linux: Crypten, Crypten Notes และ Crypten Wallet Organizer" data-i18n-attr="content=txtDescription">
+  <meta name="description" content="Obi Tirips สร้างซอฟต์แวร์ที่เป็นส่วนตัวเต็มรูปแบบ ฟรี และโอเพนซอร์ส สำหรับ Android, Windows และ Linux: Crypten, Crypten Notes, Crypten Wallet Organizer, Crypten Authenticator และ Crypten Password Manager" data-i18n-attr="content=txtDescription">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#050a17" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f7faff" media="(prefers-color-scheme: light)">
@@ -106,9 +106,9 @@
     </button>
     <div class="nav-menu" id="nav-menu" data-nav-menu>
       <ul class="nav-links">
-        <li><a href="#principles" data-i18n="mnuPrinciples">หลักการ</a></li>
+        <li><a href="#principles" data-i18n="mnuPrinciples"><span class="whole">หลักการ</span></a></li>
         <li><a href="#about" data-i18n="mnuAbout">เกี่ยวกับ</a></li>
-        <li><a href="#next" data-i18n="mnuNext">ก้าวต่อไป</a></li>
+        <li><a href="#next" data-i18n="mnuNext"><span>ก้าว<wbr><span class="whole">ต่อไป</span></span></a></li>
         <li><a href="#donate" data-i18n="mnuDonate">บริจาค</a></li>
         <li><a href="#contact" data-i18n="mnuContact">ติดต่อ</a></li>
       </ul>
@@ -119,7 +119,7 @@
           <div class="apps-head">
             <p class="apps-title" id="apps-title" data-i18n="btnProjects">โครงการของเรา</p>
             <button class="icon-button apps-close" type="button" popovertarget="apps-panel" popovertargetaction="hide" aria-label="ปิด" title="ปิด" data-i18n-attr="aria-label=btnClose;title=btnClose"><svg class="glyph" aria-hidden="true"><use href="#g-close"/></svg></button>
-            <p class="apps-lead" data-i18n="txtApps">เครื่องมือฟรีของเรา ทำด้วยวิธีเดียวกันทั้งหมด: ออฟไลน์ ไม่เก็บและไม่ส่งอะไรเลย</p>
+            <p class="apps-lead" data-i18n="txtApps"><span><span class="whole">เครื่องมือ</span><wbr>ฟรีของเรา ทำด้วยวิธีเดียวกันทั้งหมด: <span class="whole">ออฟไลน์</span> ไม่เก็บและไม่ส่งอะไรเลย</span></p>
           </div>
           <ul class="apps-grid" aria-labelledby="apps-title">
             <li>
@@ -127,7 +127,7 @@
                 <img class="app-banner" src="../img/apps/crypten-banner.webp" width="960" height="432" alt="" loading="lazy" fetchpriority="low" decoding="async">
                 <img class="app-icon" src="../img/apps/crypten.webp" width="160" height="160" alt="" loading="lazy" fetchpriority="low" decoding="async">
                 <span class="app-name">Crypten</span>
-                <span class="app-what" data-i18n="ttlAppCrypten">การเข้ารหัสไฟล์และโฟลเดอร์บนอุปกรณ์ของคุณเอง</span>
+                <span class="app-what" data-i18n="ttlAppCrypten"><span>การ<wbr><span class="whole">เข้ารหัส</span><wbr>ไฟล์และโฟลเดอร์บนอุปกรณ์ของคุณเอง</span></span>
                 <span class="app-go"><span data-i18n="btnVisitWebsite">เยี่ยมชมเว็บไซต์</span><svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></span>
               </a>
             </li>
@@ -136,7 +136,7 @@
                 <img class="app-banner" src="../img/apps/crypten-notes-banner.webp" width="960" height="432" alt="" loading="lazy" fetchpriority="low" decoding="async">
                 <img class="app-icon" src="../img/apps/crypten-notes.webp" width="160" height="160" alt="" loading="lazy" fetchpriority="low" decoding="async">
                 <span class="app-name">Crypten Notes</span>
-                <span class="app-what" data-i18n="ttlMoreAppNotes">โน้ตและรูปภาพ เข้ารหัสบนอุปกรณ์ของคุณเอง</span>
+                <span class="app-what" data-i18n="ttlMoreAppNotes"><span>โน้ตและรูปภาพ <span class="whole">เข้ารหัส</span><wbr>บนอุปกรณ์ของคุณเอง</span></span>
                 <span class="app-go"><span data-i18n="btnVisitWebsite">เยี่ยมชมเว็บไซต์</span><svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></span>
               </a>
             </li>
@@ -145,7 +145,25 @@
                 <img class="app-banner" src="../img/apps/crypten-wallet-organizer-banner.webp" width="960" height="432" alt="" loading="lazy" fetchpriority="low" decoding="async">
                 <img class="app-icon" src="../img/apps/crypten-wallet-organizer.webp" width="160" height="160" alt="" loading="lazy" fetchpriority="low" decoding="async">
                 <span class="app-name">Crypten Wallet Organizer</span>
-                <span class="app-what" data-i18n="ttlMoreAppWalletOrganizer">ทุกความลับของกระเป๋าเงิน ในพื้นที่ทำงานที่เข้ารหัสแห่งเดียว</span>
+                <span class="app-what" data-i18n="ttlMoreAppWalletOrganizer"><span>ทุกความลับของ<wbr><span class="whole">กระเป๋าเงิน</span> ในพื้นที่ทำงานที่<wbr><span class="whole">เข้ารหัส</span><wbr>แห่งเดียว</span></span>
+                <span class="app-go"><span data-i18n="btnVisitWebsite">เยี่ยมชมเว็บไซต์</span><svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="app-card tone-brand" href="https://obi-tirips.github.io/crypten-authenticator/th-TH/" data-app-link="crypten-authenticator">
+                <img class="app-banner" src="../img/apps/crypten-authenticator-banner.webp" width="960" height="432" alt="" loading="lazy" fetchpriority="low" decoding="async">
+                <img class="app-icon" src="../img/apps/crypten-authenticator.webp" width="160" height="160" alt="" loading="lazy" fetchpriority="low" decoding="async">
+                <span class="app-name">Crypten Authenticator</span>
+                <span class="app-what" data-i18n="ttlMoreAppAuthenticator"><span>รหัสสองปัจจัย <span class="whole">เข้ารหัส</span><wbr>ไว้ในอุปกรณ์ของคุณเอง</span></span>
+                <span class="app-go"><span data-i18n="btnVisitWebsite">เยี่ยมชมเว็บไซต์</span><svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="app-card tone-password" href="https://obi-tirips.github.io/crypten-password-manager/th-TH/" data-app-link="crypten-password-manager">
+                <img class="app-banner" src="../img/apps/crypten-password-manager-banner.webp" width="960" height="432" alt="" loading="lazy" fetchpriority="low" decoding="async">
+                <img class="app-icon" src="../img/apps/crypten-password-manager.webp" width="160" height="160" alt="" loading="lazy" fetchpriority="low" decoding="async">
+                <span class="app-name">Crypten Password Manager</span>
+                <span class="app-what" data-i18n="ttlMoreAppPasswordManager"><span>ชื่อผู้ใช้ รหัสผ่าน และบันทึกย่อ <span class="whole">เข้ารหัส</span><wbr>บนอุปกรณ์ของคุณเอง</span></span>
                 <span class="app-go"><span data-i18n="btnVisitWebsite">เยี่ยมชมเว็บไซต์</span><svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></span>
               </a>
             </li>
@@ -203,9 +221,9 @@
   <section class="hero" id="home" aria-labelledby="hero-title">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="pill tone-workspace" data-enter data-i18n="lblPromises"><svg class="glyph" aria-hidden="true"><use href="#g-shield-check"/></svg>เป็นส่วนตัว · ฟรี · โอเพนซอร์ส</p>
+        <p class="pill tone-workspace" data-enter data-i18n="lblPromises"><svg class="glyph" aria-hidden="true"><use href="#g-shield-check"/></svg><span>เป็น<wbr><span class="whole">ส่วนตัว</span> · ฟรี · <span class="whole">โอเพนซอร์ส</span></span></p>
         <h1 class="hero-title" id="hero-title" data-enter>Obi Tirips<br><span class="hero-accent" data-i18n="ttlGuardian">ผู้พิทักษ์อิสรภาพ</span></h1>
-        <p class="hero-lead" data-enter data-i18n="txtHome">ข้าพเจ้าสร้างซอฟต์แวร์ที่เป็นส่วนตัวเต็มรูปแบบ ฟรี และโอเพนซอร์ส สำหรับ Android, Windows และ Linux ไม่มีบัญชี ไม่มีการติดตาม ไม่มีค่าใช้จ่าย: เครื่องมือที่ให้สิ่งที่เป็นของคุณอยู่ในมือคุณเอง</p>
+        <p class="hero-lead" data-enter data-i18n="txtHome"><span>ข้าพเจ้าสร้างซอฟต์แวร์ที่เป็น<wbr><span class="whole">ส่วนตัว</span><wbr>เต็ม<wbr><span class="whole">รูปแบบ</span> ฟรี และ<wbr><span class="whole">โอเพนซอร์ส</span> สำหรับ Android, Windows และ Linux ไม่มีบัญชี ไม่มีการติดตาม ไม่มีค่าใช้จ่าย: <span class="whole">เครื่องมือ</span><wbr>ที่ให้สิ่งที่เป็นของคุณอยู่ในมือคุณเอง</span></p>
         <div class="hero-actions" data-enter>
           <a class="button button-primary button-large" href="#projects" data-i18n="btnSeeProjects"><svg class="glyph" aria-hidden="true"><use href="#g-apps"/></svg>ดูโครงการ</a>
           <a class="button button-ghost button-large" href="#about" data-i18n="btnOwnWords">ในถ้อยคำของข้าพเจ้าเอง<svg class="glyph" aria-hidden="true"><use href="#g-chevron-right"/></svg></a>
@@ -238,8 +256,8 @@
               <dl class="id-facts">
                 <div><dt data-i18n="lblWorksFor">ทำงานเพื่อ</dt><dd data-i18n="lblFreedom">อิสรภาพ</dd></div>
                 <div><dt data-i18n="lblBuildsFor">สร้างสำหรับ</dt><dd>Android, Windows, Linux</dd></div>
-                <div><dt data-i18n="lblTools">เครื่องมือ</dt><dd data-i18n="lblKnowledgeTechnology">ความรู้และเทคโนโลยี</dd></div>
-                <div><dt data-i18n="lblStandsAgainst">ต่อต้าน</dt><dd data-i18n="lblEvil">ความชั่วในทุกรูปแบบ</dd></div>
+                <div><dt data-i18n="lblTools"><span class="whole">เครื่องมือ</span></dt><dd data-i18n="lblKnowledgeTechnology">ความรู้และเทคโนโลยี</dd></div>
+                <div><dt data-i18n="lblStandsAgainst"><span class="whole">ต่อต้าน</span></dt><dd data-i18n="lblEvil"><span>ความชั่วในทุก<wbr><span class="whole">รูปแบบ</span></span></dd></div>
               </dl>
             </div>
           </div>
@@ -253,8 +271,8 @@
     <div class="container">
       <header class="section-head" data-reveal>
         <p class="eyebrow tone-encryption" data-i18n="lblProjects"><svg class="glyph" aria-hidden="true"><use href="#g-apps"/></svg>โครงการ</p>
-        <h2 id="projects-title" data-i18n="ttlProjects">ซอฟต์แวร์ที่ฟังคำสั่งคุณเท่านั้น</h2>
-        <p class="section-lead" data-i18n="txtProjects">แอปฟรีสามแอปบนกลไกเข้ารหัสเดียวกัน ทำงานออฟไลน์บนอุปกรณ์ของคุณเอง ไม่เก็บรวบรวมและไม่ส่งอะไรออกไป</p>
+        <h2 id="projects-title" data-i18n="ttlProjects"><span>ซอฟต์แวร์ที่ฟัง<wbr><span class="whole">คำสั่ง</span><wbr>คุณเท่านั้น</span></h2>
+        <p class="section-lead" data-i18n="txtProjects"><span>แอปฟรีห้าแอปบนกลไก<wbr><span class="whole">เข้ารหัส</span><wbr>เดียวกัน ทำงาน<wbr><span class="whole">ออฟไลน์</span><wbr>บนอุปกรณ์ของคุณเอง ไม่เก็บรวบรวมและไม่ส่งอะไรออกไป</span></p>
       </header>
       <div class="projects">
         <article class="card project project-lead tone-encryption" id="project-crypten" data-reveal>
@@ -262,8 +280,8 @@
           <div class="project-body">
             <img class="project-icon" src="../img/apps/crypten.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
             <h3>Crypten</h3>
-            <p class="project-what" data-i18n="ttlAppCrypten">การเข้ารหัสไฟล์และโฟลเดอร์บนอุปกรณ์ของคุณเอง</p>
-            <p data-i18n="txtCrypten">เข้ารหัสไฟล์ โฟลเดอร์ และพื้นที่ทำงานทั้งหมดของคุณด้วย AES-256-GCM ตรวจสอบทุกผลลัพธ์ด้วย SHA3-512 ก่อนจะเก็บไว้ และไม่เคยเขียนทับอะไรเลย — แม้ไฟจะดับกลางคัน</p>
+            <p class="project-what" data-i18n="ttlAppCrypten"><span>การ<wbr><span class="whole">เข้ารหัส</span><wbr>ไฟล์และโฟลเดอร์บนอุปกรณ์ของคุณเอง</span></p>
+            <p data-i18n="txtCrypten"><span><span class="whole">เข้ารหัส</span><wbr>ไฟล์ โฟลเดอร์ และพื้นที่ทำงานทั้งหมดของคุณด้วย AES-256-GCM <span class="whole">ตรวจสอบ</span><wbr>ทุกผลลัพธ์ด้วย SHA3-512 ก่อนจะเก็บไว้ และไม่เคยเขียนทับอะไรเลย — แม้ไฟจะดับ<wbr><span class="whole">กลางคัน</span></span></p>
             <ul class="platforms" aria-label="ทำงานบน" data-i18n-attr="aria-label=lblRunsOn">
               <li><svg class="glyph" aria-hidden="true"><use href="#g-window"/></svg>Windows</li>
               <li><svg class="glyph" aria-hidden="true"><use href="#g-terminal"/></svg>Linux</li>
@@ -280,12 +298,12 @@
           <div class="project-body">
             <img class="project-icon" src="../img/apps/crypten-notes.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
             <h3>Crypten Notes</h3>
-            <p class="project-what" data-i18n="ttlMoreAppNotes">โน้ตและรูปภาพ เข้ารหัสบนอุปกรณ์ของคุณเอง</p>
-            <p data-i18n="txtNotes">เก็บบันทึกของคุณ พร้อมโฟลเดอร์ รูปภาพ และเอกสารแนบ ไว้ในพื้นที่ทำงานเดียวที่เข้ารหัส ซึ่งเปิดได้ด้วยไฟล์คีย์และรหัสผ่านของไฟล์นั้นเท่านั้น ไม่ต้องมีบัญชี และไม่เคยออนไลน์</p>
+            <p class="project-what" data-i18n="ttlMoreAppNotes"><span>โน้ตและรูปภาพ <span class="whole">เข้ารหัส</span><wbr>บนอุปกรณ์ของคุณเอง</span></p>
+            <p data-i18n="txtNotes"><span>เก็บบันทึกของคุณ พร้อมโฟลเดอร์ รูปภาพ และเอกสารแนบ ไว้ในพื้นที่ทำงานเดียวที่<wbr><span class="whole">เข้ารหัส</span> ซึ่งเปิดได้ด้วยไฟล์คีย์และรหัสผ่านของไฟล์นั้นเท่านั้น ไม่ต้องมีบัญชี และไม่เคยออนไลน์</span></p>
             <ul class="platforms" aria-label="ทำงานบน" data-i18n-attr="aria-label=lblRunsOn">
               <li><svg class="glyph" aria-hidden="true"><use href="#g-window"/></svg>Windows</li>
               <li><svg class="glyph" aria-hidden="true"><use href="#g-terminal"/></svg>Linux</li>
-              <li class="platform-android is-soon" data-i18n="lblAndroidSoon"><svg class="glyph" aria-hidden="true"><use href="#g-phone"/></svg>Android กำลังจะมา</li>
+              <li class="platform-android is-soon" data-i18n="lblAndroidSoon"><svg class="glyph" aria-hidden="true"><use href="#g-phone"/></svg><span>Android <span class="whole">กำลังจะมา</span></span></li>
             </ul>
             <div class="project-actions">
               <a class="button button-secondary" href="https://obi-tirips.github.io/crypten-notes/th-TH/" data-app-link="crypten-notes" data-i18n="btnVisitWebsite">เยี่ยมชมเว็บไซต์<svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></a>
@@ -298,16 +316,52 @@
           <div class="project-body">
             <img class="project-icon" src="../img/apps/crypten-wallet-organizer.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
             <h3>Crypten Wallet Organizer</h3>
-            <p class="project-what" data-i18n="ttlMoreAppWalletOrganizer">ทุกความลับของกระเป๋าเงิน ในพื้นที่ทำงานที่เข้ารหัสแห่งเดียว</p>
-            <p data-i18n="txtWalletOrganizer">เก็บเครือข่าย ที่อยู่กระเป๋าเงิน คีย์ส่วนตัว วลีกู้คืน และรหัสผ่านกระเป๋าเงินของคุณไว้ในพื้นที่ทำงานเดียวที่เข้ารหัส บนอุปกรณ์ของคุณเอง ไม่เคยออนไลน์ — เป็นตู้นิรภัย ไม่ใช่กระเป๋าเงิน</p>
+            <p class="project-what" data-i18n="ttlMoreAppWalletOrganizer"><span>ทุกความลับของ<wbr><span class="whole">กระเป๋าเงิน</span> ในพื้นที่ทำงานที่<wbr><span class="whole">เข้ารหัส</span><wbr>แห่งเดียว</span></p>
+            <p data-i18n="txtWalletOrganizer"><span>เก็บ<wbr><span class="whole">เครือข่าย</span> <span class="whole">ที่อยู่</span><wbr><span class="whole">กระเป๋าเงิน</span> คีย์<wbr><span class="whole">ส่วนตัว</span> วลี<wbr><span class="whole">กู้คืน</span> และรหัสผ่าน<wbr><span class="whole">กระเป๋าเงิน</span><wbr>ของคุณไว้ในพื้นที่ทำงานเดียวที่<wbr><span class="whole">เข้ารหัส</span> บนอุปกรณ์ของคุณเอง ไม่เคยออนไลน์ — เป็น<wbr><span class="whole">ตู้นิรภัย</span> ไม่ใช่<wbr><span class="whole">กระเป๋าเงิน</span></span></p>
             <ul class="platforms" aria-label="ทำงานบน" data-i18n-attr="aria-label=lblRunsOn">
               <li><svg class="glyph" aria-hidden="true"><use href="#g-window"/></svg>Windows</li>
               <li><svg class="glyph" aria-hidden="true"><use href="#g-terminal"/></svg>Linux</li>
-              <li class="platform-android is-soon" data-i18n="lblAndroidSoon"><svg class="glyph" aria-hidden="true"><use href="#g-phone"/></svg>Android กำลังจะมา</li>
+              <li class="platform-android is-soon" data-i18n="lblAndroidSoon"><svg class="glyph" aria-hidden="true"><use href="#g-phone"/></svg><span>Android <span class="whole">กำลังจะมา</span></span></li>
             </ul>
             <div class="project-actions">
               <a class="button button-secondary" href="https://obi-tirips.github.io/crypten-wallet-organizer/th-TH/" data-app-link="crypten-wallet-organizer" data-i18n="btnVisitWebsite">เยี่ยมชมเว็บไซต์<svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></a>
               <a class="button button-ghost" href="https://obi-tirips.github.io/crypten-wallet-organizer/th-TH/#download" data-app-link="crypten-wallet-organizer" aria-label="ดาวน์โหลด Crypten Wallet Organizer" data-i18n-attr="aria-label=btnDownloadWalletOrganizer" data-i18n="btnDownload"><svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>ดาวน์โหลด</a>
+            </div>
+          </div>
+        </article>
+        <article class="card project tone-brand" id="project-crypten-authenticator" data-reveal>
+          <div class="project-shot"><img src="../img/apps/crypten-authenticator-banner.webp" width="960" height="432" alt="" loading="lazy" decoding="async"></div>
+          <div class="project-body">
+            <img class="project-icon" src="../img/apps/crypten-authenticator.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
+            <h3>Crypten Authenticator</h3>
+            <p class="project-what" data-i18n="ttlMoreAppAuthenticator"><span>รหัสสองปัจจัย <span class="whole">เข้ารหัส</span><wbr>ไว้ในอุปกรณ์ของคุณเอง</span></p>
+            <p data-i18n="txtAuthenticator"><span>แสดงรหัสที่เว็บไซต์ถามต่อจากรหัสผ่าน และเก็บคีย์ของรหัสเหล่านั้น พร้อม<wbr><span class="whole">คิวอาร์โค้ด</span><wbr>และบันทึกย่อของคุณ แบบ<wbr><span class="whole">เข้ารหัส</span><wbr>ไว้บนอุปกรณ์ของคุณเอง ซึ่งเปิดได้ด้วยไฟล์คีย์และรหัสผ่านของไฟล์นั้นเท่านั้น ไม่ต้องมีบัญชี และไม่เคยออนไลน์</span></p>
+            <ul class="platforms" aria-label="ทำงานบน" data-i18n-attr="aria-label=lblRunsOn">
+              <li><svg class="glyph" aria-hidden="true"><use href="#g-window"/></svg>Windows</li>
+              <li><svg class="glyph" aria-hidden="true"><use href="#g-terminal"/></svg>Linux</li>
+              <li class="platform-android is-soon" data-i18n="lblAndroidSoon"><svg class="glyph" aria-hidden="true"><use href="#g-phone"/></svg><span>Android <span class="whole">กำลังจะมา</span></span></li>
+            </ul>
+            <div class="project-actions">
+              <a class="button button-secondary" href="https://obi-tirips.github.io/crypten-authenticator/th-TH/" data-app-link="crypten-authenticator" data-i18n="btnVisitWebsite">เยี่ยมชมเว็บไซต์<svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></a>
+              <a class="button button-ghost" href="https://obi-tirips.github.io/crypten-authenticator/th-TH/#download" data-app-link="crypten-authenticator" aria-label="ดาวน์โหลด Crypten Authenticator" data-i18n-attr="aria-label=btnDownloadAuthenticator" data-i18n="btnDownload"><svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>ดาวน์โหลด</a>
+            </div>
+          </div>
+        </article>
+        <article class="card project tone-password" id="project-crypten-password-manager" data-reveal>
+          <div class="project-shot"><img src="../img/apps/crypten-password-manager-banner.webp" width="960" height="432" alt="" loading="lazy" decoding="async"></div>
+          <div class="project-body">
+            <img class="project-icon" src="../img/apps/crypten-password-manager.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
+            <h3>Crypten Password Manager</h3>
+            <p class="project-what" data-i18n="ttlMoreAppPasswordManager"><span>ชื่อผู้ใช้ รหัสผ่าน และบันทึกย่อ <span class="whole">เข้ารหัส</span><wbr>บนอุปกรณ์ของคุณเอง</span></p>
+            <p data-i18n="txtPasswordManager"><span>เก็บชื่อผู้ใช้และรหัสผ่านของคุณ พร้อมชื่อเรื่องและบันทึกย่อของแต่ละรายการ ไว้ในพื้นที่ทำงานเดียวที่<wbr><span class="whole">เข้ารหัส</span> ซึ่งเปิดได้ด้วยไฟล์คีย์และรหัสผ่านของไฟล์นั้นเท่านั้น ไม่ต้องมีบัญชี และไม่เคยออนไลน์</span></p>
+            <ul class="platforms" aria-label="ทำงานบน" data-i18n-attr="aria-label=lblRunsOn">
+              <li><svg class="glyph" aria-hidden="true"><use href="#g-window"/></svg>Windows</li>
+              <li><svg class="glyph" aria-hidden="true"><use href="#g-terminal"/></svg>Linux</li>
+              <li class="platform-android is-soon" data-i18n="lblAndroidSoon"><svg class="glyph" aria-hidden="true"><use href="#g-phone"/></svg><span>Android <span class="whole">กำลังจะมา</span></span></li>
+            </ul>
+            <div class="project-actions">
+              <a class="button button-secondary" href="https://obi-tirips.github.io/crypten-password-manager/th-TH/" data-app-link="crypten-password-manager" data-i18n="btnVisitWebsite">เยี่ยมชมเว็บไซต์<svg class="glyph" aria-hidden="true"><use href="#g-arrow-right"/></svg></a>
+              <a class="button button-ghost" href="https://obi-tirips.github.io/crypten-password-manager/th-TH/#download" data-app-link="crypten-password-manager" aria-label="ดาวน์โหลด Crypten Password Manager" data-i18n-attr="aria-label=btnDownloadPasswordManager" data-i18n="btnDownload"><svg class="glyph" aria-hidden="true"><use href="#g-download"/></svg>ดาวน์โหลด</a>
             </div>
           </div>
         </article>
@@ -319,17 +373,17 @@
   <section class="section" id="principles" aria-labelledby="principles-title">
     <div class="container">
       <header class="section-head" data-reveal>
-        <p class="eyebrow tone-workspace" data-i18n="mnuPrinciples"><svg class="glyph" aria-hidden="true"><use href="#g-shield-check"/></svg>หลักการ</p>
+        <p class="eyebrow tone-workspace" data-i18n="mnuPrinciples"><svg class="glyph" aria-hidden="true"><use href="#g-shield-check"/></svg><span class="whole">หลักการ</span></p>
         <h2 id="principles-title" data-i18n="ttlPrinciples">คำสัญญาสามข้อเดิม ทุกครั้ง</h2>
-        <p class="section-lead" data-i18n="txtStatement">เทคโนโลยี ข้อมูลข่าวสาร ความเป็นส่วนตัว และความปลอดภัย เป็นของทุกคน</p>
+        <p class="section-lead" data-i18n="txtStatement"><span>เทคโนโลยี ข้อมูลข่าวสาร ความเป็น<wbr><span class="whole">ส่วนตัว</span> และความปลอดภัย เป็นของทุกคน</span></p>
       </header>
       <div class="promises">
         <article class="card promise tone-password" data-reveal>
           <svg class="glyph promise-mark" aria-hidden="true"><use href="#g-padlock"/></svg>
-          <h3 class="promise-word" data-i18n="ttlPrivate">เป็นส่วนตัว</h3>
-          <p class="promise-text" data-i18n="txtPrivate">สิ่งที่เป็นของคุณยังคงเป็นของคุณ ข้อมูลของคุณเข้ารหัสด้วยกุญแจของคุณ และมีแต่คุณที่ถือมัน — ไม่ใช่ข้าพเจ้า ไม่ใช่ใครทั้งนั้น</p>
+          <h3 class="promise-word" data-i18n="ttlPrivate"><span>เป็น<wbr><span class="whole">ส่วนตัว</span></span></h3>
+          <p class="promise-text" data-i18n="txtPrivate"><span>สิ่งที่เป็นของคุณยังคงเป็นของคุณ ข้อมูลของคุณ<wbr><span class="whole">เข้ารหัส</span><wbr>ด้วยกุญแจของคุณ และมีแต่คุณที่ถือมัน — ไม่ใช่ข้าพเจ้า ไม่ใช่ใคร<wbr><span class="whole">ทั้งนั้น</span></span></p>
           <ul class="promise-list">
-            <li data-i18n="lblOffline"><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg>ทำงานออฟไลน์บนอุปกรณ์ของคุณเอง</li>
+            <li data-i18n="lblOffline"><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg><span>ทำงาน<wbr><span class="whole">ออฟไลน์</span><wbr>บนอุปกรณ์ของคุณเอง</span></li>
             <li data-i18n="lblNothingSent"><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg>ไม่เก็บรวบรวม ไม่ส่งอะไรออกไป</li>
             <li data-i18n="lblNoAccount"><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg>ไม่ต้องสร้างบัญชี</li>
           </ul>
@@ -337,7 +391,7 @@
         <article class="card promise tone-workspace" data-reveal>
           <svg class="glyph promise-mark" aria-hidden="true"><use href="#g-heart"/></svg>
           <h3 class="promise-word" data-i18n="ttlFree">ฟรี</h3>
-          <p class="promise-text" data-i18n="txtFree">เครื่องมือที่ดีที่สุดไม่ควรขึ้นอยู่กับว่าคุณจ่ายได้เท่าไร ทุกอย่างที่ข้าพเจ้าสร้างฟรีสำหรับทุกคน ทุกที่ ตลอดไป</p>
+          <p class="promise-text" data-i18n="txtFree"><span><span class="whole">เครื่องมือ</span><wbr>ที่ดีที่สุดไม่ควรขึ้นอยู่กับว่าคุณจ่ายได้เท่าไร ทุกอย่างที่ข้าพเจ้าสร้างฟรีสำหรับทุกคน ทุกที่ ตลอดไป</span></p>
           <ul class="promise-list">
             <li data-i18n="lblNoPrice"><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg>ไม่มีราคา ไม่ต้องสมัครสมาชิก</li>
             <li data-i18n="lblPriceNoAds"><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg>ไม่มีโฆษณา ไม่มีการติดตาม</li>
@@ -347,10 +401,10 @@
         <article class="card promise tone-brand" data-reveal>
           <svg class="glyph promise-mark" aria-hidden="true"><use href="#g-code"/></svg>
           <h3 class="promise-word" data-i18n="ttlOpen">เปิดกว้าง</h3>
-          <p class="promise-text" data-i18n="txtOpen">ซอฟต์แวร์ที่ปกป้องอิสรภาพของคุณควรเปิดให้ทุกสายตาเห็น: เพื่ออ่าน เพื่อตรวจสอบ และเพื่อสร้างต่อยอด</p>
+          <p class="promise-text" data-i18n="txtOpen"><span>ซอฟต์แวร์ที่ปกป้องอิสรภาพของคุณควรเปิดให้ทุกสายตาเห็น: เพื่ออ่าน เพื่อ<wbr><span class="whole">ตรวจสอบ</span> และเพื่อสร้าง<wbr><span class="whole">ต่อยอด</span></span></p>
           <ul class="promise-list">
-            <li data-i18n="lblOpenStandards"><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg>มาตรฐานเปิด ไม่มีความลับ</li>
-            <li data-i18n="lblSigned"><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg>ทุกไฟล์ดาวน์โหลดมีลายเซ็น</li>
+            <li data-i18n="lblOpenStandards"><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg><span>มาตรฐานเปิด ไม่<wbr><span class="whole">มีความ</span><wbr>ลับ</span></li>
+            <li data-i18n="lblSigned"><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg><span>ทุกไฟล์ดาวน์โหลดมี<wbr><span class="whole">ลายเซ็น</span></span></li>
             <li data-i18n="lblNoPermission"><svg class="glyph" aria-hidden="true"><use href="#g-check"/></svg>ไม่ต้องขออนุญาตใคร</li>
           </ul>
         </article>
@@ -365,17 +419,17 @@
         <div class="about-side">
           <header class="section-head section-head-start" data-reveal>
             <p class="eyebrow tone-password" data-i18n="btnOwnWords"><svg class="glyph" aria-hidden="true"><use href="#g-heart"/></svg>ในถ้อยคำของข้าพเจ้าเอง</p>
-            <h2 id="about-title" data-i18n="ttlPath">เส้นทาง<span class="obi-name">ที่เราเลือก</span></h2>
+            <h2 id="about-title" data-i18n="ttlPath"><span><span class="whole">เส้นทาง</span><span class="obi-name">ที่เราเลือก</span></span></h2>
           </header>
           <p class="about-lead" data-reveal data-i18n="txtAboutLead">ผู้หลงใหลในเทคโนโลยีคนหนึ่ง — และคำสัญญาหนึ่ง</p>
-          <p class="about-text" data-reveal data-i18n="txtAbout">ข้าพเจ้าเป็นผู้หลงใหลในเทคโนโลยี ผู้สร้างเครื่องมือที่อิสรภาพต้องการ — และมอบให้ทุกคนฟรี</p>
+          <p class="about-text" data-reveal data-i18n="txtAbout"><span>ข้าพเจ้าเป็นผู้หลงใหลในเทคโนโลยี ผู้สร้าง<wbr><span class="whole">เครื่องมือ</span><wbr>ที่อิสรภาพต้องการ — และมอบให้ทุกคนฟรี</span></p>
           <div class="expertise" data-reveal>
             <p class="expertise-label" id="expertise-label" data-i18n="lblSpecialized">เชี่ยวชาญด้าน</p>
             <ul class="expertise-list" aria-labelledby="expertise-label">
-              <li class="tone-key" data-i18n="lblCryptography"><svg class="glyph" aria-hidden="true"><use href="#g-key"/></svg>วิทยาการเข้ารหัสลับ</li>
+              <li class="tone-key" data-i18n="lblCryptography"><svg class="glyph" aria-hidden="true"><use href="#g-key"/></svg><span>วิทยาการ<wbr><span class="whole">เข้ารหัส</span><wbr>ลับ</span></li>
               <li class="tone-workspace" data-i18n="lblDigitalSecurity"><svg class="glyph" aria-hidden="true"><use href="#g-shield-check"/></svg>ความปลอดภัยดิจิทัล</li>
               <li class="tone-brand" data-i18n="lblDecentralizedSystems"><svg class="glyph" aria-hidden="true"><use href="#g-network"/></svg>ระบบกระจายศูนย์</li>
-              <li class="tone-encryption" data-i18n="lblFinancialSystems"><svg class="glyph" aria-hidden="true"><use href="#g-layers"/></svg>ระบบการเงิน</li>
+              <li class="tone-encryption" data-i18n="lblFinancialSystems"><svg class="glyph" aria-hidden="true"><use href="#g-layers"/></svg><span>ระบบ<wbr><span class="whole">การเงิน</span></span></li>
             </ul>
           </div>
         </div>
@@ -384,15 +438,15 @@
             <span class="chapter-number" aria-hidden="true">I</span>
             <div class="chapter-body">
               <h3 data-i18n="ttlChapterSystem">ระบบที่มีอายุหลายพันปี</h3>
-              <p data-i18n="txtChapterSystem">รัฐบาลทั้งหลายฉ้อฉลจนเกินเยียวยา วิธีที่เราถูกปกครองคือระบบที่มีอายุหลายพันปี และต้องถูกแทนที่ด้วยสิ่งที่ดีกว่า — ก่อนที่มันจะกดขี่มนุษยชาติให้เป็นทาสยิ่งกว่านี้ และก่อนที่มันจะลบเราออกไปจากพื้นพิภพ พร้อมกับดาวเคราะห์ดวงนี้และทุกชีวิตบนนั้น</p>
+              <p data-i18n="txtChapterSystem"><span>รัฐบาล<wbr><span class="whole">ทั้งหลาย</span><wbr>ฉ้อฉลจนเกินเยียวยา วิธีที่เราถูกปกครองคือระบบที่มีอายุหลายพันปี และต้องถูกแทนที่ด้วยสิ่งที่ดีกว่า — ก่อนที่มันจะกดขี่มนุษยชาติให้เป็นทาสยิ่งกว่านี้ และก่อนที่มันจะลบเราออกไปจากพื้นพิภพ พร้อมกับ<wbr><span class="whole">ดาวเคราะห์</span><wbr>ดวงนี้และทุกชีวิตบนนั้น</span></p>
             </div>
           </article>
           <article class="chapter tone-encryption" data-reveal>
             <span class="chapter-number" aria-hidden="true">II</span>
             <div class="chapter-body">
               <h3 data-i18n="ttlChapterGovernment">รัฐบาลไม่ใช่มิตรของคุณ</h3>
-              <p data-i18n="txtChapterGovernment">ไม่ว่าที่ใดในโลก รัฐบาลอยู่นอกการควบคุม และปกครองเพื่อตัวเอง พวกเขาชักใยเราและแบ่งแยกเรา — ประชาชน พวกเขาเอาเงินที่คุณทำงานหนักมาได้ไปให้ตัวเอง ให้บรรษัทยักษ์ใหญ่ ให้ชนชั้นนำ และให้โครงการไร้ประโยชน์ ส่วนที่เหลือ ถ้ามี ก็ค่อยๆ หยดลงไปถึงคนจน</p>
-              <p class="chapter-turn" data-i18n="txtChapterGovernmentTurn">พวกเขาควบคุมเศรษฐกิจส่วนใหญ่ <strong>แต่ไม่ใช่คริปโทเคอร์เรนซี</strong></p>
+              <p data-i18n="txtChapterGovernment"><span>ไม่ว่าที่ใดในโลก รัฐบาลอยู่นอกการควบคุม และปกครองเพื่อตัวเอง พวกเขาชักใยเราและ<wbr><span class="whole">แบ่งแยก</span><wbr>เรา — ประชาชน พวกเขาเอาเงินที่คุณทำงานหนักมาได้ไปให้ตัวเอง ให้บรรษัทยักษ์ใหญ่ ให้<wbr><span class="whole">ชนชั้นนำ</span> และให้โครงการไร้ประโยชน์ ส่วนที่เหลือ ถ้ามี ก็ค่อยๆ หยดลงไปถึงคนจน</span></p>
+              <p class="chapter-turn" data-i18n="txtChapterGovernmentTurn"><span>พวกเขาควบคุมเศรษฐกิจส่วนใหญ่ <strong>แต่ไม่ใช่<wbr><span class="whole">คริปโทเคอร์เรนซี</span></strong></span></p>
             </div>
           </article>
           <article class="chapter tone-password" data-reveal>
@@ -400,7 +454,7 @@
             <div class="chapter-body">
               <h3 data-i18n="ttlChapterSpirit">จิตวิญญาณของเราต้องตามให้ทัน</h3>
               <p class="chapter-quote" data-i18n="txtChapterSpiritQuote">ทุกเทคโนโลยีใช้ได้ทั้งเพื่อความดีและความชั่ว</p>
-              <p data-i18n="txtChapterSpirit">มนุษยชาติก้าวมาไกลในด้านเทคโนโลยี แต่ในด้านจิตวิญญาณก้าวมาเพียงเล็กน้อย — และอุปนิสัยกับจิตวิญญาณของเราต้องเติบโตให้มากเท่ากัน ในฐานะมนุษย์ เราต้องถามตัวเองว่ากำลังเดินบนเส้นทางใด และกำลังเลือกสิ่งใด</p>
+              <p data-i18n="txtChapterSpirit"><span>มนุษยชาติก้าวมาไกลในด้านเทคโนโลยี แต่ในด้านจิตวิญญาณก้าวมาเพียง<wbr><span class="whole">เล็กน้อย</span> — และอุปนิสัยกับจิตวิญญาณของเราต้องเติบโตให้มากเท่ากัน ในฐานะมนุษย์ เราต้องถามตัวเองว่ากำลังเดินบน<wbr><span class="whole">เส้นทาง</span><wbr>ใด และกำลังเลือกสิ่งใด</span></p>
             </div>
           </article>
           <article class="chapter tone-workspace" data-reveal>
@@ -418,14 +472,14 @@
         <ul class="before-lines">
           <li data-i18n="txtBeforeFreedom">ก่อนที่พวกเขาจะพราก<strong>อิสรภาพของคุณ</strong></li>
           <li data-i18n="txtBeforeLife">ก่อนที่พวกเขาจะควบคุม<strong>ชีวิตของคุณ</strong></li>
-          <li data-i18n="txtBeforeTrade">ก่อนที่พวกเขาจะกำหนด<strong>ว่าคุณซื้อขายอะไรได้บ้าง</strong></li>
+          <li data-i18n="txtBeforeTrade"><span>ก่อนที่พวกเขาจะกำหนด<strong>ว่าคุณ<wbr><span class="whole">ซื้อขาย</span><wbr>อะไรได้บ้าง</strong></span></li>
           <li data-i18n="txtBeforeBank">ก่อนที่พวกเขาจะควบคุม<strong>บัญชีธนาคารของคุณ</strong></li>
         </ul>
       </div>
 
       <blockquote class="creed" data-reveal>
         <p class="creed-line" data-i18n="txtCreed">ความรู้และเทคโนโลยีคืออิสรภาพของเรา</p>
-        <p class="creed-call" data-i18n="txtCreedCall">เชื่อข้าพเจ้าเถิด <strong>ต่อต้านระบบของพวกเขา</strong> อย่ายอมรับมัน อย่ารับมันมาใช้</p>
+        <p class="creed-call" data-i18n="txtCreedCall"><span>เชื่อข้าพเจ้าเถิด <strong><span class="whole">ต่อต้าน</span><wbr>ระบบของพวกเขา</strong> อย่ายอมรับมัน อย่ารับมันมาใช้</span></p>
         <footer class="signature">— Obi Tirips</footer>
       </blockquote>
     </div>
@@ -435,9 +489,9 @@
   <section class="section" id="next" aria-labelledby="next-title">
     <div class="container">
       <header class="section-head" data-reveal>
-        <p class="eyebrow tone-workspace" data-i18n="lblComing"><svg class="glyph" aria-hidden="true"><use href="#g-compass"/></svg>สิ่งที่กำลังจะมา</p>
+        <p class="eyebrow tone-workspace" data-i18n="lblComing"><svg class="glyph" aria-hidden="true"><use href="#g-compass"/></svg><span>สิ่งที่<wbr><span class="whole">กำลังจะมา</span></span></p>
         <h2 id="next-title" data-i18n="ttlSmallStep">ซอฟต์แวร์นี้เป็นเพียงก้าวเล็กๆ</h2>
-        <p class="section-lead" data-i18n="txtSmallStep">— ของสิ่งที่กำลังจะมาถึง</p>
+        <p class="section-lead" data-i18n="txtSmallStep"><span>— ของสิ่งที่<wbr><span class="whole">กำลังจะมา</span><wbr>ถึง</span></p>
       </header>
       <article class="neuralchain tone-workspace" aria-labelledby="neuralchain-title" data-reveal>
         <div class="neuralchain-inner">
@@ -445,8 +499,8 @@
             <div class="neuralchain-copy">
               <p class="eyebrow tone-workspace" data-i18n="lblSurprise"><svg class="glyph" aria-hidden="true"><use href="#g-network"/></svg>เซอร์ไพรส์ใหญ่ · กลางปี 2027</p>
               <h3 class="neuralchain-title" id="neuralchain-title">Neuralchain</h3>
-              <p class="neuralchain-tagline" data-i18n="ttlNeuralchainTagline">แนวคิดใหม่ สถาปัตยกรรมใหม่ วิวัฒนาการของบล็อกเชน</p>
-              <p class="neuralchain-text" data-i18n="txtNeuralchain">ระบบการเงินคริปโทเคอร์เรนซีหลังควอนตัม (PQC) แบบใหม่ — กระจายศูนย์ โอเพนซอร์ส และฟรี สำหรับพวกคุณทุกคน ข้าพเจ้าเชื่อว่าแผนต่อไปของชนชั้นนำคือวิกฤตการเงินครั้งใหญ่และช่วงเวลาแห่งความไม่มั่นคงทั่วโลก Neuralchain ตั้งใจให้พร้อมก่อนสิ่งนั้นจะมาถึง เพื่อให้คุณถือครองสิ่งที่เป็นของคุณ บนเครือข่ายที่ไม่มีใครเป็นเจ้าของ</p>
+              <p class="neuralchain-tagline" data-i18n="ttlNeuralchainTagline"><span>แนวคิดใหม่ สถาปัตยกรรมใหม่ วิวัฒนาการของ<wbr><span class="whole">บล็อกเชน</span></span></p>
+              <p class="neuralchain-text" data-i18n="txtNeuralchain"><span>ระบบ<wbr><span class="whole">การเงิน</span><wbr><span class="whole">คริปโทเคอร์เรนซี</span><wbr>หลัง<wbr><span class="whole">ควอนตัม</span> (PQC) แบบใหม่ — กระจายศูนย์ <span class="whole">โอเพนซอร์ส</span> และฟรี สำหรับพวกคุณทุกคน ข้าพเจ้าเชื่อว่าแผน<wbr><span class="whole">ต่อไป</span><wbr>ของ<wbr><span class="whole">ชนชั้นนำ</span><wbr>คือวิกฤต<wbr><span class="whole">การเงิน</span><wbr>ครั้งใหญ่และช่วงเวลาแห่งความไม่มั่นคงทั่วโลก Neuralchain ตั้งใจให้พร้อมก่อนสิ่งนั้นจะมาถึง <span class="whole">เพื่อให้</span><wbr>คุณถือครองสิ่งที่เป็นของคุณ บน<wbr><span class="whole">เครือข่าย</span><wbr>ที่ไม่มีใครเป็นเจ้าของ</span></p>
             </div>
             <svg class="neural-net" viewBox="0 0 400 240" aria-hidden="true" focusable="false">
               <g class="net-links">
@@ -479,11 +533,11 @@
             </svg>
           </div>
           <ul class="neural-points">
-            <li class="tone-key"><svg class="glyph" aria-hidden="true"><use href="#g-shield-check"/></svg><span data-i18n="txtNcSignatures"><strong data-i18n="ttlNcSignatures">ลายเซ็นหลังควอนตัม</strong> ML-DSA-87 สร้างมาเพื่อต้านทานคอมพิวเตอร์ควอนตัม</span></li>
-            <li class="tone-workspace"><svg class="glyph" aria-hidden="true"><use href="#g-refresh"/></svg><span data-i18n="txtNcUpgradeable"><strong data-i18n="ttlNcUpgradeable">วิทยาการเข้ารหัสลับที่อัปเกรดได้</strong> อัลกอริทึมของมันเปลี่ยนได้โดยไม่ทำให้เครือข่ายเสียหาย</span></li>
-            <li class="tone-password"><svg class="glyph" aria-hidden="true"><use href="#g-shield-lock"/></svg><span data-i18n="txtNcConsensus"><strong data-i18n="ttlNcConsensus">ฉันทามติที่ปลอดภัยอย่างยิ่ง</strong> วิธีที่เครือข่ายตกลงกันถูกออกแบบมา เหนือสิ่งอื่นใด ให้ปลอดภัย</span></li>
+            <li class="tone-key"><svg class="glyph" aria-hidden="true"><use href="#g-shield-check"/></svg><span data-i18n="txtNcSignatures"><strong data-i18n="ttlNcSignatures"><span><span class="whole">ลายเซ็น</span><wbr>หลัง<wbr><span class="whole">ควอนตัม</span></span></strong> <span>ML-DSA-87 สร้างมาเพื่อ<wbr><span class="whole">ต้านทาน</span><wbr>คอมพิวเตอร์<wbr><span class="whole">ควอนตัม</span></span></span></li>
+            <li class="tone-workspace"><svg class="glyph" aria-hidden="true"><use href="#g-refresh"/></svg><span data-i18n="txtNcUpgradeable"><strong data-i18n="ttlNcUpgradeable"><span>วิทยาการ<wbr><span class="whole">เข้ารหัส</span><wbr>ลับที่<wbr><span class="whole">อัปเกรด</span><wbr>ได้</span></strong> <span><span class="whole">อัลกอริทึม</span><wbr>ของมันเปลี่ยนได้โดยไม่ทำให้<wbr><span class="whole">เครือข่าย</span><wbr><span class="whole">เสียหาย</span></span></span></li>
+            <li class="tone-password"><svg class="glyph" aria-hidden="true"><use href="#g-shield-lock"/></svg><span data-i18n="txtNcConsensus"><strong data-i18n="ttlNcConsensus"><span><span class="whole">ฉันทามติ</span><wbr>ที่ปลอดภัยอย่างยิ่ง</span></strong> <span>วิธีที่<wbr><span class="whole">เครือข่าย</span><wbr>ตกลงกันถูกออกแบบมา เหนือสิ่งอื่นใด ให้ปลอดภัย</span></span></li>
             <li class="tone-encryption"><svg class="glyph" aria-hidden="true"><use href="#g-key"/></svg><span data-i18n="txtNcHeritage"><strong data-i18n="ttlNcHeritage">มรดกและการสืบทอด</strong> สิ่งที่คุณเป็นเจ้าของ ส่งต่อให้คนที่คุณเลือกได้</span></li>
-            <li class="tone-decryption"><svg class="glyph" aria-hidden="true"><use href="#g-bolt"/></svg><span data-i18n="txtNcTransactions"><strong data-i18n="ttlNcTransactions">ทันที ตั้งเวลา ทำซ้ำ</strong> ธุรกรรมรูปแบบใหม่: ทันทีตอนนี้ ตามเวลาที่คุณกำหนด หรือซ้ำแล้วซ้ำเล่า</span></li>
+            <li class="tone-decryption"><svg class="glyph" aria-hidden="true"><use href="#g-bolt"/></svg><span data-i18n="txtNcTransactions"><strong data-i18n="ttlNcTransactions">ทันที ตั้งเวลา ทำซ้ำ</strong> <span>ธุรกรรม<wbr><span class="whole">รูปแบบ</span><wbr>ใหม่: ทันทีตอนนี้ ตามเวลาที่คุณกำหนด หรือซ้ำแล้วซ้ำเล่า</span></span></li>
             <li class="tone-brand"><svg class="glyph" aria-hidden="true"><use href="#g-globe"/></svg><span data-i18n="txtNcFree"><strong data-i18n="ttlNcFree">กระจายศูนย์และเสรี</strong> ไม่มีเจ้าของ ไม่มีผู้เฝ้าประตู ไม่ต้องขออนุญาต</span></li>
           </ul>
         </div>
@@ -497,7 +551,7 @@
       <header class="section-head" data-reveal>
         <p class="eyebrow tone-gold" data-i18n="mnuDonate"><svg class="glyph" aria-hidden="true"><use href="#g-heart"/></svg>บริจาค</p>
         <h2 id="donate-title" data-i18n="ttlDonate">สนับสนุนงานนี้</h2>
-        <p class="section-lead" data-i18n="txtDonate">ทุกอย่างที่ข้าพเจ้าสร้างใช้ได้ฟรี การบริจาคเป็น Bitcoin, Ethereum, USDC หรือ Solana ช่วยให้งานนี้เดินหน้าต่อไป</p>
+        <p class="section-lead" data-i18n="txtDonate"><span>ทุกอย่างที่ข้าพเจ้าสร้างใช้ได้ฟรี การบริจาคเป็น Bitcoin, Ethereum, USDC หรือ Solana ช่วยให้งานนี้เดินหน้า<wbr><span class="whole">ต่อไป</span></span></p>
       </header>
 
       <div class="donate">
@@ -507,17 +561,17 @@
               <img src="../img/donate-192.webp" width="96" height="96" alt="" loading="lazy" decoding="async">
               <div>
                 <h3 data-i18n="ttlThanks">ขอบคุณที่ยืนเคียงข้างอิสรภาพ</h3>
-                <p data-i18n="txtThanks">เบื้องหลังโครงการเหล่านี้คือประสบการณ์หลายปีในหลายสาขาของคอมพิวเตอร์ ซึ่งรวมถึงวิทยาการเข้ารหัสลับและ AI การบริจาคทุกครั้ง ไม่ว่ามากหรือน้อย บอกข้าพเจ้าว่างานนี้สำคัญสำหรับคุณ — และนั่นคือสิ่งที่ทำให้ข้าพเจ้าเดินหน้าต่อไป</p>
+                <p data-i18n="txtThanks"><span><span class="whole">เบื้องหลัง</span><wbr>โครงการเหล่านี้คือประสบการณ์หลายปีในหลายสาขาของคอมพิวเตอร์ ซึ่งรวมถึงวิทยาการ<wbr><span class="whole">เข้ารหัส</span><wbr>ลับและ AI การบริจาคทุกครั้ง ไม่ว่ามากหรือน้อย บอกข้าพเจ้าว่างานนี้สำคัญสำหรับคุณ — และนั่นคือสิ่งที่ทำให้ข้าพเจ้าเดินหน้า<wbr><span class="whole">ต่อไป</span></span></p>
               </div>
             </div>
-            <p class="notice tone-gold"><svg class="glyph" aria-hidden="true"><use href="#g-heart"/></svg><span data-i18n="txtLove">ถ้าเครื่องมือใดในนี้ได้ที่ทางบนอุปกรณ์ของคุณแล้ว แสดงให้เห็นว่าคุณชอบมัน ข้าพเจ้าซาบซึ้งในการสนับสนุนของคุณอย่างยิ่ง</span></p>
+            <p class="notice tone-gold"><svg class="glyph" aria-hidden="true"><use href="#g-heart"/></svg><span data-i18n="txtLove"><span>ถ้า<wbr><span class="whole">เครื่องมือ</span><wbr>ใดในนี้ได้ที่ทางบนอุปกรณ์ของคุณแล้ว แสดงให้เห็นว่าคุณชอบมัน ข้าพเจ้าซาบซึ้งในการสนับสนุนของคุณอย่างยิ่ง</span></span></p>
           </div>
           <div class="donate-why-facts">
             <h3 class="group-title" data-i18n="ttlMakesPossible">สิ่งที่การบริจาคของคุณทำให้เป็นไปได้</h3>
             <ul class="facts">
               <li class="tone-workspace">
                 <span class="fact-icon"><svg class="glyph" aria-hidden="true"><use href="#g-refresh"/></svg></span>
-                <div><h4 data-i18n="ttlUpToDate">ทันสมัยอยู่เสมอ</h4><p data-i18n="txtUpToDate">เทคโนโลยีและวิทยาการเข้ารหัสลับไม่เคยหยุดพัฒนา การสนับสนุนของคุณช่วยให้ทุกโครงการทันสมัยอยู่เสมอ ทุกรุ่นที่ออก</p></div>
+                <div><h4 data-i18n="ttlUpToDate"><span><span class="whole">ทันสมัย</span><wbr>อยู่เสมอ</span></h4><p data-i18n="txtUpToDate"><span>เทคโนโลยีและวิทยาการ<wbr><span class="whole">เข้ารหัส</span><wbr>ลับไม่เคยหยุดพัฒนา การสนับสนุนของคุณช่วยให้ทุกโครงการ<wbr><span class="whole">ทันสมัย</span><wbr>อยู่เสมอ ทุกรุ่นที่ออก</span></p></div>
               </li>
               <li class="tone-key">
                 <span class="fact-icon"><svg class="glyph" aria-hidden="true"><use href="#g-gear"/></svg></span>
@@ -525,7 +579,7 @@
               </li>
               <li class="tone-password">
                 <span class="fact-icon"><svg class="glyph" aria-hidden="true"><use href="#g-layers"/></svg></span>
-                <div><h4 data-i18n="ttlComesNext">สิ่งที่จะมาถัดไป</h4><p data-i18n="txtComesNext">ช่วยให้ข้าพเจ้าสร้างต่อไปได้: รุ่นที่ดีขึ้นของสิ่งที่มีอยู่ที่นี่ และ Neuralchain หลังจากนั้น</p></div>
+                <div><h4 data-i18n="ttlComesNext"><span>สิ่งที่จะมา<wbr><span class="whole">ถัดไป</span></span></h4><p data-i18n="txtComesNext"><span>ช่วยให้ข้าพเจ้าสร้าง<wbr><span class="whole">ต่อไป</span><wbr>ได้: รุ่นที่ดีขึ้นของสิ่งที่มีอยู่ที่นี่ และ Neuralchain <span class="whole">หลังจาก</span><wbr>นั้น</span></p></div>
               </li>
             </ul>
           </div>
@@ -533,7 +587,7 @@
 
         <div class="donate-how" data-reveal>
           <h3 class="group-title" data-i18n="ttlHowToDonate">วิธีบริจาค</h3>
-          <p class="muted" data-i18n="txtHowToDonate">สแกนโค้ดด้วยแอปกระเป๋าเงินของคุณ หรือคัดลอกที่อยู่ ส่งเฉพาะคริปโทเคอร์เรนซีที่การ์ดระบุ บนเครือข่ายที่การ์ดระบุเท่านั้น: เหรียญที่ส่งบนเครือข่ายอื่นอาจสูญหายไปตลอดกาล</p>
+          <p class="muted" data-i18n="txtHowToDonate"><span>สแกนโค้ดด้วยแอป<wbr><span class="whole">กระเป๋าเงิน</span><wbr>ของคุณ หรือ<wbr><span class="whole">คัดลอก</span><wbr><span class="whole">ที่อยู่</span> ส่งเฉพาะ<wbr><span class="whole">คริปโทเคอร์เรนซี</span><wbr>ที่การ์ดระบุ บน<wbr><span class="whole">เครือข่าย</span><wbr>ที่การ์ดระบุเท่านั้น: เหรียญที่ส่งบน<wbr><span class="whole">เครือข่าย</span><wbr>อื่นอาจสูญหายไป<wbr><span class="whole">ตลอดกาล</span></span></p>
 
           <div class="tabs wallet-menu" data-tabs="wallet" data-qr-label="คิวอาร์โค้ดของที่อยู่ {name}" data-i18n-attr="data-qr-label=altQrCode">
             <div class="tablist coin-list" role="tablist" aria-label="คริปโทเคอร์เรนซี" data-i18n-attr="aria-label=altCoins" aria-orientation="vertical">
@@ -549,7 +603,7 @@
                 <h4 class="wallet-name">Bitcoin</h4>
                 <p class="wallet-network"><bdi>Bitcoin mainnet</bdi></p>
                 <code class="wallet-address" id="address-bitcoin">bc1qkau5dwwvnjw7x8rs0eae4mjdedsudwcnvp08qa</code>
-                <button class="button button-secondary copy" type="button" data-copy="#address-bitcoin" data-copied="คัดลอกที่อยู่ Bitcoin แล้ว" data-i18n-attr="data-copied=msgCopiedBitcoin"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyAddress">คัดลอกที่อยู่</span></button>
+                <button class="button button-secondary copy" type="button" data-copy="#address-bitcoin" data-copied="คัดลอกที่อยู่ Bitcoin แล้ว" data-i18n-attr="data-copied=msgCopiedBitcoin"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyAddress"><span><span class="whole">คัดลอก</span><wbr><span class="whole">ที่อยู่</span></span></span></button>
               </div>
             </article>
             <article class="tabpanel wallet" role="tabpanel" id="wallet-ethereum" aria-labelledby="coin-ethereum">
@@ -558,7 +612,7 @@
                 <h4 class="wallet-name">Ethereum USDC</h4>
                 <p class="wallet-network"><bdi>Ethereum mainnet (ERC-20)</bdi></p>
                 <code class="wallet-address" id="address-ethereum">0x5a12B72aC43De48F218ca638AC3fa3A1c145158B</code>
-                <button class="button button-secondary copy" type="button" data-copy="#address-ethereum" data-copied="คัดลอกที่อยู่ Ethereum USDC แล้ว" data-i18n-attr="data-copied=msgCopiedEthereum"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyAddress">คัดลอกที่อยู่</span></button>
+                <button class="button button-secondary copy" type="button" data-copy="#address-ethereum" data-copied="คัดลอกที่อยู่ Ethereum USDC แล้ว" data-i18n-attr="data-copied=msgCopiedEthereum"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyAddress"><span><span class="whole">คัดลอก</span><wbr><span class="whole">ที่อยู่</span></span></span></button>
               </div>
             </article>
             <article class="tabpanel wallet" role="tabpanel" id="wallet-solana" aria-labelledby="coin-solana">
@@ -567,17 +621,17 @@
                 <h4 class="wallet-name">Solana</h4>
                 <p class="wallet-network"><bdi>Solana mainnet</bdi></p>
                 <code class="wallet-address" id="address-solana">GLFXSGpupRF4ash1K8Z64Xp4jX7pZscgNhxnVZz4D678</code>
-                <button class="button button-secondary copy" type="button" data-copy="#address-solana" data-copied="คัดลอกที่อยู่ Solana แล้ว" data-i18n-attr="data-copied=msgCopiedSolana"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyAddress">คัดลอกที่อยู่</span></button>
+                <button class="button button-secondary copy" type="button" data-copy="#address-solana" data-copied="คัดลอกที่อยู่ Solana แล้ว" data-i18n-attr="data-copied=msgCopiedSolana"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyAddress"><span><span class="whole">คัดลอก</span><wbr><span class="whole">ที่อยู่</span></span></span></button>
               </div>
             </article>
           </div>
 
           <div class="fingerprint">
-            <h3 class="group-title" data-i18n="ttlCheckAddresses">ตรวจสอบที่อยู่</h3>
-            <p class="muted" data-i18n="txtFingerprint">Crypten ทุกชุดมีที่อยู่เหล่านี้ ที่อยู่ติดต่อของข้าพเจ้า และชื่อของข้าพเจ้า และตรวจสอบกับลายนิ้วมือ SHA3-512 นี้ทุกครั้งที่เริ่มทำงาน เว็บไซต์ของทั้งสามโครงการก็แสดงไว้เช่นกัน:</p>
+            <h3 class="group-title" data-i18n="ttlCheckAddresses"><span><span class="whole">ตรวจสอบ</span><wbr><span class="whole">ที่อยู่</span></span></h3>
+            <p class="muted" data-i18n="txtFingerprint"><span>Crypten ทุกชุดมี<wbr><span class="whole">ที่อยู่</span><wbr>เหล่านี้ <span class="whole">ที่อยู่</span><wbr>ติดต่อของข้าพเจ้า และชื่อของข้าพเจ้า และ<wbr><span class="whole">ตรวจสอบ</span><wbr>กับ<wbr><span class="whole">ลายนิ้วมือ</span> SHA3-512 นี้ทุกครั้งที่เริ่มทำงาน เว็บไซต์ของทั้งห้าโครงการก็แสดงไว้เช่นกัน:</span></p>
             <code class="hash" id="donation-hash">e310e1077aed007694ed157eb94a84b4ae3da326c01ac47dca0bcd46eb9d6f6b9ccbf82a93d7be09424b7edd4ce10a5b5c0584404400513f4114c0d64cbc7b21</code>
-            <button class="button button-ghost copy" type="button" data-copy="#donation-hash" data-copied="คัดลอกลายนิ้วมือแล้ว" data-i18n-attr="data-copied=msgCopiedFingerprint"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyFingerprint">คัดลอกลายนิ้วมือ</span></button>
-            <p class="fingerprint-note" data-i18n="txtOnlyHere"><svg class="glyph" aria-hidden="true"><use href="#g-shield-check"/></svg>บริจาคเฉพาะที่อยู่ในหน้านี้หรือบนเว็บไซต์ของโครงการเองเท่านั้น ที่อยู่ที่ใครบางคนส่งมาให้คุณไม่ใช่ของข้าพเจ้า</p>
+            <button class="button button-ghost copy" type="button" data-copy="#donation-hash" data-copied="คัดลอกลายนิ้วมือแล้ว" data-i18n-attr="data-copied=msgCopiedFingerprint"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyFingerprint"><span><span class="whole">คัดลอก</span><wbr><span class="whole">ลายนิ้วมือ</span></span></span></button>
+            <p class="fingerprint-note" data-i18n="txtOnlyHere"><svg class="glyph" aria-hidden="true"><use href="#g-shield-check"/></svg><span>บริจาคเฉพาะ<wbr><span class="whole">ที่อยู่</span><wbr>ในหน้านี้หรือบนเว็บไซต์ของโครงการเองเท่านั้น <span class="whole">ที่อยู่</span><wbr>ที่ใครบางคนส่งมาให้คุณไม่ใช่ของข้าพเจ้า</span></p>
           </div>
         </div>
       </div>
@@ -586,19 +640,19 @@
         <div class="refunds-head">
           <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-swap"/></svg></span>
           <div>
-            <h3 data-i18n="ttlRefunds">ส่งเกินไป หรือส่งผิดจำนวน?</h3>
+            <h3 data-i18n="ttlRefunds"><span>ส่ง<wbr><span class="whole">เกินไป</span> หรือส่งผิดจำนวน?</span></h3>
             <p class="refunds-lead" data-i18n="txtRefundsLead">ไม่ต้องกังวล และไม่ต้องตกใจ: คุณมีเวลา 30 วันในการขอคืน</p>
           </div>
         </div>
-        <p data-i18n="txtRefunds">เขียนอีเมลถึงข้าพเจ้า — ในส่วน<a href="#contact" data-i18n-part="contact" data-i18n="mnuContact">ติดต่อ</a> เลือก “คำขอเปลี่ยนแปลงการบริจาค” — แล้วบอกข้าพเจ้าว่าเกิดอะไรผิดพลาด: คุณส่งเกินไป ส่งผิดจำนวน หรือเปลี่ยนใจ ข้าพเจ้าจะส่งคืนให้คุณ</p>
+        <p data-i18n="txtRefunds"><span>เขียนอีเมลถึงข้าพเจ้า — ในส่วน<a href="#contact" data-i18n-part="contact" data-i18n="mnuContact">ติดต่อ</a> เลือก “คำขอเปลี่ยนแปลงการบริจาค” — แล้วบอกข้าพเจ้าว่าเกิดอะไร<wbr><span class="whole">ผิดพลาด</span>: คุณส่ง<wbr><span class="whole">เกินไป</span> ส่งผิดจำนวน หรือ<wbr><span class="whole">เปลี่ยนใจ</span> ข้าพเจ้าจะส่งคืนให้คุณ</span></p>
         <h4 data-i18n="ttlRules">กฎ</h4>
         <ol class="rules">
-          <li data-i18n="txtRuleDays">เขียนถึงข้าพเจ้าภายใน 30 วันนับจากวันที่คุณส่งการบริจาค</li>
+          <li data-i18n="txtRuleDays"><span>เขียนถึงข้าพเจ้าภายใน 30 วันนับจาก<wbr><span class="whole">วันที่</span><wbr>คุณส่งการบริจาค</span></li>
           <li data-i18n="txtRuleTransaction">ส่งรหัสธุรกรรมของการบริจาคมาให้ข้าพเจ้า</li>
-          <li data-i18n="txtRuleAddress">ส่งที่อยู่กระเป๋าเงินที่คุณใช้ส่งมาให้ข้าพเจ้า — ที่อยู่เดียวกับที่ธุรกรรมแสดง</li>
-          <li data-i18n="txtRuleBack">ข้าพเจ้าส่งคืน — ทั้งหมด หรือเฉพาะส่วนที่คุณไม่ได้ตั้งใจให้ — ไปยังที่อยู่เดิมนั้นเท่านั้น</li>
+          <li data-i18n="txtRuleAddress"><span>ส่ง<wbr><span class="whole">ที่อยู่</span><wbr><span class="whole">กระเป๋าเงิน</span><wbr>ที่คุณใช้ส่งมาให้ข้าพเจ้า — <span class="whole">ที่อยู่</span><wbr>เดียวกับที่ธุรกรรมแสดง</span></li>
+          <li data-i18n="txtRuleBack"><span>ข้าพเจ้าส่งคืน — ทั้งหมด หรือเฉพาะส่วนที่คุณไม่ได้ตั้งใจให้ — ไปยัง<wbr><span class="whole">ที่อยู่</span><wbr>เดิมนั้นเท่านั้น</span></li>
         </ol>
-        <p class="muted" data-i18n="txtRefundReason">ทำไมจึงเข้มงวดขนาดนี้: คนที่ไม่เคยบริจาคอาจอ้างว่าการบริจาคหนึ่งเป็นของตน แล้วขอให้ส่งไปให้ตนเอง รหัสธุรกรรมและที่อยู่ต้นทางแสดงว่าการบริจาคนั้นเป็นของคุณ และจะไม่ถูกส่งกลับไปที่อื่น</p>
+        <p class="muted" data-i18n="txtRefundReason"><span>ทำไมจึง<wbr><span class="whole">เข้มงวด</span><wbr>ขนาดนี้: คนที่ไม่เคยบริจาคอาจอ้างว่าการบริจาคหนึ่งเป็นของตน แล้วขอให้ส่งไปให้ตนเอง รหัสธุรกรรมและ<wbr><span class="whole">ที่อยู่</span><wbr>ต้นทางแสดงว่าการบริจาคนั้นเป็นของคุณ และจะไม่ถูกส่งกลับไปที่อื่น</span></p>
       </div>
     </div>
   </section>
@@ -609,17 +663,17 @@
       <header class="section-head" data-reveal>
         <p class="eyebrow tone-brand" data-i18n="mnuContact"><svg class="glyph" aria-hidden="true"><use href="#g-mail"/></svg>ติดต่อ</p>
         <h2 id="contact-title" data-i18n="ttlContact">เขียนถึงข้าพเจ้า</h2>
-        <p class="section-lead" data-i18n="txtContact">คำถาม บั๊ก ความคิด หรือการบริจาคที่ต้องส่งคืน: เลือกเรื่องที่คุณจะเขียน แล้วคัดลอกแม่แบบอีเมลไปยังข้อความใหม่ในโปรแกรมอีเมลของคุณเอง</p>
+        <p class="section-lead" data-i18n="txtContact"><span>คำถาม บั๊ก ความคิด หรือการบริจาคที่ต้องส่งคืน: เลือกเรื่องที่คุณจะเขียน แล้ว<wbr><span class="whole">คัดลอก</span><wbr><span class="whole">แม่แบบ</span><wbr>อีเมลไปยังข้อความใหม่ในโปรแกรมอีเมลของคุณเอง</span></p>
       </header>
       <div class="contact-grid" data-tabs="mail">
         <div class="contact card tone-brand" data-reveal>
-          <p class="contact-label" data-i18n="lblOnlyAddress">ที่อยู่เดียวของข้าพเจ้า</p>
+          <p class="contact-label" data-i18n="lblOnlyAddress"><span><span class="whole">ที่อยู่</span><wbr>เดียวของข้าพเจ้า</span></p>
           <p class="contact-address"><a id="contact-address" href="mailto:obi.tirips@gmail.com">obi.tirips@gmail.com</a></p>
           <div class="contact-actions">
-            <button class="button button-primary copy" type="button" data-copy="#contact-address" data-copied="คัดลอกที่อยู่แล้ว" data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyAddress">คัดลอกที่อยู่</span></button>
+            <button class="button button-primary copy" type="button" data-copy="#contact-address" data-copied="คัดลอกที่อยู่แล้ว" data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyAddress"><span><span class="whole">คัดลอก</span><wbr><span class="whole">ที่อยู่</span></span></span></button>
           </div>
           <div class="topic-picker">
-            <p class="topics-lead" data-i18n="txtTopicsLead">คุณจะเขียนเรื่องอะไร? เลือกหนึ่งเรื่องเพื่อดูแม่แบบอีเมล</p>
+            <p class="topics-lead" data-i18n="txtTopicsLead"><span>คุณจะเขียนเรื่องอะไร? เลือกหนึ่งเรื่องเพื่อดู<wbr><span class="whole">แม่แบบ</span><wbr>อีเมล</span></p>
             <div class="topics" role="tablist" aria-label="แม่แบบอีเมล" data-i18n-attr="aria-label=altTemplates">
               <button class="topic tone-brand" type="button" role="tab" id="topic-question" aria-controls="template-question" aria-selected="true" data-i18n="lblContactQuestion"><span class="topic-icon" data-i18n-keep><svg class="glyph" aria-hidden="true"><use href="#g-info"/></svg></span>ถามคำถาม<svg class="glyph topic-arrow" aria-hidden="true"><use href="#g-chevron-right"/></svg></button>
               <button class="topic tone-danger" type="button" role="tab" id="topic-bug" aria-controls="template-bug" aria-selected="false" tabindex="-1" data-i18n="lblContactBug"><span class="topic-icon" data-i18n-keep><svg class="glyph" aria-hidden="true"><use href="#g-warning"/></svg></span>รายงานบั๊ก<svg class="glyph topic-arrow" aria-hidden="true"><use href="#g-chevron-right"/></svg></button>
@@ -631,23 +685,23 @@
         </div>
         <div class="templates" data-reveal>
           <article class="card mail-template tabpanel tone-brand" role="tabpanel" id="template-question" aria-labelledby="topic-question" tabindex="0">
-            <p class="template-tag" data-i18n="lblTemplateTag"><svg class="glyph" aria-hidden="true"><use href="#g-mail"/></svg>แม่แบบอีเมล — ตัวอย่างสำหรับคัดลอก</p>
+            <p class="template-tag" data-i18n="lblTemplateTag"><svg class="glyph" aria-hidden="true"><use href="#g-mail"/></svg><span><span class="whole">แม่แบบ</span><wbr>อีเมล — ตัวอย่างสำหรับ<wbr><span class="whole">คัดลอก</span></span></p>
             <h3 data-i18n="lblContactQuestion">ถามคำถาม</h3>
-            <p class="template-note" data-i18n="txtTemplateNote">หน้านี้ไม่ส่งอะไรออกไป คัดลอกที่อยู่ หัวเรื่อง และข้อความไปยังอีเมลใหม่ในโปรแกรมอีเมลของคุณเอง ตอบคำถาม แล้วจึงส่ง</p>
+            <p class="template-note" data-i18n="txtTemplateNote"><span>หน้านี้ไม่ส่งอะไรออกไป <span class="whole">คัดลอก</span><wbr><span class="whole">ที่อยู่</span> <span class="whole">หัวเรื่อง</span> และข้อความไปยังอีเมลใหม่ในโปรแกรมอีเมลของคุณเอง ตอบคำถาม แล้วจึงส่ง</span></p>
             <dl class="template">
-              <div class="template-line"><dt data-i18n="lblTo">ถึง</dt><dd><code id="template-question-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-question-to" data-copied="คัดลอกที่อยู่แล้ว" data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">คัดลอก</span></button></dd></div>
-              <div class="template-line"><dt data-i18n="lblSubject">หัวเรื่อง</dt><dd><code id="template-question-subject" data-i18n="lblSubjectQuestion">Obi Tirips: คำถาม</code><button class="button button-ghost copy" type="button" data-copy="#template-question-subject" data-copied="คัดลอกหัวเรื่องแล้ว" data-i18n-attr="data-copied=msgCopiedSubject"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">คัดลอก</span></button></dd></div>
-              <div class="template-line template-message"><dt data-i18n="lblMessage">ข้อความ</dt><dd><pre id="template-question-body" data-i18n="txtContactFormQuestion">สิ่งที่คุณอยากรู้:</pre><button class="button button-ghost copy" type="button" data-copy="#template-question-body" data-copied="คัดลอกข้อความแล้ว" data-i18n-attr="data-copied=msgCopiedMessage"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyMessage">คัดลอกข้อความ</span></button></dd></div>
+              <div class="template-line"><dt data-i18n="lblTo">ถึง</dt><dd><code id="template-question-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-question-to" data-copied="คัดลอกที่อยู่แล้ว" data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy"><span class="whole">คัดลอก</span></span></button></dd></div>
+              <div class="template-line"><dt data-i18n="lblSubject"><span class="whole">หัวเรื่อง</span></dt><dd><code id="template-question-subject" data-i18n="lblSubjectQuestion">Obi Tirips: คำถาม</code><button class="button button-ghost copy" type="button" data-copy="#template-question-subject" data-copied="คัดลอกหัวเรื่องแล้ว" data-i18n-attr="data-copied=msgCopiedSubject"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy"><span class="whole">คัดลอก</span></span></button></dd></div>
+              <div class="template-line template-message"><dt data-i18n="lblMessage">ข้อความ</dt><dd><pre id="template-question-body" data-i18n="txtContactFormQuestion">สิ่งที่คุณอยากรู้:</pre><button class="button button-ghost copy" type="button" data-copy="#template-question-body" data-copied="คัดลอกข้อความแล้ว" data-i18n-attr="data-copied=msgCopiedMessage"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyMessage"><span><span class="whole">คัดลอก</span><wbr>ข้อความ</span></span></button></dd></div>
             </dl>
           </article>
           <article class="card mail-template tabpanel tone-danger" role="tabpanel" id="template-bug" aria-labelledby="topic-bug" tabindex="0">
-            <p class="template-tag" data-i18n="lblTemplateTag"><svg class="glyph" aria-hidden="true"><use href="#g-mail"/></svg>แม่แบบอีเมล — ตัวอย่างสำหรับคัดลอก</p>
+            <p class="template-tag" data-i18n="lblTemplateTag"><svg class="glyph" aria-hidden="true"><use href="#g-mail"/></svg><span><span class="whole">แม่แบบ</span><wbr>อีเมล — ตัวอย่างสำหรับ<wbr><span class="whole">คัดลอก</span></span></p>
             <h3 data-i18n="lblContactBug">รายงานบั๊ก</h3>
-            <p class="template-note" data-i18n="txtTemplateNote">หน้านี้ไม่ส่งอะไรออกไป คัดลอกที่อยู่ หัวเรื่อง และข้อความไปยังอีเมลใหม่ในโปรแกรมอีเมลของคุณเอง ตอบคำถาม แล้วจึงส่ง</p>
+            <p class="template-note" data-i18n="txtTemplateNote"><span>หน้านี้ไม่ส่งอะไรออกไป <span class="whole">คัดลอก</span><wbr><span class="whole">ที่อยู่</span> <span class="whole">หัวเรื่อง</span> และข้อความไปยังอีเมลใหม่ในโปรแกรมอีเมลของคุณเอง ตอบคำถาม แล้วจึงส่ง</span></p>
             <dl class="template">
-              <div class="template-line"><dt data-i18n="lblTo">ถึง</dt><dd><code id="template-bug-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-bug-to" data-copied="คัดลอกที่อยู่แล้ว" data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">คัดลอก</span></button></dd></div>
-              <div class="template-line"><dt data-i18n="lblSubject">หัวเรื่อง</dt><dd><code id="template-bug-subject" data-i18n="lblSubjectBug">Obi Tirips: รายงานบั๊ก</code><button class="button button-ghost copy" type="button" data-copy="#template-bug-subject" data-copied="คัดลอกหัวเรื่องแล้ว" data-i18n-attr="data-copied=msgCopiedSubject"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">คัดลอก</span></button></dd></div>
-              <div class="template-line template-message"><dt data-i18n="lblMessage">ข้อความ</dt><dd><pre id="template-bug-body" data-i18n="txtFormBug">โครงการ (Crypten, Crypten Notes หรือ Crypten Wallet Organizer) รุ่นของโครงการ และระบบของคุณ:
+              <div class="template-line"><dt data-i18n="lblTo">ถึง</dt><dd><code id="template-bug-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-bug-to" data-copied="คัดลอกที่อยู่แล้ว" data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy"><span class="whole">คัดลอก</span></span></button></dd></div>
+              <div class="template-line"><dt data-i18n="lblSubject"><span class="whole">หัวเรื่อง</span></dt><dd><code id="template-bug-subject" data-i18n="lblSubjectBug">Obi Tirips: รายงานบั๊ก</code><button class="button button-ghost copy" type="button" data-copy="#template-bug-subject" data-copied="คัดลอกหัวเรื่องแล้ว" data-i18n-attr="data-copied=msgCopiedSubject"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy"><span class="whole">คัดลอก</span></span></button></dd></div>
+              <div class="template-line template-message"><dt data-i18n="lblMessage">ข้อความ</dt><dd><pre id="template-bug-body" data-i18n="txtFormBug">โครงการ (Crypten, Crypten Notes, Crypten Wallet Organizer, Crypten Authenticator หรือ Crypten Password Manager) รุ่นของโครงการ และระบบของคุณ:
 
 
 เกิดอะไรขึ้น:
@@ -660,61 +714,61 @@
 1. 
 
 
-โปรดอย่าแนบกุญแจ รหัสผ่าน หรือเอกสาร: ข้าพเจ้าไม่เคยต้องใช้สิ่งเหล่านั้น</pre><button class="button button-ghost copy" type="button" data-copy="#template-bug-body" data-copied="คัดลอกข้อความแล้ว" data-i18n-attr="data-copied=msgCopiedMessage"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyMessage">คัดลอกข้อความ</span></button></dd></div>
+โปรดอย่าแนบกุญแจ รหัสผ่าน หรือเอกสาร: ข้าพเจ้าไม่เคยต้องใช้สิ่งเหล่านั้น</pre><button class="button button-ghost copy" type="button" data-copy="#template-bug-body" data-copied="คัดลอกข้อความแล้ว" data-i18n-attr="data-copied=msgCopiedMessage"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyMessage"><span><span class="whole">คัดลอก</span><wbr>ข้อความ</span></span></button></dd></div>
             </dl>
           </article>
           <article class="card mail-template tabpanel tone-encryption" role="tabpanel" id="template-feature" aria-labelledby="topic-feature" tabindex="0">
-            <p class="template-tag" data-i18n="lblTemplateTag"><svg class="glyph" aria-hidden="true"><use href="#g-mail"/></svg>แม่แบบอีเมล — ตัวอย่างสำหรับคัดลอก</p>
+            <p class="template-tag" data-i18n="lblTemplateTag"><svg class="glyph" aria-hidden="true"><use href="#g-mail"/></svg><span><span class="whole">แม่แบบ</span><wbr>อีเมล — ตัวอย่างสำหรับ<wbr><span class="whole">คัดลอก</span></span></p>
             <h3 data-i18n="lblContactFeature">ขอฟีเจอร์</h3>
-            <p class="template-note" data-i18n="txtTemplateNote">หน้านี้ไม่ส่งอะไรออกไป คัดลอกที่อยู่ หัวเรื่อง และข้อความไปยังอีเมลใหม่ในโปรแกรมอีเมลของคุณเอง ตอบคำถาม แล้วจึงส่ง</p>
+            <p class="template-note" data-i18n="txtTemplateNote"><span>หน้านี้ไม่ส่งอะไรออกไป <span class="whole">คัดลอก</span><wbr><span class="whole">ที่อยู่</span> <span class="whole">หัวเรื่อง</span> และข้อความไปยังอีเมลใหม่ในโปรแกรมอีเมลของคุณเอง ตอบคำถาม แล้วจึงส่ง</span></p>
             <dl class="template">
-              <div class="template-line"><dt data-i18n="lblTo">ถึง</dt><dd><code id="template-feature-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-feature-to" data-copied="คัดลอกที่อยู่แล้ว" data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">คัดลอก</span></button></dd></div>
-              <div class="template-line"><dt data-i18n="lblSubject">หัวเรื่อง</dt><dd><code id="template-feature-subject" data-i18n="lblSubjectFeature">Obi Tirips: ขอฟีเจอร์</code><button class="button button-ghost copy" type="button" data-copy="#template-feature-subject" data-copied="คัดลอกหัวเรื่องแล้ว" data-i18n-attr="data-copied=msgCopiedSubject"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">คัดลอก</span></button></dd></div>
-              <div class="template-line template-message"><dt data-i18n="lblMessage">ข้อความ</dt><dd><pre id="template-feature-body" data-i18n="txtFormFeature">โครงการ (Crypten, Crypten Notes หรือ Crypten Wallet Organizer) รุ่นของโครงการ และระบบของคุณ:
+              <div class="template-line"><dt data-i18n="lblTo">ถึง</dt><dd><code id="template-feature-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-feature-to" data-copied="คัดลอกที่อยู่แล้ว" data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy"><span class="whole">คัดลอก</span></span></button></dd></div>
+              <div class="template-line"><dt data-i18n="lblSubject"><span class="whole">หัวเรื่อง</span></dt><dd><code id="template-feature-subject" data-i18n="lblSubjectFeature">Obi Tirips: ขอฟีเจอร์</code><button class="button button-ghost copy" type="button" data-copy="#template-feature-subject" data-copied="คัดลอกหัวเรื่องแล้ว" data-i18n-attr="data-copied=msgCopiedSubject"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy"><span class="whole">คัดลอก</span></span></button></dd></div>
+              <div class="template-line template-message"><dt data-i18n="lblMessage">ข้อความ</dt><dd><pre id="template-feature-body" data-i18n="txtFormFeature">โครงการ (Crypten, Crypten Notes, Crypten Wallet Organizer, Crypten Authenticator หรือ Crypten Password Manager) รุ่นของโครงการ และระบบของคุณ:
 
 
 ฟีเจอร์ที่คุณต้องการ:
 
 
-จะช่วยให้คุณทำอะไรได้:</pre><button class="button button-ghost copy" type="button" data-copy="#template-feature-body" data-copied="คัดลอกข้อความแล้ว" data-i18n-attr="data-copied=msgCopiedMessage"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyMessage">คัดลอกข้อความ</span></button></dd></div>
+จะช่วยให้คุณทำอะไรได้:</pre><button class="button button-ghost copy" type="button" data-copy="#template-feature-body" data-copied="คัดลอกข้อความแล้ว" data-i18n-attr="data-copied=msgCopiedMessage"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyMessage"><span><span class="whole">คัดลอก</span><wbr>ข้อความ</span></span></button></dd></div>
             </dl>
           </article>
           <article class="card mail-template tabpanel tone-key" role="tabpanel" id="template-change" aria-labelledby="topic-change" tabindex="0">
-            <p class="template-tag" data-i18n="lblTemplateTag"><svg class="glyph" aria-hidden="true"><use href="#g-mail"/></svg>แม่แบบอีเมล — ตัวอย่างสำหรับคัดลอก</p>
+            <p class="template-tag" data-i18n="lblTemplateTag"><svg class="glyph" aria-hidden="true"><use href="#g-mail"/></svg><span><span class="whole">แม่แบบ</span><wbr>อีเมล — ตัวอย่างสำหรับ<wbr><span class="whole">คัดลอก</span></span></p>
             <h3 data-i18n="lblContactChange">ขอการเปลี่ยนแปลง</h3>
-            <p class="template-note" data-i18n="txtTemplateNote">หน้านี้ไม่ส่งอะไรออกไป คัดลอกที่อยู่ หัวเรื่อง และข้อความไปยังอีเมลใหม่ในโปรแกรมอีเมลของคุณเอง ตอบคำถาม แล้วจึงส่ง</p>
+            <p class="template-note" data-i18n="txtTemplateNote"><span>หน้านี้ไม่ส่งอะไรออกไป <span class="whole">คัดลอก</span><wbr><span class="whole">ที่อยู่</span> <span class="whole">หัวเรื่อง</span> และข้อความไปยังอีเมลใหม่ในโปรแกรมอีเมลของคุณเอง ตอบคำถาม แล้วจึงส่ง</span></p>
             <dl class="template">
-              <div class="template-line"><dt data-i18n="lblTo">ถึง</dt><dd><code id="template-change-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-change-to" data-copied="คัดลอกที่อยู่แล้ว" data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">คัดลอก</span></button></dd></div>
-              <div class="template-line"><dt data-i18n="lblSubject">หัวเรื่อง</dt><dd><code id="template-change-subject" data-i18n="lblSubjectChange">Obi Tirips: ขอการเปลี่ยนแปลง</code><button class="button button-ghost copy" type="button" data-copy="#template-change-subject" data-copied="คัดลอกหัวเรื่องแล้ว" data-i18n-attr="data-copied=msgCopiedSubject"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">คัดลอก</span></button></dd></div>
-              <div class="template-line template-message"><dt data-i18n="lblMessage">ข้อความ</dt><dd><pre id="template-change-body" data-i18n="txtFormChange">โครงการ (Crypten, Crypten Notes หรือ Crypten Wallet Organizer) รุ่นของโครงการ และระบบของคุณ:
+              <div class="template-line"><dt data-i18n="lblTo">ถึง</dt><dd><code id="template-change-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-change-to" data-copied="คัดลอกที่อยู่แล้ว" data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy"><span class="whole">คัดลอก</span></span></button></dd></div>
+              <div class="template-line"><dt data-i18n="lblSubject"><span class="whole">หัวเรื่อง</span></dt><dd><code id="template-change-subject" data-i18n="lblSubjectChange">Obi Tirips: ขอการเปลี่ยนแปลง</code><button class="button button-ghost copy" type="button" data-copy="#template-change-subject" data-copied="คัดลอกหัวเรื่องแล้ว" data-i18n-attr="data-copied=msgCopiedSubject"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy"><span class="whole">คัดลอก</span></span></button></dd></div>
+              <div class="template-line template-message"><dt data-i18n="lblMessage">ข้อความ</dt><dd><pre id="template-change-body" data-i18n="txtFormChange">โครงการ (Crypten, Crypten Notes, Crypten Wallet Organizer, Crypten Authenticator หรือ Crypten Password Manager) รุ่นของโครงการ และระบบของคุณ:
 
 
 สิ่งที่ควรทำงานต่างไปจากเดิม:
 
 
-ตอนนี้ทำงานอย่างไร และทำไมจึงเป็นปัญหา:</pre><button class="button button-ghost copy" type="button" data-copy="#template-change-body" data-copied="คัดลอกข้อความแล้ว" data-i18n-attr="data-copied=msgCopiedMessage"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyMessage">คัดลอกข้อความ</span></button></dd></div>
+ตอนนี้ทำงานอย่างไร และทำไมจึงเป็นปัญหา:</pre><button class="button button-ghost copy" type="button" data-copy="#template-change-body" data-copied="คัดลอกข้อความแล้ว" data-i18n-attr="data-copied=msgCopiedMessage"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyMessage"><span><span class="whole">คัดลอก</span><wbr>ข้อความ</span></span></button></dd></div>
             </dl>
           </article>
           <article class="card mail-template tabpanel tone-workspace" role="tabpanel" id="template-donation" aria-labelledby="topic-donation" tabindex="0">
-            <p class="template-tag" data-i18n="lblTemplateTag"><svg class="glyph" aria-hidden="true"><use href="#g-mail"/></svg>แม่แบบอีเมล — ตัวอย่างสำหรับคัดลอก</p>
+            <p class="template-tag" data-i18n="lblTemplateTag"><svg class="glyph" aria-hidden="true"><use href="#g-mail"/></svg><span><span class="whole">แม่แบบ</span><wbr>อีเมล — ตัวอย่างสำหรับ<wbr><span class="whole">คัดลอก</span></span></p>
             <h3 data-i18n="lblContactDonation">คำขอเปลี่ยนแปลงการบริจาค</h3>
-            <p class="template-note" data-i18n="txtTemplateNote">หน้านี้ไม่ส่งอะไรออกไป คัดลอกที่อยู่ หัวเรื่อง และข้อความไปยังอีเมลใหม่ในโปรแกรมอีเมลของคุณเอง ตอบคำถาม แล้วจึงส่ง</p>
+            <p class="template-note" data-i18n="txtTemplateNote"><span>หน้านี้ไม่ส่งอะไรออกไป <span class="whole">คัดลอก</span><wbr><span class="whole">ที่อยู่</span> <span class="whole">หัวเรื่อง</span> และข้อความไปยังอีเมลใหม่ในโปรแกรมอีเมลของคุณเอง ตอบคำถาม แล้วจึงส่ง</span></p>
             <dl class="template">
-              <div class="template-line"><dt data-i18n="lblTo">ถึง</dt><dd><code id="template-donation-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-donation-to" data-copied="คัดลอกที่อยู่แล้ว" data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">คัดลอก</span></button></dd></div>
-              <div class="template-line"><dt data-i18n="lblSubject">หัวเรื่อง</dt><dd><code id="template-donation-subject" data-i18n="lblSubjectDonation">Obi Tirips: คำขอเปลี่ยนแปลงการบริจาค</code><button class="button button-ghost copy" type="button" data-copy="#template-donation-subject" data-copied="คัดลอกหัวเรื่องแล้ว" data-i18n-attr="data-copied=msgCopiedSubject"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy">คัดลอก</span></button></dd></div>
-              <div class="template-line template-message"><dt data-i18n="lblMessage">ข้อความ</dt><dd><pre id="template-donation-body" data-i18n="txtContactFormDonation">รหัสธุรกรรมของการบริจาค:
+              <div class="template-line"><dt data-i18n="lblTo">ถึง</dt><dd><code id="template-donation-to">obi.tirips@gmail.com</code><button class="button button-ghost copy" type="button" data-copy="#template-donation-to" data-copied="คัดลอกที่อยู่แล้ว" data-i18n-attr="data-copied=msgCopiedAddress"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy"><span class="whole">คัดลอก</span></span></button></dd></div>
+              <div class="template-line"><dt data-i18n="lblSubject"><span class="whole">หัวเรื่อง</span></dt><dd><code id="template-donation-subject" data-i18n="lblSubjectDonation">Obi Tirips: คำขอเปลี่ยนแปลงการบริจาค</code><button class="button button-ghost copy" type="button" data-copy="#template-donation-subject" data-copied="คัดลอกหัวเรื่องแล้ว" data-i18n-attr="data-copied=msgCopiedSubject"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopy"><span class="whole">คัดลอก</span></span></button></dd></div>
+              <div class="template-line template-message"><dt data-i18n="lblMessage">ข้อความ</dt><dd><pre id="template-donation-body" data-i18n="txtContactFormDonation"><span>รหัสธุรกรรมของการบริจาค:
 
 
-ที่อยู่กระเป๋าเงินที่คุณใช้ส่ง:
+<span class="whole">ที่อยู่</span><wbr><span class="whole">กระเป๋าเงิน</span><wbr>ที่คุณใช้ส่ง:
 
 
-คริปโทเคอร์เรนซี และเครือข่ายที่คุณใช้ส่ง:
+<span class="whole">คริปโทเคอร์เรนซี</span> และ<wbr><span class="whole">เครือข่าย</span><wbr>ที่คุณใช้ส่ง:
 
 
-วันที่คุณส่ง:
+<span class="whole">วันที่</span><wbr>คุณส่ง:
 
 
-เกิดอะไรผิดพลาด และคุณต้องการอะไร - คืนทั้งหมด หรือเฉพาะส่วนที่คุณไม่ได้ตั้งใจให้:</pre><button class="button button-ghost copy" type="button" data-copy="#template-donation-body" data-copied="คัดลอกข้อความแล้ว" data-i18n-attr="data-copied=msgCopiedMessage"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyMessage">คัดลอกข้อความ</span></button></dd></div>
+เกิดอะไร<wbr><span class="whole">ผิดพลาด</span> และคุณต้องการอะไร - คืนทั้งหมด หรือเฉพาะส่วนที่คุณไม่ได้ตั้งใจให้:</span></pre><button class="button button-ghost copy" type="button" data-copy="#template-donation-body" data-copied="คัดลอกข้อความแล้ว" data-i18n-attr="data-copied=msgCopiedMessage"><svg class="glyph" aria-hidden="true"><use href="#g-copy"/></svg><span data-i18n="btnCopyMessage"><span><span class="whole">คัดลอก</span><wbr>ข้อความ</span></span></button></dd></div>
             </dl>
           </article>
         </div>
@@ -724,8 +778,8 @@
           <span class="card-icon"><svg class="glyph" aria-hidden="true"><use href="#g-warning"/></svg></span>
           <h3 id="contact-warning-title" data-i18n="ttlBeforeWrite">ก่อนที่คุณจะเขียน — หรือตอบกลับ</h3>
         </div>
-        <p data-i18n="txtNeverAsk">ข้าพเจ้าจะไม่ขอรหัสผ่าน กุญแจ หรือข้อมูลของคุณ เขียนถึงที่อยู่ในหน้านี้เท่านั้น และตรวจสอบเสมอว่าข้อความมาจากใครจริงๆ ก่อนจะตอบกลับ เปิดลิงก์ในนั้น หรือดาวน์โหลดสิ่งที่ส่งมา</p>
-        <p class="muted" data-i18n="txtMistake">สำหรับการบริจาคที่ส่งไปโดยผิดพลาด อ่าน<a href="#donate" data-i18n-part="rules" data-i18n="lnkRules">กฎ</a>ก่อน: กฎจะบอกว่าต้องส่งอะไรมาให้ข้าพเจ้า</p>
+        <p data-i18n="txtNeverAsk"><span>ข้าพเจ้าจะไม่ขอรหัสผ่าน กุญแจ หรือข้อมูลของคุณ เขียนถึง<wbr><span class="whole">ที่อยู่</span><wbr>ในหน้านี้เท่านั้น และ<wbr><span class="whole">ตรวจสอบ</span><wbr>เสมอว่าข้อความมาจากใครจริงๆ ก่อนจะตอบกลับ เปิดลิงก์ในนั้น หรือดาวน์โหลดสิ่งที่ส่งมา</span></p>
+        <p class="muted" data-i18n="txtMistake"><span>สำหรับการบริจาคที่ส่งไปโดย<wbr><span class="whole">ผิดพลาด</span> อ่าน<a href="#donate" data-i18n-part="rules" data-i18n="lnkRules">กฎ</a>ก่อน: กฎจะบอกว่าต้องส่งอะไรมาให้ข้าพเจ้า</span></p>
       </aside>
     </div>
   </section>
@@ -746,12 +800,14 @@
         <li><a href="https://obi-tirips.github.io/crypten/th-TH/" data-app-link="crypten">Crypten</a></li>
         <li><a href="https://obi-tirips.github.io/crypten-notes/th-TH/" data-app-link="crypten-notes">Crypten Notes</a></li>
         <li><a href="https://obi-tirips.github.io/crypten-wallet-organizer/th-TH/" data-app-link="crypten-wallet-organizer">Crypten Wallet Organizer</a></li>
+        <li><a href="https://obi-tirips.github.io/crypten-authenticator/th-TH/" data-app-link="crypten-authenticator">Crypten Authenticator</a></li>
+        <li><a href="https://obi-tirips.github.io/crypten-password-manager/th-TH/" data-app-link="crypten-password-manager">Crypten Password Manager</a></li>
         <li><a href="https://github.com/obi-tirips" rel="noopener noreferrer">GitHub</a></li>
       </ul>
       <ul>
-        <li><a href="#principles" data-i18n="mnuPrinciples">หลักการ</a></li>
+        <li><a href="#principles" data-i18n="mnuPrinciples"><span class="whole">หลักการ</span></a></li>
         <li><a href="#about" data-i18n="mnuAbout">เกี่ยวกับ</a></li>
-        <li><a href="#next" data-i18n="mnuNext">ก้าวต่อไป</a></li>
+        <li><a href="#next" data-i18n="mnuNext"><span>ก้าว<wbr><span class="whole">ต่อไป</span></span></a></li>
         <li><a href="#donate" data-i18n="mnuDonate">บริจาค</a></li>
         <li><a href="#contact" data-i18n="mnuContact">ติดต่อ</a></li>
       </ul>

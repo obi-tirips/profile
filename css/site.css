@@ -2653,12 +2653,12 @@ html:not(.js) .topic-picker {
 
 .apps-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
     min-height: 0;
     margin: 0;
     /* Room for a lifted card and its glow, which the edge of a list that scrolls would cut off. */
-    padding: 8px 24px 26px;
+    padding: 8px 20px 26px;
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
@@ -2798,6 +2798,14 @@ html:not(.js) .topic-picker {
         animation-delay: 0.12s;
     }
 
+    .apps-panel:popover-open .apps-grid > li:nth-child(4) {
+        animation-delay: 0.18s;
+    }
+
+    .apps-panel:popover-open .apps-grid > li:nth-child(5) {
+        animation-delay: 0.24s;
+    }
+
     @keyframes app-rise {
         from {
             opacity: 0;
@@ -2818,7 +2826,28 @@ html:not(.js) .topic-picker {
     }
 }
 
-/* Two cards beside each other would leave the third alone: one under the other, as wide as the window. */
+/* Five cards beside each other want a wide window. Below that three and two, the two in the middle of their row, so that no card stands
+   alone in one; and in a narrow window one under the other. */
+@media (820px < width < 1220px) {
+    .apps-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 18px;
+        padding-inline: 24px;
+    }
+
+    .apps-grid > li {
+        grid-column: span 2;
+    }
+
+    .apps-grid > li:nth-child(4) {
+        grid-column: 2 / span 2;
+    }
+
+    .app-banner {
+        aspect-ratio: 960 / 380;
+    }
+}
+
 @media (max-width: 820px) {
     .apps-grid {
         grid-template-columns: minmax(0, 1fr);
@@ -3119,7 +3148,8 @@ html:not(.js) .topic-picker {
 /* ==== Languages ================================================================================================== */
 
 /* A browser ends a Korean or a Japanese line after any letter, inside a word too: Korean breaks between its words,
-   Japanese between its phrases where the browser knows them. */
+   Japanese between its phrases where the browser knows them. For Thai it asks a dictionary where a word ends, and ends
+   a line inside one it does not know: the Thai page marks those as "whole". */
 :root:lang(ko) {
     word-break: keep-all;
     overflow-wrap: break-word;
@@ -3128,6 +3158,10 @@ html:not(.js) .topic-picker {
 :root:lang(ja) {
     word-break: auto-phrase;
     line-break: strict;
+}
+
+.whole {
+    white-space: nowrap;
 }
 
 /* A phrase longer than one of these narrow boxes is broken rather than leave it. Only in them: elsewhere it would tear
